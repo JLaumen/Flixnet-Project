@@ -3,7 +3,7 @@
 https://www.overleaf.com/1947937918gbqqrgfddnfw
 
 # Getting started
-Before you cn do anything, you need to run
+Before you can do anything, you need to run
 ```shell
 npm install
 ```
