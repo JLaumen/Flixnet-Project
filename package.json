@@ -3,9 +3,9 @@
   "version": "0.0.1",
   "description": "Cool thing",
   "scripts": {
-    "build": "cd client; npx webpack",
+    "build": "cd client; npx webpack --mode=production",
     "start": "node server/index.js",
-    "serve": "cd client; npx webpack serve"
+    "serve": "cd client; npx webpack serve  --mode=development"
   },
   "devDependencies": {
     "@babel/core": "^7.17.9",

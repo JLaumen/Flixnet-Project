@@ -4,6 +4,9 @@ node_modules/
 # Webpack output
 client/dist/
 
+# Deploy
+dist/
+
 # See https://intellij-support.jetbrains.com/hc/en-us/articles/206544839
 
 # User-specific stuff

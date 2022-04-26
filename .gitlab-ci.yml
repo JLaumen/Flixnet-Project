@@ -1,5 +1,6 @@
 stages:
   - build
+  - deploy
 
 default:
   image: node:16
@@ -14,4 +15,25 @@ build:
     - npm run build
   artifacts:
     paths:
+      - node_modules/
       - client/dist/
+
+deploy-prod:
+  only:
+    - production
+  stage: deploy
+  environment: production
+  dependencies:
+    - build
+  before_script:
+    - apt update -qq && apt install -y -qq openssh-client
+  script:
+    - shopt -s dotglob
+    - mkdir -p dist/server/ dist/client/public/ dist/client/dist/
+    - cp -r server dist
+    - cp -r client/public dist/client
+    - cp -r client/dist dist/client
+    - cp -r node_modules dist
+    - echo "SSH_DEPLOY_KEY" | ssh-add -
+    - mkdir ~/.ssh && echo "$SSH_DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+    - "tar cvz dist/ | ssh $SSH_DEPLOY_USER@$SSH_DEPLOY_HOST"
