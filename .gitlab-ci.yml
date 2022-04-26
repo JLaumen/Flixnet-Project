@@ -35,6 +35,6 @@ deploy-prod:
     - cp -r client/dist dist/client
     - cp -r node_modules dist
     - eval $(ssh-agent -s)
-    - echo "SSH_DEPLOY_KEY" | ssh-add -
+    - echo "$SSH_DEPLOY_KEY" | ssh-add -
     - mkdir ~/.ssh && echo "$SSH_DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
     - "tar cvz dist/ | ssh $SSH_DEPLOY_USER@$SSH_DEPLOY_HOST"
