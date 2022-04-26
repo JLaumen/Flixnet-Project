@@ -1,0 +1,26 @@
+{
+  "name": "coolthing",
+  "version": "0.0.1",
+  "description": "Cool thing",
+  "scripts": {
+    "build": "cd client; npx webpack",
+    "start": "node server/index.js",
+    "serve": "cd client; npx webpack serve"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.17.9",
+    "@babel/preset-env": "^7.16.11",
+    "@babel/preset-react": "^7.16.7",
+    "babel-loader": "^8.2.5",
+    "css-loader": "^6.7.1",
+    "style-loader": "^3.3.1",
+    "webpack": "^5.72.0",
+    "webpack-cli": "^4.9.2",
+    "webpack-dev-server": "^4.8.1"
+  },
+  "dependencies": {
+    "express": "^4.17.3",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  }
+}

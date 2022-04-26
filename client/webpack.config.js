@@ -1,0 +1,37 @@
+const path = require("path");
+
+module.exports = {
+  entry: "./src/index.jsx",
+  mode: "development",
+  output: {
+    path: path.resolve(__dirname, "dist"),
+    publicPath: "/dist/",
+    filename: "bundle.js"
+  },
+  resolve: { extensions: [".js", ".jsx", "*"] },
+  module: {
+    rules: [
+      {
+        test: /.(js|jsx)$/,
+        exclude: /(node_modules|bower_components)/,
+        use: {
+          loader: "babel-loader",
+          options: {
+            presets: ["@babel/preset-env", "@babel/preset-react"]
+          }
+        }
+      },
+      {
+        test: /.css$/,
+        use: ["style-loader", "css-loader"]
+      }
+    ]
+  },
+  devServer: {
+    static: "public",
+    port: 8080,
+    proxy: { "/api": "http://localhost:8000" },
+    hot: true,
+    open: true
+  }
+};
