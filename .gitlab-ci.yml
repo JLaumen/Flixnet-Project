@@ -1,0 +1,17 @@
+stages:
+  - build
+
+default:
+  image: node:16
+  cache:
+    paths:
+      - node_modules/
+
+build:
+  stage: build
+  script:
+    - npm install
+    - npm build
+  artifacts:
+    paths:
+      - client/dist/
