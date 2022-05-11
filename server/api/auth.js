@@ -1,0 +1,59 @@
+const express = require("express");
+const crypto = require("crypto");
+const requireFields = require("../middleware/requireFields");
+const db = require("../db");
+const { createAccessToken } = require("../tokens");
+
+const router = express.Router();
+
+router.post("/register", requireFields("username", "password"), (req, res) => {
+  const uid = crypto.randomUUID().toString();
+  const salt = crypto.randomBytes(16);
+  const password = crypto.pbkdf2Sync(req.body.password, salt, 130000, 64, "SHA512");
+
+  db.query("INSERT INTO logins (uid, login_name, salt, password) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING",
+      [uid, req.body.username, salt, password],
+      (err, result) => {
+        if (err) {
+          // Something bad happened
+          res.status(500).send();
+        } else if (result.rowCount === 1) {
+          // User created, so send back a new token
+          res.status(201).json({
+            accessToken: createAccessToken(uid)
+          });
+        } else {
+          // Login name was taken probably taken already
+          res.status(403).send();
+        }
+      }
+  );
+});
+
+router.post("/login", requireFields("username", "password"), (req, res) => {
+  db.query("SELECT uid, salt, password FROM logins WHERE login_name = $1", [req.body.username],
+      (err, result) => {
+        if (err) {
+          res.status(500).send();
+          return;
+        }
+
+        if (result.rowCount !== 1) {
+          res.status(204).send();
+          return;
+        }
+
+        const password = crypto.pbkdf2Sync(req.body.password, result.rows[0].salt, 130000, 64, "SHA512");
+        if (!result.rows[0].password.equals(password)) {
+          res.status(204).send();
+          return;
+        }
+
+        res.status(200).json({
+          accessToken: createAccessToken(result.rows[0].uid)
+        });
+      }
+  );
+});
+
+module.exports = router;

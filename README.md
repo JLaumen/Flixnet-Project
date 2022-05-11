@@ -5,8 +5,10 @@
 https://www.overleaf.com/1947937918gbqqrgfddnfw
 
 ## Prerequisites
-You'll need to install [git](https://git-scm.com/) and [Node.js](https://nodejs.org/en/).
+You'll need to install [git](https://git-scm.com/), [Node.js](https://nodejs.org/en/) and [PostgreSQL](https://www.postgresql.org/).
 You also want an IDE, such as WebStorm (free for students through the GitHub Student Pack).
+
+You should probably set up a user and a database with PostgreSQL.
 
 ## Getting started
 First you need to clone this repository to your own computer. You can choose one of the following
@@ -26,11 +28,15 @@ npm run start # run the server
 npm run serve # run a client development server
 npm run build # build the client (for use with just the server) 
 ```
-Alternatively, if you're using WebStorm, you can ues the run configurations
+Alternatively, if you're using WebStorm, you can use the run configurations
 from this repository.
 
 To work on the client, you will probably need the development server for the
 client as well as the actual API.
+
+Before you run the server, go to the `config` directory and make a copy of
+`default.json` called `local.json`. Then fill in some of the fields, such as
+your database credentials.
 
 ## Working with git
 Please read up on git yourself a bit, these are the things you'll do most.

@@ -1,0 +1,51 @@
+const pg = require("pg");
+const fs = require("fs");
+const path = require("path");
+const config = require("./config");
+
+const DB_VERSION = 1;
+
+const pool = new pg.Pool(config.db);
+
+(async () => {
+  const client = await pool.connect();
+
+  try {
+    let upgrading = true;
+    while (upgrading) {
+      await client.query("BEGIN");
+
+      // Assume that the database is uninitialised
+      let currentVersion = 0;
+
+      // Check if the db_version table exists, and if it does, read the current database version
+      let result = await client.query("SELECT EXISTS (SELECT * FROM information_schema.tables WHERE table_name = 'db_version')");
+      if (result.rows[0].exists) {
+        result = await client.query("SELECT version FROM db_version");
+        if (result.rows.length !== 0) currentVersion = result.rows[0].version;
+      }
+
+      if (currentVersion > DB_VERSION) { // noinspection ExceptionCaughtLocallyJS
+        throw new Error(`Found a higher database version (${currentVersion}) than supported (${DB_VERSION})`);
+      } else if (currentVersion < DB_VERSION) {
+        // Upgrade database
+        const sql = fs.readFileSync(path.join(__dirname, `sql/${currentVersion}.sql`)).toString();
+        await client.query(sql);
+      } else {
+        // DB versions match, so stop upgrading
+        upgrading = false;
+      }
+
+      await client.query("COMMIT");
+    }
+  } catch (e) {
+    await client.query("ROLLBACK");
+    throw e;
+  } finally {
+    client.release();
+  }
+})();
+
+module.exports = {
+  query: (text, params, callback) => pool.query(text, params, callback), connect: callback => pool.connect(callback)
+};
