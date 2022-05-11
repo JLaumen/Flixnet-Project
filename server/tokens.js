@@ -17,7 +17,7 @@ function verifyAccessToken(token) {
     return null;
   }
 
-  return { id: payload.sub };
+  return { uid: payload.sub };
 }
 
 module.exports = { createAccessToken, verifyAccessToken };

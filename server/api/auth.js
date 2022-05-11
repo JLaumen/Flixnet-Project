@@ -1,43 +1,59 @@
 const express = require("express");
 const crypto = require("crypto");
 const requireFields = require("../middleware/requireFields");
+const db = require("../db");
 const { createAccessToken } = require("../tokens");
 
 const router = express.Router();
 
-let users = {};
-
-router.post("/register", requireFields("id", "name", "password"), (req, res) => {
-  if (users.hasOwnProperty(req.body.id)) {
-    res.status(403).send();
-    return;
-  }
-
+router.post("/register", requireFields("username", "password"), (req, res) => {
+  const uid = crypto.randomUUID().toString();
   const salt = crypto.randomBytes(16);
-  users[req.body.id] = {
-    id: req.body.id,
-    name: req.body.name,
-    salt: salt,
-    password: crypto.pbkdf2Sync(req.body.password, salt, 130000, 64, "SHA512")
-  };
+  const password = crypto.pbkdf2Sync(req.body.password, salt, 130000, 64, "SHA512");
 
-  res.status(201).json({ accessToken: createAccessToken(req.body.id) });
+  db.query("INSERT INTO logins (uid, login_name, salt, password) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING",
+      [uid, req.body.username, salt, password],
+      (err, result) => {
+        if (err) {
+          // Something bad happened
+          res.status(500).send();
+        } else if (result.rowCount === 1) {
+          // User created, so send back a new token
+          res.status(201).json({
+            accessToken: createAccessToken(uid)
+          });
+        } else {
+          // Login name was taken probably taken already
+          res.status(403).send();
+        }
+      }
+  );
 });
 
-router.post("/login", requireFields("id", "password"), (req, res) => {
-  const user = users[req.body.id];
-  if (!user) {
-    res.sendStatus(401);
-    return;
-  }
+router.post("/login", requireFields("username", "password"), (req, res) => {
+  db.query("SELECT uid, salt, password FROM logins WHERE login_name = $1", [req.body.username],
+      (err, result) => {
+        if (err) {
+          res.status(500).send();
+          return;
+        }
 
-  const password = crypto.pbkdf2Sync(req.body.password, user.salt, 130000, 64, "SHA512");
-  if (!user.password.equals(password)) {
-    res.status(401).send();
-    return;
-  }
+        if (result.rowCount !== 1) {
+          res.status(204).send();
+          return;
+        }
 
-  res.status(200).json({ accessToken: createAccessToken(user.id) });
+        const password = crypto.pbkdf2Sync(req.body.password, result.rows[0].salt, 130000, 64, "SHA512");
+        if (!result.rows[0].password.equals(password)) {
+          res.status(204).send();
+          return;
+        }
+
+        res.status(200).json({
+          accessToken: createAccessToken(result.rows[0].uid)
+        });
+      }
+  );
 });
 
 module.exports = router;

@@ -1,3 +1,6 @@
+# Local config
+config/local.json
+
 # Node modules
 node_modules/
 
@@ -24,6 +27,7 @@ dist/
 .idea/**/dataSources.ids
 .idea/**/dataSources.local.xml
 .idea/**/sqlDataSources.xml
+.idea/**/dataSources.xml
 .idea/**/dynamic.xml
 .idea/**/uiDesigner.xml
 .idea/**/dbnavigator.xml

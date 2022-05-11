@@ -9,6 +9,7 @@ function requireLogin(req, res, next) {
       return next();
     }
   }
+  res.set("WWW-Authenticate", "Bearer error=\"invalid_token\"")
   res.status(401).send();
 }
 
