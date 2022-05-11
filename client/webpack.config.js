@@ -31,6 +31,7 @@ module.exports = {
     port: 8080,
     proxy: { "/api": "http://localhost:8000" },
     hot: true,
-    open: true
+    open: true,
+    historyApiFallback: true
   }
 };

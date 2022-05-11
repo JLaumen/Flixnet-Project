@@ -1,7 +1,23 @@
+import React from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import Layout from "./Layout";
+import HomePage from "./HomePage";
+import SignupPage from "./SignupPage";
+import LoginPage from "./LoginPage";
 import "./App.css"
 
 function App() {
-  return <h1>This is a very cool app</h1>;
+  return <Routes>
+    <Route element={<Layout />}>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/signup" element={<SignupPage />} />
+      <Route path="/login" element={<LoginPage />} />
+
+      {/* Catch-all */}
+      <Route path="*" element={<Navigate to="/" replace={true} />}/>
+    </Route>
+  </Routes>;
 }
 
 export default App;
