@@ -1,18 +1,20 @@
 import React from "react";
-import { Outlet, NavLink } from "react-router-dom";
+import {Outlet, NavLink, Link} from "react-router-dom";
+
+import {AppBar, Box, Button, Toolbar, Typography} from "@mui/material";
 
 export default function Layout() {
   return <>
-    <div>
-      <NavLink to="/">home page</NavLink>
-      <NavLink to="/signup">sign up</NavLink>
-      <NavLink to="/login">log in</NavLink>
-    </div>
+    <AppBar position="sticky">
+      <Toolbar>
+        <Typography component={Link} to="/" variant="h6" noWrap>cool project</Typography>
+        <div>{[{to: "/signup", text: "Sign Up"}, {to: "/login", text: "Log In"}].map(val => {
+            return <Button key={val.text} component={Link} to={val.to} sx={{color: "white"}}>{val.text}</Button>;
+        })}
+        </div>
+      </Toolbar>
+    </AppBar>
 
     <Outlet />
-
-    <div>
-      <p>hello this is my footer</p>
-    </div>
   </>
 }

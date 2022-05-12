@@ -1,5 +1,8 @@
 import React from "react";
+import {Container, Grid, TextField, Typography} from "@mui/material";
 
 export default function SignupPage() {
-  return <h1>you'd expect a sign up form here</h1>
+  return <Container>
+    <Typography>hello this is where you can sign up</Typography>
+  </Container>;
 }
