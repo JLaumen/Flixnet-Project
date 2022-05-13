@@ -17,9 +17,20 @@ module.exports = {
           loader: "babel-loader",
           options: {
             presets: ["@babel/preset-env", "@babel/preset-react"],
-            plugins: [["babel-plugin-direct-import", {
-              modules: ["@mui/material", "@mui/icons-material"]
-            }]]
+            plugins: [
+              [
+                "babel-plugin-direct-import",
+                {
+                  modules: ["@mui/material", "@mui/icons-material"]
+                }
+              ],
+              [
+                "@babel/plugin-transform-runtime",
+                {
+                  "regenerator": true
+                }
+              ]
+            ]
           }
         }
       },

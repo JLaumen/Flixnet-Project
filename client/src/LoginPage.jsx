@@ -1,0 +1,83 @@
+import React from "react";
+import {
+  Alert,
+  AlertTitle,
+  Backdrop,
+  Box,
+  Button,
+  CircularProgress,
+  Container,
+  TextField, Typography
+} from "@mui/material";
+import {Navigate} from "react-router-dom";
+import AuthContext from "./AuthContext";
+
+export default function LoginPage(props) {
+  const auth = React.useContext(AuthContext);
+
+  const [username, setUsername] = React.useState("");
+  const [password, setPassword] = React.useState("");
+  const [loading, setLoading] = React.useState(false);
+  const [alert, setAlert] = React.useState(null);
+
+  let location = props.location;
+  if (!location) location = "/";
+
+  if (auth.accessToken) return <Navigate to={location} />
+
+  const handleSubmit = async () => {
+    setLoading(true);
+
+    const r = await fetch("/api/auth/login", {
+      method: "POST",
+      body: new URLSearchParams({username, password})
+    });
+
+    switch (r.status) {
+      case 200:
+        const body = await r.json();
+        auth.setAccessToken(body.accessToken);
+        break;
+      case 204:
+        setAlert({title: "Incorrect username or password", text: "Did you spell everything correctly?"});
+        break;
+      case 500:
+        setAlert({title: "Internal Server Error", text: "Something went wrong. Please try again later."});
+        break;
+      default:
+        setAlert({title: "Error", text: "Something went wrong. Please try again later."});
+    }
+
+    setLoading(false);
+  }
+  
+  return <Container maxWidth="sm" fixed>
+    <Box component="form" noValidate autoComplete="off" py={1}>
+      {alert && <Alert severity="error" onClose={() => { setAlert(null)}}>
+        <AlertTitle>{alert.title}</AlertTitle>
+        {alert.text}
+      </Alert>}
+      <TextField
+          fullWidth
+          id="username"
+          required
+          label="Username"
+          value={username}
+          onChange={e => setUsername(e.target.value)}
+      />
+      <TextField
+          fullWidth
+          id="password"
+          type="password"
+          required
+          label="Password"
+          value={password}
+          onChange={e => setPassword(e.target.value)}
+      />
+      <Button onClick={handleSubmit}>Log In</Button>
+      <Backdrop open={loading}>
+        <CircularProgress />
+      </Backdrop>
+    </Box>
+  </Container>;
+}
