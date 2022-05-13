@@ -7,7 +7,7 @@ import Layout from "./Layout";
 import HomePage from "./HomePage";
 import SignupPage from "./SignupPage";
 import LoginPage from "./LoginPage";
-import "./App.css";
+import "./App.scss";
 
 function App() {
   return <>
