@@ -6,10 +6,10 @@ import {
   Box,
   Button,
   CircularProgress,
-  Container,
+  Container, Link,
   TextField, Typography
 } from "@mui/material";
-import {Navigate} from "react-router-dom";
+import {Link as RouterLink, Navigate} from "react-router-dom";
 import AuthContext from "./AuthContext";
 
 export default function LoginPage(props) {
@@ -28,24 +28,28 @@ export default function LoginPage(props) {
   const handleSubmit = async () => {
     setLoading(true);
 
-    const r = await fetch("/api/auth/login", {
-      method: "POST",
-      body: new URLSearchParams({username, password})
-    });
+    try {
+      const r = await fetch("/api/auth/login", {
+        method: "POST",
+        body: new URLSearchParams({username, password})
+      });
 
-    switch (r.status) {
-      case 200:
-        const body = await r.json();
-        auth.setAccessToken(body.accessToken);
-        break;
-      case 204:
-        setAlert({title: "Incorrect username or password", text: "Did you spell everything correctly?"});
-        break;
-      case 500:
-        setAlert({title: "Internal Server Error", text: "Something went wrong. Please try again later."});
-        break;
-      default:
-        setAlert({title: "Error", text: "Something went wrong. Please try again later."});
+      switch (r.status) {
+        case 200:
+          const body = await r.json();
+          auth.setAccessToken(body.accessToken);
+          break;
+        case 204:
+          setAlert({title: "Incorrect username or password", text: "Did you spell everything correctly?"});
+          break;
+        case 500:
+          setAlert({title: "Internal Server Error", text: "Something went wrong. Please try again later."});
+          break;
+        default:
+          setAlert({title: "Error", text: "Something went wrong. Please try again later."});
+      }
+    } catch {
+      setAlert({title: "Connection Error", text: "Are you connected to the internet?"})
     }
 
     setLoading(false);
@@ -53,7 +57,7 @@ export default function LoginPage(props) {
   
   return <Container maxWidth="sm" fixed>
     <Box component="form" noValidate autoComplete="off" py={1}>
-      {alert && <Alert severity="error" onClose={() => { setAlert(null)}}>
+      {alert && <Alert severity="error" onClose={() => {setAlert(null)}}>
         <AlertTitle>{alert.title}</AlertTitle>
         {alert.text}
       </Alert>}
@@ -75,6 +79,8 @@ export default function LoginPage(props) {
           onChange={e => setPassword(e.target.value)}
       />
       <Button onClick={handleSubmit}>Log In</Button>
+      <Typography variant="body2">Don't have an account yet?  <Link component={RouterLink} to="/signup">Sign up</Link></Typography>
+
       <Backdrop open={loading}>
         <CircularProgress />
       </Backdrop>

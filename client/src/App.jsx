@@ -14,58 +14,16 @@ const theme = createTheme({
   palette: {
     mode: "dark"
   },
+  typography: {
+    fontFamily: "Montserrat, sans-serif"
+  },
   components: {
     MuiButton: {
       defaultProps: {
         size: 'medium'
       }
     },
-    MuiFilledInput: {
-      defaultProps: {
-        margin: 'normal'
-      }
-    },
-    MuiFormControl: {
-      defaultProps: {
-        margin: 'normal'
-      }
-    },
-    MuiFormHelperText: {
-      defaultProps: {
-        margin: 'normal'
-      }
-    },
     MuiIconButton: {
-      defaultProps: {
-        size: 'medium'
-      }
-    },
-    MuiInputBase: {
-      defaultProps: {
-        margin: 'normal'
-      }
-    },
-    MuiInputLabel: {
-      defaultProps: {
-        margin: 'normal'
-      }
-    },
-    MuiListItem: {
-      defaultProps: {
-        dense: false
-      }
-    },
-    MuiOutlinedInput: {
-      defaultProps: {
-        margin: 'normal'
-      }
-    },
-    MuiFab: {
-      defaultProps: {
-        size: 'medium'
-      }
-    },
-    MuiTable: {
       defaultProps: {
         size: 'medium'
       }
