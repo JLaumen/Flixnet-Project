@@ -1,14 +1,5 @@
 import React from "react";
-import {
-  Alert,
-  AlertTitle,
-  Backdrop,
-  Box,
-  Button,
-  CircularProgress,
-  Container, Link,
-  TextField, Typography
-} from "@mui/material";
+import {Alert, AlertTitle, Backdrop, Button, CircularProgress, Container, Grid, Link, TextField, Typography} from "@mui/material";
 import {Link as RouterLink, Navigate} from "react-router-dom";
 import AuthContext from "./AuthContext";
 
@@ -56,34 +47,42 @@ export default function LoginPage(props) {
   }
   
   return <Container maxWidth="sm" fixed>
-    <Box component="form" noValidate autoComplete="off" py={1}>
-      {alert && <Alert severity="error" onClose={() => {setAlert(null)}}>
-        <AlertTitle>{alert.title}</AlertTitle>
-        {alert.text}
-      </Alert>}
-      <TextField
-          fullWidth
-          id="username"
-          required
-          label="Username"
-          value={username}
-          onChange={e => setUsername(e.target.value)}
-      />
-      <TextField
-          fullWidth
-          id="password"
-          type="password"
-          required
-          label="Password"
-          value={password}
-          onChange={e => setPassword(e.target.value)}
-      />
-      <Button onClick={handleSubmit}>Log In</Button>
-      <Typography variant="body2">Don't have an account yet?  <Link component={RouterLink} to="/signup">Sign up</Link></Typography>
+    <Grid component="form" noValidate autoComplete="off" container spacing={2} py={2}>
+      {alert && <Grid item xs={12}>
+        <Alert severity="error" onClose={() => {setAlert(null)}}>
+          <AlertTitle>{alert.title}</AlertTitle>
+          {alert.text}
+        </Alert>
+      </Grid>}
+      <Grid item xs={12}>
+        <TextField
+            fullWidth
+            id="username"
+            label="Username"
+            value={username}
+            onChange={e => setUsername(e.target.value)}
+        />
+      </Grid>
+      <Grid item xs={12}>
+        <TextField
+            fullWidth
+            id="password"
+            type="password"
+            label="Password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+        />
+      </Grid>
+      <Grid item xs={12}>
+        <Button fullWidth variant="contained" onClick={handleSubmit}>Log In</Button>
+      </Grid>
+      <Grid item xs={12}>
+        <Typography variant="body2">Don't have an account yet?  <Link component={RouterLink} to="/signup">Sign up</Link></Typography>
+      </Grid>
+    </Grid>
 
-      <Backdrop open={loading}>
-        <CircularProgress />
-      </Backdrop>
-    </Box>
+    <Backdrop open={loading}>
+      <CircularProgress />
+    </Backdrop>
   </Container>;
 }

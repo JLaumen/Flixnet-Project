@@ -20,17 +20,14 @@ const theme = createTheme({
   components: {
     MuiButton: {
       defaultProps: {
-        size: 'medium'
+        size: 'medium',
+        disableRipple: true
       }
     },
     MuiIconButton: {
       defaultProps: {
-        size: 'medium'
-      }
-    },
-    MuiTextField: {
-      defaultProps: {
-        margin: 'dense'
+        size: 'medium',
+        disableRipple: true
       }
     },
     MuiToolbar: {
