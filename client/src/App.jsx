@@ -1,9 +1,9 @@
-import React, {useState} from "react";
+import React from "react";
 import {Routes, Route, Navigate} from "react-router-dom";
 
 import {createTheme, CssBaseline, ThemeProvider} from "@mui/material";
 
-import Layout from "./Layout";
+import Header from "./components/header/Header"
 import HomePage from "./HomePage";
 import SignupPage from "./SignupPage";
 import LoginPage from "./LoginPage";
@@ -53,7 +53,7 @@ function App() {
     <AuthContext.Provider value={{accessToken, setAccessToken}}>
       <CssBaseline />
       <Routes>
-        <Route element={<Layout />}>
+        <Route element={<Header />}>
           <Route path="/" element={<HomePage />} />
 
           {/* Dummy pages to demonstrate menu */}
