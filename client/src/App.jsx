@@ -9,12 +9,16 @@ import SignupPage from "./SignupPage";
 import LoginPage from "./LoginPage";
 import "./App.scss";
 import AuthContext from "./AuthContext";
-import {blue} from "@mui/material/colors";
 
 const theme = createTheme({
   palette: {
     mode: "dark",
-    primary: blue
+    primary: {
+      light: "#6f80ff",
+      main: "#2954df",
+      dark: "#002cac",
+      contrastText: "#fff"
+    }
   },
   typography: {
     fontFamily: "Montserrat, sans-serif"
