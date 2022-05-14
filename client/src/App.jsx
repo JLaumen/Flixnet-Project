@@ -9,10 +9,12 @@ import SignupPage from "./SignupPage";
 import LoginPage from "./LoginPage";
 import "./App.scss";
 import AuthContext from "./AuthContext";
+import {blue} from "@mui/material/colors";
 
 const theme = createTheme({
   palette: {
-    mode: "dark"
+    mode: "dark",
+    primary: blue
   },
   typography: {
     fontFamily: "Montserrat, sans-serif"
@@ -25,6 +27,12 @@ const theme = createTheme({
       }
     },
     MuiIconButton: {
+      defaultProps: {
+        size: 'medium',
+        disableRipple: true
+      }
+    },
+    MuiButtonBase: {
       defaultProps: {
         size: 'medium',
         disableRipple: true
@@ -47,6 +55,11 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
+
+          {/* Dummy pages to demonstrate menu */}
+          <Route path="/films" />
+          <Route path="/series" />
+
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/login" element={<LoginPage />} />
 
