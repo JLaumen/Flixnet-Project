@@ -9,70 +9,33 @@ import SignupPage from "./SignupPage";
 import LoginPage from "./LoginPage";
 import "./App.scss";
 import AuthContext from "./AuthContext";
+import {blue} from "@mui/material/colors";
 
 const theme = createTheme({
   palette: {
-    mode: "dark"
+    mode: "dark",
+    primary: blue
+  },
+  typography: {
+    fontFamily: "Montserrat, sans-serif"
   },
   components: {
     MuiButton: {
       defaultProps: {
-        size: 'medium'
-      }
-    },
-    MuiFilledInput: {
-      defaultProps: {
-        margin: 'normal'
-      }
-    },
-    MuiFormControl: {
-      defaultProps: {
-        margin: 'normal'
-      }
-    },
-    MuiFormHelperText: {
-      defaultProps: {
-        margin: 'normal'
+        size: 'medium',
+        disableRipple: true
       }
     },
     MuiIconButton: {
       defaultProps: {
-        size: 'medium'
+        size: 'medium',
+        disableRipple: true
       }
     },
-    MuiInputBase: {
+    MuiButtonBase: {
       defaultProps: {
-        margin: 'normal'
-      }
-    },
-    MuiInputLabel: {
-      defaultProps: {
-        margin: 'normal'
-      }
-    },
-    MuiListItem: {
-      defaultProps: {
-        dense: false
-      }
-    },
-    MuiOutlinedInput: {
-      defaultProps: {
-        margin: 'normal'
-      }
-    },
-    MuiFab: {
-      defaultProps: {
-        size: 'medium'
-      }
-    },
-    MuiTable: {
-      defaultProps: {
-        size: 'medium'
-      }
-    },
-    MuiTextField: {
-      defaultProps: {
-        margin: 'dense'
+        size: 'medium',
+        disableRipple: true
       }
     },
     MuiToolbar: {
@@ -92,6 +55,11 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
+
+          {/* Dummy pages to demonstrate menu */}
+          <Route path="/films" />
+          <Route path="/series" />
+
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/login" element={<LoginPage />} />
 
