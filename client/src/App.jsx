@@ -7,7 +7,6 @@ import Header from "./components/header/Header"
 import HomePage from "./pages/HomePage";
 import SignupPage from "./pages/SignupPage";
 import LoginPage from "./pages/LoginPage";
-import "./App.scss";
 import AuthContext from "./AuthContext";
 
 const theme = createTheme({
