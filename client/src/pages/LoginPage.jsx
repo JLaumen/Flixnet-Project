@@ -1,7 +1,7 @@
 import React from "react";
 import {Alert, AlertTitle, Backdrop, Button, CircularProgress, Container, Grid, Link, TextField, Typography} from "@mui/material";
 import {Link as RouterLink, Navigate} from "react-router-dom";
-import AuthContext from "./AuthContext";
+import AuthContext from "../AuthContext";
 
 export default function LoginPage(props) {
   const auth = React.useContext(AuthContext);
