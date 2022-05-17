@@ -34,9 +34,16 @@ from this repository.
 To work on the client, you will probably need the development server for the
 client as well as the actual API.
 
-Before you run the server, go to the `config` directory and make a copy of
-`default.json` called `local.json`. Then fill in some of the fields, such as
-your database credentials.
+Before you run the server, create a file called `config.json`:
+```json
+{
+  "db": {
+    ...
+  }
+}
+```
+The `db` section is passed to node-postgres, so you can enter your
+database credentials there.
 
 ## Working with git
 Please read up on git yourself a bit, these are the things you'll do most.

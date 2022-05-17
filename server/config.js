@@ -1,8 +1,8 @@
-let local;
+let config;
 try {
-  local = require("../config/local.json");
+  config = require("../config.json");
 } catch {
-  local = {};
+  config = {};
 }
 
-module.exports = { ...require("../config/default.json"), ...local };
+module.exports = config;

@@ -1,5 +1,5 @@
 # Local config
-config/local.json
+config.json
 
 # Node modules
 node_modules/

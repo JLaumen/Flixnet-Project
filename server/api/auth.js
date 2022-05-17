@@ -1,12 +1,18 @@
 const express = require("express");
 const crypto = require("crypto");
+const rateLimit = require("express-rate-limit");
 const requireFields = require("../middleware/requireFields");
 const db = require("../db");
 const { createAccessToken } = require("../tokens");
 
 const router = express.Router();
 
-router.post("/register", requireFields("username", "password"), (req, res) => {
+router.post("/register", rateLimit({
+  windowMs: 960000, // 10 requests per 15 minutes
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false
+}), requireFields("username", "password"), (req, res) => {
   const uid = crypto.randomUUID().toString();
   const salt = crypto.randomBytes(16);
   const password = crypto.pbkdf2Sync(req.body.password, salt, 130000, 64, "SHA512");
