@@ -1,5 +1,5 @@
 import React from "react";
-import {Outlet, NavLink, Link} from "react-router-dom";
+import {Outlet, NavLink} from "react-router-dom";
 import {
   AppBar, Avatar,
   Box,
@@ -14,7 +14,7 @@ import AuthContext from "../../AuthContext";
 function MenuButton(props) {
   const Line = styled("span")(({theme}) => ({
     position: "absolute",
-    top: "1.7rem",
+    top: "2rem",
     left: 0,
     height: 2,
     transition: theme.transitions.create(["width", "background-color"]),
@@ -30,7 +30,7 @@ function MenuButton(props) {
   }));
 
   return <ButtonBase onClick={props.onClick} component={props.to ? NavLink : undefined} to={props.to} sx={{ml: 6, my: 1}}>
-    <Typography variant="body1" fontSize="1.1rem" fontWeight={700}>{props.children}</Typography>
+    <Typography variant="body1" fontSize="1.3rem" fontWeight={700}>{props.children}</Typography>
     <Line />
   </ButtonBase>;
 }
@@ -45,8 +45,6 @@ export default function Header() {
 
   const BlueSpan = styled("span")(({theme}) => ({color: theme.palette.primary.main}));
 
-  const NoPaddingToolbar = styled(Toolbar)({paddingLeft: 0});
-
   return <>
     {/* AppBar elevation is animated, but opacity is not. Just disable elevation for now */}
     <AppBar
@@ -54,21 +52,21 @@ export default function Header() {
         elevation={0}
         position="fixed"
     >
-        <Toolbar component={Container} maxWidth="lg">
+        <Toolbar component={Container} maxWidth="xl" sx={theme => ({py: scrollTrigger ? 0 : 4, transition: theme.transitions.create(["padding-top", "padding-bottom"])})}>
           <ButtonBase component={NavLink} to="/" sx={{my: 1}}>
-            <Typography variant="body1" fontSize="1.8rem" fontWeight={500}>Fl<BlueSpan>i</BlueSpan>xnet</Typography>
+            <Typography variant="body1" fontSize="2.5rem" fontWeight={500}>Fl<BlueSpan>i</BlueSpan>xnet</Typography>
           </ButtonBase>
           <Box sx={{flexGrow: 1, display: "flex", justifyContent: "flex-end"}}>
             <MenuButton to="/films">Films</MenuButton>
             <MenuButton to="/series">Series</MenuButton>
             {auth.accessToken
                 ? <>
+                  <MenuButton to="/signup">Watchlist</MenuButton>
                   <Avatar />
                 </>
                 : <>
                   <MenuButton to="/signup">Sign Up</MenuButton>
-                  <MenuButton to="/login">Log In</MenuButton>
-                  <MenuButton onClick={() => alert("Job has a pet zebra")}>Super secret button</MenuButton>
+                  <MenuButton onClick={() => alert("Job has a pet zebra")}>Log In</MenuButton>
                 </>
             }
           </Box>
