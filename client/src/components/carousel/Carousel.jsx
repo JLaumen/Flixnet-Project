@@ -12,7 +12,7 @@ function Carousel(props) {
     return ( <><Box sx={{mb: 4}}>
             <Box sx={{display: 'flex', justifyContent: 'space-between',py: 4}}>
             <Typography variant={"h2"} sx={{fontSize: '1.5rem', fontWeight: 700}}>{props.title}</Typography>
-            <Button variant="outlined" sx={{borderColor: '#fff', borderRadius: '15px', height: 30, color: '#fff', border: 2}}>View More</Button>
+            <Button variant="outlined">View More</Button>
             </Box>
         <Swiper
             slidesPerView={6}

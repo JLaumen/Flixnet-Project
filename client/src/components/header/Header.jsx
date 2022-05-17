@@ -29,8 +29,8 @@ function MenuButton(props) {
     }
   }));
 
-  return <ButtonBase onClick={props.onClick} component={props.to ? NavLink : undefined} to={props.to} sx={{ml: 6, my: 1}}>
-    <Typography variant="body1" fontSize="1.3rem" fontWeight={700}>{props.children}</Typography>
+  return <ButtonBase onClick={props.onClick} component={props.to ? NavLink : undefined} to={props.to} sx={{ml: 6, my: 1, fontSize: "1.3rem", fontWeight: 700}}>
+    {props.children}
     <Line />
   </ButtonBase>;
 }

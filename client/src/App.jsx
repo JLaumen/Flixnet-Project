@@ -1,53 +1,14 @@
 import React from "react";
 import {Routes, Route, Navigate} from "react-router-dom";
 
-import {createTheme, CssBaseline, ThemeProvider} from "@mui/material";
+import {CssBaseline, ThemeProvider} from "@mui/material";
 
 import Header from "./components/header/Header"
 import HomePage from "./pages/HomePage";
 import SignupPage from "./pages/SignupPage";
 import LoginPage from "./pages/LoginPage";
 import AuthContext from "./AuthContext";
-
-const theme = createTheme({
-  palette: {
-    mode: "dark",
-    primary: {
-      light: "#6f80ff",
-      main: "#2954df",
-      dark: "#002cac",
-      contrastText: "#fff"
-    }
-  },
-  typography: {
-    fontFamily: "Montserrat, sans-serif"
-  },
-  components: {
-    MuiButton: {
-      defaultProps: {
-        size: 'medium',
-        disableRipple: true
-      }
-    },
-    MuiIconButton: {
-      defaultProps: {
-        size: 'medium',
-        disableRipple: true
-      }
-    },
-    MuiButtonBase: {
-      defaultProps: {
-        size: 'medium',
-        disableRipple: true
-      }
-    },
-    MuiToolbar: {
-      defaultProps: {
-        variant: 'regular'
-      }
-    }
-  }
-});
+const theme = require("./theme");
 
 function App() {
   const [accessToken, setAccessToken] = React.useState();

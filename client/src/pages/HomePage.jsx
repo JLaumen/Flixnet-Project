@@ -2,7 +2,8 @@ import React from "react";
 import "swiper/scss";
 import HeroSlide from "../components/hero-slide/HeroSlide";
 import Carousel from "../components/carousel/Carousel"
-import {Container} from "@mui/material";
+import {Button, Container, IconButton} from "@mui/material";
+import {DeleteForever} from "@mui/icons-material";
 
 export default function HomePage() {
   return <>
