@@ -11,13 +11,15 @@ export default function HeroSlide() {
             slidesPerView={1}
             navigation={true}
             pagination={true}
-            mousewheel={true}
+            mousewheel={{
+                forceToAxis: true
+            }}
             keyboard={true}
             modules={[Navigation, Pagination, Mousewheel, Keyboard]}
             className="mySwiper"
         >
             {[...Array(10).keys()].map(n => <SwiperSlide key={n}>
-                <Box sx={(theme) => ({height: 600, backgroundColor: theme.palette.primary.main})} >
+                <Box sx={(theme) => ({height: "100vh", backgroundColor: theme.palette.primary.main})} >
                     <Container>
                         <Typography variant={"h2"}>Film</Typography>
                         <Typography>Cool film</Typography>
