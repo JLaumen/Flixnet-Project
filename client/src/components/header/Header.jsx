@@ -46,31 +46,35 @@ export default function Header() {
   const BlueSpan = styled("span")(({theme}) => ({color: theme.palette.primary.main}));
 
   return <>
-    {/* AppBar elevation is animated, but opacity is not. Just disable elevation for now */}
     <AppBar
-        color={scrollTrigger ? "primary" : "transparent"}
         elevation={0}
         position="fixed"
+        sx={theme => ({
+          backgroundColor: scrollTrigger ? theme.palette.background.paper : "transparent",
+          transition: theme.transitions.create("background-color")
+        })}
     >
-        <Toolbar component={Container} maxWidth="xl" sx={theme => ({py: scrollTrigger ? 0 : 4, transition: theme.transitions.create(["padding-top", "padding-bottom"])})}>
-          <ButtonBase component={NavLink} to="/" sx={{my: 1}}>
-            <Typography variant="body1" fontSize="2.5rem" fontWeight={500}>Fl<BlueSpan>i</BlueSpan>xnet</Typography>
-          </ButtonBase>
-          <Box sx={{flexGrow: 1, display: "flex", justifyContent: "flex-end"}}>
-            <MenuButton to="/films">Films</MenuButton>
-            <MenuButton to="/series">Series</MenuButton>
-            {auth.accessToken
-                ? <>
-                  <MenuButton to="/signup">Watchlist</MenuButton>
-                  <Avatar />
-                </>
-                : <>
-                  <MenuButton to="/signup">Sign Up</MenuButton>
-                  <MenuButton onClick={() => alert("Job has a pet zebra")}>Log In</MenuButton>
-                </>
-            }
-          </Box>
-        </Toolbar>
+      <Toolbar component={Container} maxWidth="xl" sx={theme => ({
+        pt: scrollTrigger ? 0 : 4, transition: theme.transitions.create(["padding-top"])
+      })}>
+        <ButtonBase component={NavLink} to="/" sx={{my: 1}}>
+          <Typography variant="body1" fontSize="2.5rem" fontWeight={500}>Fl<BlueSpan>i</BlueSpan>xnet</Typography>
+        </ButtonBase>
+        <Box sx={{flexGrow: 1, display: "flex", justifyContent: "flex-end"}}>
+          <MenuButton to="/films">Films</MenuButton>
+          <MenuButton to="/series">Series</MenuButton>
+          {auth.accessToken
+              ? <>
+                <MenuButton to="/signup">Watchlist</MenuButton>
+                <Avatar />
+              </>
+              : <>
+                <MenuButton to="/signup">Sign Up</MenuButton>
+                <MenuButton onClick={() => alert("Job has a pet zebra")}>Log In</MenuButton>
+              </>
+          }
+        </Box>
+      </Toolbar>
     </AppBar>
     {/*<Toolbar />*/}
 
