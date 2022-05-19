@@ -8,6 +8,8 @@ import HomePage from "./pages/HomePage";
 import SignupPage from "./pages/SignupPage";
 import LoginPage from "./pages/LoginPage";
 import AuthContext from "./AuthContext";
+import FilmPage from "./pages/FilmPage";
+import DetailPage from "./pages/DetailPage";
 const theme = require("./theme");
 
 function App() {
@@ -21,11 +23,12 @@ function App() {
           <Route path="/" element={<HomePage />} />
 
           {/* Dummy pages to demonstrate menu */}
-          <Route path="/films" />
+          <Route path="/films" element={<FilmPage/>}/>
           <Route path="/series" />
 
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/film" element={<DetailPage />} />
 
           {/* Catch-all */}
           <Route path="*" element={<Navigate to="/" replace={true} />}/>

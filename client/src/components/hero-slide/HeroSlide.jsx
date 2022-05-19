@@ -4,7 +4,7 @@ import "swiper/scss";
 import "swiper/scss/navigation";
 import "swiper/scss/pagination";
 import {Box, Container, Typography} from "@mui/material";
-import {Keyboard, Mousewheel, Navigation, Pagination, Parallax} from "swiper";
+import {Autoplay, Keyboard, Mousewheel, Navigation, Pagination, Parallax} from "swiper";
 
 export default function HeroSlide() {
   return <Swiper
@@ -18,8 +18,13 @@ export default function HeroSlide() {
       mousewheel={{
         forceToAxis: true
       }}
+      speed={700}
+      autoplay={{
+          delay: 5000,
+          disableOnInteraction: false,
+      }}
       keyboard={true}
-      modules={[Navigation, Pagination, Mousewheel, Keyboard, Parallax]}
+      modules={[Autoplay, Navigation, Pagination, Mousewheel, Keyboard, Parallax]}
   ><div
       slot="container-start"
       style={{
@@ -52,7 +57,7 @@ function HeroSlideItem(props) {
         <Container maxWidth="xl">
           <Box sx={{pt: 30, maxWidth: 0.4}}>
             <Typography variant={"h2"} sx={{fontSize: '5rem', fontWeight: 700, lineHeight: 1}}>{props.title}</Typography>
-            <Typography sx={{fontWeight: 700}}>{props.desc}</Typography>
+            <Typography sx={{fontWeight: 700, mt: 2}}>{props.desc}</Typography>
           </Box>
         </Container>
       </Box>

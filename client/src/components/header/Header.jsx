@@ -14,7 +14,7 @@ import AuthContext from "../../AuthContext";
 function MenuButton(props) {
   const Line = styled("span")(({theme}) => ({
     position: "absolute",
-    top: "2rem",
+    top: "2.3rem",
     left: 0,
     height: 2,
     transition: theme.transitions.create(["width", "background-color"]),
@@ -29,7 +29,7 @@ function MenuButton(props) {
     }
   }));
 
-  return <ButtonBase onClick={props.onClick} component={props.to ? NavLink : undefined} to={props.to} sx={{ml: 6, my: 1, fontSize: "1.3rem", fontWeight: 700}}>
+  return <ButtonBase onClick={props.onClick} component={props.to ? NavLink : undefined} to={props.to} sx={{ml: 6, my: 1, fontSize: "1.5rem", fontWeight: 700}}>
     {props.children}
     <Line />
   </ButtonBase>;

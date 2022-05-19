@@ -6,6 +6,7 @@ import {Button, Container, IconButton} from "@mui/material";
 import {DeleteForever} from "@mui/icons-material";
 
 export default function HomePage() {
+  window.scrollTo(0,0);
   return <>
     <HeroSlide/>
     <Container maxWidth="xl">
