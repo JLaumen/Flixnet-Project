@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const config = require("./config");
 
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 const pool = new pg.Pool(config.db);
 
