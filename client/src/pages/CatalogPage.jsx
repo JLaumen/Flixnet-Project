@@ -4,7 +4,7 @@ import {Box, Button, Container, IconButton, TextField, Toolbar} from "@mui/mater
 import {MovieGrid} from "../components/movie-grid/MovieGrid";
 import {Search} from "@mui/icons-material";
 
-export default function FilmPage() {
+export default function CatalogPage() {
     window.scrollTo(0,0);
     return <>
         <Toolbar/>

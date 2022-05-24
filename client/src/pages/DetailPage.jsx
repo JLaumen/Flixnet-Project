@@ -1,9 +1,8 @@
 import React from "react";
 
 import {Box, Button, Container, IconButton, TextField, Toolbar, Typography} from "@mui/material";
-import {SwiperSlide} from "swiper/react";
-import {MovieItem} from "../components/movie-item/MovieItem";
 import {AccessTime, CalendarToday, PlayArrow, PlaylistAdd, Star, StarBorder} from "@mui/icons-material";
+import Carousel from "../components/carousel/Carousel";
 
 export default function DetailPage() {
     window.scrollTo(0,0);
@@ -12,13 +11,15 @@ export default function DetailPage() {
         <Box sx={{ position: "absolute",
             left: 0,
             top: 0,
+            zIndex: -1,
             width: "100vw",
             height: "50vh",
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundImage: "linear-gradient(to top, #121212, rgba(0, 0, 0, 0.5)), url(\"https://static.filmvandaag.nl/news/9300/avengers-endgame-tv.jpg?ts=1648800844\")"
         }}>
-        <Container maxWidth="lg" sx={{display: 'flex', justifyContent: 'space-between', pt: 35}}>
+        </Box>
+        <Container maxWidth="lg" sx={{display: 'flex', justifyContent: 'space-between', pt: 25}}>
             <Box sx={{
                 width: "31%",
                 height: "60vh",
@@ -30,7 +31,7 @@ export default function DetailPage() {
             <Box sx={{width: '66%'}}>
                 <Typography variant={"h2"} sx={{fontSize: '4rem', fontWeight: 700, lineHeight: 1}}>Avengers: Endgame</Typography>
                 <Box sx={{display: 'flex', justifyContent: 'space-between',mt: 3}}>
-                    <Box sx={{width: '70%'}}>
+                    <Box sx={{width: '80%'}}>
                         {Array.from(Array(4)).map((_, i) => (
                             <Button variant="outlined" sx={(theme) => ({backgroundColor: theme.palette.common.black,mr: 1, py:0.4, px: 3})}>Action</Button>
                         ))}
@@ -64,9 +65,8 @@ export default function DetailPage() {
                 </Box>
             </Box>
         </Container>
-        </Box>
-        <Container maxWidth="xl" sx={{mt: 10}}>
-
+        <Container maxWidth="xl" sx={{mt:7}}>
+            <Carousel title="Similar films"/>
         </Container>
     </>;
 }

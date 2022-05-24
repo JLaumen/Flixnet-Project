@@ -40,13 +40,13 @@ export default function HeroSlide() {
       data-swiper-parallax="-23%"
   ></div>
     <SwiperSlide>
-      <HeroSlideItem title="Create Your Watchlist" desc="Look at a collection of over a million films. Sort on genre, actor or director. Do you want to watch the film? Add it to your watchlist."/>
+      <HeroSlideItem title="1. Create Your Watchlist" desc="Look at a collection of over a million films. Sort on genre, actor or director. Do you want to watch the film? Add it to your watchlist."/>
     </SwiperSlide>
     <SwiperSlide>
-      <HeroSlideItem title="Add Your Friends" desc="Invite your best friend (or not so best friends) for a film night. Select the watching providers of you and your friends. Are you in a specif mood? Specify the genre of the films you want to see."/>
+      <HeroSlideItem title="2. Add Your Friends" desc="Invite your best friend (or not so best friends) for a film night. Select the watching providers of you and your friends. Are you in a specif mood? Specify the genre of the films you want to see."/>
     </SwiperSlide>
     <SwiperSlide>
-      <HeroSlideItem title="Sit Back and eat Popcorn " desc="Our advanced AI (if statements) will choose a film suitable to all your friends. Never argue about choosing a film anymore. Enjoy!"/>
+      <HeroSlideItem title="3. Sit Back and eat Popcorn " desc="Our advanced AI (if statements) will choose a film suitable to all your friends. Never argue about choosing a film anymore. Enjoy!"/>
     </SwiperSlide>
   </Swiper>;
 }

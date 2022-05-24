@@ -11,7 +11,7 @@ function Carousel(props) {
     const item={};
 
     return ( <><Box sx={{mb: 4}}>
-            <Box sx={{display: 'flex', justifyContent: 'space-between',py: 4}}>
+            <Box sx={{display: 'flex', justifyContent: 'space-between',py: 2}}>
             <Typography variant={"h2"} sx={{fontSize: '1.5rem', fontWeight: 700}}>{props.title}</Typography>
             <Button variant="outlined">View More</Button>
             </Box>

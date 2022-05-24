@@ -4,7 +4,7 @@ import {Link} from "react-router-dom";
 
 export function MovieItem(props) {
     return (
-            <Box component={Link} to="/film"
+            <Box component={Link} to="/film/8175893"
              sx={(theme) => ({
                  transition: theme.transitions.create(["color"]),
                  textDecoration: 'none',

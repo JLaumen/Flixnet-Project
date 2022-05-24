@@ -58,7 +58,7 @@ export default function Header() {
         pt: scrollTrigger ? 0 : 4, transition: theme.transitions.create(["padding-top"])
       })}>
         <ButtonBase component={NavLink} to="/" sx={{my: 1}}>
-          <Typography variant="body1" fontSize="2.5rem" fontWeight={500}>Fl<BlueSpan>i</BlueSpan>xnet</Typography>
+          <Typography variant="body1" fontSize="2.8rem" fontWeight={500}>Fl<BlueSpan>i</BlueSpan>xnet</Typography>
         </ButtonBase>
         <Box sx={{flexGrow: 1, display: "flex", justifyContent: "flex-end"}}>
           <MenuButton to="/films">Films</MenuButton>
