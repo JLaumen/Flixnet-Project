@@ -11,18 +11,32 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /.(js|jsx)$/,
+        test: /\.(js|jsx)$/,
         exclude: /(node_modules|bower_components)/,
         use: {
           loader: "babel-loader",
           options: {
-            presets: ["@babel/preset-env", "@babel/preset-react"]
+            presets: ["@babel/preset-env", "@babel/preset-react"],
+            plugins: [
+              [
+                "babel-plugin-direct-import",
+                {
+                  modules: ["@mui/material", "@mui/icons-material"]
+                }
+              ],
+              [
+                "@babel/plugin-transform-runtime",
+                {
+                  "regenerator": true
+                }
+              ]
+            ]
           }
         }
       },
       {
-        test: /.css$/,
-        use: ["style-loader", "css-loader"]
+        test: /\.s[ac]ss$/,
+        use: ["style-loader", "css-loader", "sass-loader"]
       }
     ]
   },
@@ -31,6 +45,7 @@ module.exports = {
     port: 8080,
     proxy: { "/api": "http://localhost:8000" },
     hot: true,
-    open: true
+    open: true,
+    historyApiFallback: true
   }
 };
