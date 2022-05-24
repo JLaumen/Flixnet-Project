@@ -22,4 +22,6 @@ router.get("/me", requireLogin, (req, res) => {
   res.status(200).json(req.user);
 });
 
+router.use(require("./tmdb"));
+
 module.exports = router;
