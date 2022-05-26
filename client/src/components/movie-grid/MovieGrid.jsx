@@ -2,15 +2,16 @@ import {Box, Container, Grid, Typography} from "@mui/material";
 import React, {useEffect, useState} from "react";
 import {MovieItem} from "../movie-item/MovieItem";
 import {useParams} from "react-router-dom";
+import {SwiperSlide} from "swiper/react";
 
 export function MovieGrid(props) {
-    const { category } = props.category;
-    const [item, setItem] = useState(null);
+    const category = props.category;
+    const [items, setItems] = useState(null);
 
     useEffect(() => {
-        fetch("/api/film/87727")
+        fetch("/api/"+category+"/popular")
             .then(response => response.json())
-            .then(json => setItem(json))
+            .then(json => setItems(json))
             .catch(err => {
                 /* handle hier trouwens even je errors, als iemand plotseling offline is wil je niet dat dingen ontploffen */
             });
@@ -18,11 +19,11 @@ export function MovieGrid(props) {
 
     return ( <>
                 <Grid container spacing={{ xs: 1}} columns={{ xs: 2, sm: 8, md: 12 }}>
-                    {Array.from(Array(40)).map((_, i) => (
-                        <Grid item xs={2} sm={2} md={2} key={i}>
-                            <MovieItem item={item}/>
-                        </Grid>
-                    ))}
+                    {
+                        items? items.results.map((item, i) => <Grid item xs={2} sm={2} md={2} key={i}>
+                            <MovieItem item={item} category={category}/>
+                        </Grid>) : "wtf is going on"
+                    }
                 </Grid>
         </>
     );

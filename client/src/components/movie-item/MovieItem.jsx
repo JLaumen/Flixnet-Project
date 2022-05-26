@@ -4,9 +4,10 @@ import {Link} from "react-router-dom";
 
 export function MovieItem(props) {
     const item = props.item;
+    const category = props.category
 
     return (
-            <Box component={Link} to={item? `/films/${item.id}` : "/film/8765678"}
+            <Box component={Link} to={item? `/${category}/${item.id}` : "/film/8765678"}
              sx={(theme) => ({
                  transition: theme.transitions.create(["color"]),
                  textDecoration: 'none',
@@ -27,7 +28,7 @@ export function MovieItem(props) {
                 },
             })} >
             </Box>
-            <Typography sx={{fontSize: '1.1rem', fontWeight: 700, py: 1}}>{item? item.title : "Avengers: Endgame"}</Typography>
+            <Typography sx={{fontSize: '1.1rem', fontWeight: 700, py: 1}}>{item? (item.original_title || item.original_name) : "Avengers: Endgame"}</Typography>
             </Box>
     );
 }

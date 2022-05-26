@@ -48,6 +48,9 @@ export default function LoginPage(props) {
   
   return <Container maxWidth="sm" fixed>
     <Grid component="form" noValidate autoComplete="off" container spacing={2} py={2}>
+      <Grid item xs={12}>
+        <Typography variant="h4">Log In</Typography>
+      </Grid>
       {alert && <Grid item xs={12}>
         <Alert severity="error" onClose={() => {setAlert(null)}}>
           <AlertTitle>{alert.title}</AlertTitle>

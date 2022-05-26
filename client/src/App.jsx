@@ -5,8 +5,6 @@ import {CssBaseline, ThemeProvider} from "@mui/material";
 
 import Header from "./components/header/Header"
 import HomePage from "./pages/HomePage";
-import SignupPage from "./pages/SignupPage";
-import LoginPage from "./pages/LoginPage";
 import AuthContext from "./AuthContext";
 import CatalogPage from "./pages/CatalogPage";
 import DetailPage from "./pages/DetailPage";
@@ -24,12 +22,10 @@ function App() {
 
           {/* Dummy pages to demonstrate menu */}
           <Route path="/:category" element={<CatalogPage />}/>
+          <Route path="/:category/genre/:id" element={<CatalogPage />}/>
 
           <Route path="/:category/search/:keyword" element={<CatalogPage />} />
           <Route path="/:category/:id" element={<DetailPage />} />
-
-          <Route path="/signup" element={<SignupPage />} />
-          <Route path="/login" element={<LoginPage />} />
 
           {/* Catch-all */}
           <Route path="*" element={<Navigate to="/" replace={true} />}/>

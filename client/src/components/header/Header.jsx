@@ -10,6 +10,8 @@ import {
   useScrollTrigger
 } from "@mui/material";
 import AuthContext from "../../AuthContext";
+import LoginPage from "../../pages/LoginPage";
+import SignupPage from "../../pages/SignupPage"
 
 function MenuButton(props) {
   const Line = styled("span")(({theme}) => ({
@@ -99,32 +101,7 @@ export default function Header() {
       <Fade in={openSignup}>
         <Box sx={(theme) => ({backgroundColor: theme.palette.background.paper, position: 'absolute', width: '30%',  top: '50%',
           left: '50%', transform: 'translate(-50%, -50%)', p:5, borderRadius: '15px'})}>
-          <Typography variant="h4" component="h2">
-            Sign Up
-          </Typography>
-          <TextField
-              label="Displayname"
-              id="outlined-size-small"
-              size="small"
-              sx={{width: '100%', mt: 2}}
-          />
-          <TextField
-              label="Username"
-              id="outlined-size-small"
-              size="small"
-              sx={{width: '100%', mt: 2}}
-          />
-          <TextField
-              label="Password"
-              id="outlined-size-small"
-              size="small"
-              sx={{width: '100%', mt: 2}}
-              type="password"
-          />
-          <Typography sx={{ mt: 1 }} onClick={handleLoginOpen}>
-            Already have an account? <BlueSpan>Log In.</BlueSpan>
-          </Typography>
-          <Button sx={{mt: 4}} variant="contained">Sign Up</Button>
+          <SignupPage />
         </Box>
       </Fade>
     </Modal>
@@ -143,26 +120,7 @@ export default function Header() {
       <Fade in={openLogin}>
         <Box sx={(theme) => ({backgroundColor: theme.palette.background.paper, position: 'absolute', width: '30%',  top: '50%',
           left: '50%', transform: 'translate(-50%, -50%)', p:5, borderRadius: '15px'})}>
-          <Typography variant="h4" component="h2">
-            Log In
-          </Typography>
-          <TextField
-              label="Username"
-              id="outlined-size-small"
-              size="small"
-              sx={{width: '100%', mt: 2}}
-          />
-          <TextField
-              label="Password"
-              id="outlined-size-small"
-              size="small"
-              sx={{width: '100%', mt: 2}}
-              type="password"
-          />
-          <Typography sx={{ mt: 1 }} onClick={handleSignupOpen}>
-            Haven't registered yet? <BlueSpan>Sign Up.</BlueSpan>
-          </Typography>
-          <Button sx={{mt: 4}} variant="contained">Log In</Button>
+          <LoginPage/>
         </Box>
       </Fade>
     </Modal>

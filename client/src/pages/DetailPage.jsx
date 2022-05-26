@@ -11,7 +11,7 @@ export default function DetailPage() {
     const [item, setItem] = useState(null);
 
     useEffect(() => {
-        fetch("/api/film/"+id)
+        fetch("/api/"+category+"/"+id)
             .then(response => response.json())
             .then(json => setItem(json))
             .catch(err => {
@@ -47,7 +47,7 @@ export default function DetailPage() {
                 borderRadius: '15px'
             }}></Box>
             <Box sx={{width: '66%'}}>
-                <Typography variant={"h2"} sx={{fontSize: '4rem', fontWeight: 700, lineHeight: 1}}>{item.title}</Typography>
+                <Typography variant={"h2"} sx={{fontSize: '4rem', fontWeight: 700, lineHeight: 1}}>{item.original_title || item.original_name}</Typography>
                 <Box sx={{display: 'flex', justifyContent: 'space-between',mt: 3}}>
                     <Box sx={{width: '80%'}}>
                         {
@@ -66,7 +66,7 @@ export default function DetailPage() {
                     </Box>
                 </Box>
                 <Box sx={{display: 'flex', alignItems: 'center', mt: 3}}>
-                    <StarBorder sx={{fontSize: '1.2rem', mr: 0.4}}/>{item.vote_average}<AccessTime sx={{fontSize: '1rem', mx: 0.4}}/>{item.runtime} min<CalendarToday sx={{fontSize: '1rem', mx: 0.4}}/>{item.release_date.substr(0,4)}
+                    <StarBorder sx={{fontSize: '1.2rem', mr: 0.4}}/>{item.vote_average}<AccessTime sx={{fontSize: '1rem', mx: 0.4}}/>{item.runtime || item.episode_run_time} min<CalendarToday sx={{fontSize: '1rem', mx: 0.4}}/>{category==="film"? item.release_date.substr(0,4) : item.first_air_date.substr(0,4)}
                 </Box>
                 <Typography sx={{mt: 3, lineHeight: 1.3}}>{item.overview}</Typography>
                 <Typography sx={{fontSize: '2rem', mt: 3, fontWeight: 500}}>Cast</Typography>
@@ -86,7 +86,7 @@ export default function DetailPage() {
             </Box>
         </Container>
         <Container maxWidth="xl" sx={{mt:7}}>
-            <Carousel title="Similar films" item={item}/>
+            <Carousel title="Similar films" category={category}/>
         </Container>
                 </>
             )
