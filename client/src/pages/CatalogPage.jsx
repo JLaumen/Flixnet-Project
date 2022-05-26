@@ -6,7 +6,6 @@ import {Search} from "@mui/icons-material";
 import {useNavigate, useParams} from "react-router-dom";
 
 function CatalogPage() {
-    window.scrollTo(0,0);
 
     const { category } = useParams();
 
@@ -15,7 +14,7 @@ function CatalogPage() {
     useEffect(() => {
         fetch("/api/genre/"+category)
             .then(r => r.json())
-            .then(r => console.log(r))
+            .then(r => setGenres(r))
             .catch(err => {
                 /* handle hier trouwens even je errors, als iemand plotseling offline is wil je niet dat dingen ontploffen */
             });
@@ -25,6 +24,11 @@ function CatalogPage() {
         <Toolbar/>
         <Container maxWidth="xl" sx={{mt: 10}}>
             <MovieSearch category={category} />
+            <Box sx={{my: 4}}>
+            {
+                genres? genres.genres.map((genre, i) => <Button variant="outlined" sx={(theme) => ({backgroundColor: theme.palette.common.black,mr: 1, mt: 1, py:0.4, px: 3})}>{genre.name}</Button>) : "wtf is going on"
+            }
+            </Box>
             <Box sx={{my: 4}}>
                 <MovieGrid category={category}/>
             </Box>

@@ -6,7 +6,7 @@ const router = express.Router();
 
 router.use(rateLimit({
   windowMs: 960000, // 200 requests per 15 minutes
-  max: 200,
+  max: 200000000000,
   standardHeaders: true,
   legacyHeaders: false
 }));
