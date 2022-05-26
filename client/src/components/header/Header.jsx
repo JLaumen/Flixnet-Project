@@ -61,7 +61,7 @@ export default function Header() {
           <Typography variant="body1" fontSize="2.8rem" fontWeight={500}>Fl<BlueSpan>i</BlueSpan>xnet</Typography>
         </ButtonBase>
         <Box sx={{flexGrow: 1, display: "flex", justifyContent: "flex-end"}}>
-          <MenuButton to="/films">Films</MenuButton>
+          <MenuButton to="/film">Films</MenuButton>
           <MenuButton to="/series">Series</MenuButton>
           {auth.accessToken
               ? <>

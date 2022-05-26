@@ -8,7 +8,7 @@ import {Keyboard, Mousewheel, Navigation, Pagination} from "swiper";
 import {MovieItem} from "../movie-item/MovieItem";
 
 function Carousel(props) {
-    const item={};
+    const item = props.item;
 
     return ( <><Box sx={{mb: 4}}>
             <Box sx={{display: 'flex', justifyContent: 'space-between',py: 2}}>
@@ -23,7 +23,8 @@ function Carousel(props) {
             slidesPerView={1}
             slidesPerGroupSkip={1}
             speed={800}
-            pagination={true}
+            loop={true}
+            loopFillGroupWithBlank={true}
             navigation={true}
             breakpoints={{
                 769: {
@@ -41,7 +42,7 @@ function Carousel(props) {
         >
             {Array.from(Array(40)).map((_, i) => (
                 <SwiperSlide key={i}>
-                    <MovieItem/>
+                    <MovieItem item={item}/>
                 </SwiperSlide>
             ))}
         </Swiper>

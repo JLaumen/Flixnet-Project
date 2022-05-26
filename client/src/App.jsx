@@ -23,14 +23,13 @@ function App() {
           <Route path="/" element={<HomePage />} />
 
           {/* Dummy pages to demonstrate menu */}
-          <Route path="/films" element={<CatalogPage/>}/>
-          <Route path="/series" />
+          <Route path="/:category" element={<CatalogPage />}/>
 
           <Route path="/:category/search/:keyword" element={<CatalogPage />} />
+          <Route path="/:category/:id" element={<DetailPage />} />
 
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/:category/:id" element={<DetailPage />} />
 
           {/* Catch-all */}
           <Route path="*" element={<Navigate to="/" replace={true} />}/>

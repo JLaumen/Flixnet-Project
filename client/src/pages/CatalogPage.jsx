@@ -1,27 +1,32 @@
-import React from "react";
+import React, {useCallback, useEffect, useState} from "react";
 
 import {Box, Button, Container, IconButton, TextField, Toolbar} from "@mui/material";
 import {MovieGrid} from "../components/movie-grid/MovieGrid";
 import {Search} from "@mui/icons-material";
+import {useNavigate, useParams} from "react-router-dom";
 
-export default function CatalogPage() {
+function CatalogPage() {
     window.scrollTo(0,0);
+
+    const { category } = useParams();
+
+    const [genres, setGenres] = useState(null);
+
+    useEffect(() => {
+        fetch("/api/genre/"+category)
+            .then(r => r.json())
+            .then(r => console.log(r))
+            .catch(err => {
+                /* handle hier trouwens even je errors, als iemand plotseling offline is wil je niet dat dingen ontploffen */
+            });
+    });
+
     return <>
         <Toolbar/>
         <Container maxWidth="xl" sx={{mt: 10}}>
-            <Box sx={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', width: '22.5vw'}}>
-                <TextField
-                    label="Enter keyword"
-                    id="outlined-size-small"
-                    size="small"
-                    sx={{width: '20vw'}}
-                />
-                <IconButton sx={(theme) => ({color: theme.palette.common.white, backgroundColor: theme.palette.primary.main})} component="span">
-                    <Search/>
-                </IconButton>
-            </Box>
+            <MovieSearch category={category} />
             <Box sx={{my: 4}}>
-                <MovieGrid/>
+                <MovieGrid category={category}/>
             </Box>
             <Box sx={{display: 'flex', justifyContent: 'center', my: 4}}>
                 <Button variant="outlined">Load more</Button>
@@ -29,3 +34,50 @@ export default function CatalogPage() {
         </Container>
     </>;
 }
+
+const MovieSearch = props => {
+
+    const navigate = useNavigate();
+
+    const [keyword, setKeyword] = useState(props.keyword ? props.keyword : '');
+
+    const goToSearch = useCallback(
+        () => {
+            if (keyword.trim().length > 0) {
+                navigate(`/${props.category}/search/${keyword}`);
+            }
+        },
+        [keyword, props.category, history]
+    );
+
+    useEffect(() => {
+        const enterEvent = (e) => {
+            e.preventDefault();
+            if (e.keyCode === 13) {
+                goToSearch();
+            }
+        }
+        document.addEventListener('keyup', enterEvent);
+        return () => {
+            document.removeEventListener('keyup', enterEvent);
+        };
+    }, [keyword, goToSearch]);
+
+    return (
+        <Box sx={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', width: '22.5vw'}}>
+            <TextField
+                label="Enter keyword"
+                id="outlined-size-small"
+                size="small"
+                sx={{width: '20vw'}}
+                value={keyword}
+                onChange={(e) => setKeyword(e.target.value)}
+            />
+            <IconButton sx={(theme) => ({color: theme.palette.common.white, backgroundColor: theme.palette.primary.main})} component="span" onClick={goToSearch}>
+                <Search/>
+            </IconButton>
+        </Box>
+    )
+}
+
+export default CatalogPage;
