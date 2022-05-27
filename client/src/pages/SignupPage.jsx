@@ -80,7 +80,7 @@ export default function LoginPage(props) {
         <Button fullWidth variant="contained" onClick={handleSubmit}>Sign Up</Button>
       </Grid>
       <Grid item xs={12}>
-        <Typography variant="body2">Already have an account?  <Link component={RouterLink} to="/login">Log In</Link></Typography>
+        <Typography variant="body2">Already have an account?  <Link onClick={props.switchModal}>Log In</Link></Typography>
       </Grid>
     </Grid>
 

@@ -17,7 +17,7 @@ export function MovieItem(props) {
                  },
              })} >
             <Box sx={(theme) => ({
-                height: '40vh',
+                height: '387.2px',
                 borderRadius: '15px',
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',

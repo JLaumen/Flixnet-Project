@@ -3,7 +3,7 @@ import React, {useCallback, useEffect, useState} from "react";
 import {Box, Button, Container, IconButton, TextField, Toolbar} from "@mui/material";
 import {MovieGrid} from "../components/movie-grid/MovieGrid";
 import {Search} from "@mui/icons-material";
-import {useNavigate, useParams} from "react-router-dom";
+import {NavLink, useNavigate, useParams} from "react-router-dom";
 
 function CatalogPage() {
 
@@ -26,7 +26,7 @@ function CatalogPage() {
             <MovieSearch category={category} />
             <Box sx={{my: 4}}>
             {
-                genres? genres.genres.map((genre, i) => <Button variant="outlined" sx={(theme) => ({backgroundColor: theme.palette.common.black,mr: 1, mt: 1, py:0.4, px: 3})}>{genre.name}</Button>) : "wtf is going on"
+                genres? genres.genres.map((genre, i) => <Button variant="outlined" component={NavLink} to={"/"+category+"/genre/"+genre.id} sx={(theme) => ({backgroundColor: theme.palette.common.black,mr: 1, mt: 1, py:0.4, px: 3})}>{genre.name}</Button>) : "wtf is going on"
             }
             </Box>
             <Box sx={{my: 4}}>
@@ -68,12 +68,12 @@ const MovieSearch = props => {
     }, [keyword, goToSearch]);
 
     return (
-        <Box sx={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', width: '22.5vw'}}>
+        <Box sx={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', width: '25%'}}>
             <TextField
                 label="Enter keyword"
                 id="outlined-size-small"
                 size="small"
-                sx={{width: '20vw'}}
+                sx={{width: '85%'}}
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
             />

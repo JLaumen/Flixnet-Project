@@ -3,7 +3,7 @@ import React, {useEffect, useState} from "react";
 import {Box, Button, Container, IconButton, TextField, Toolbar, Typography} from "@mui/material";
 import {AccessTime, CalendarToday, PlayArrow, PlaylistAdd, Star, StarBorder} from "@mui/icons-material";
 import Carousel from "../components/carousel/Carousel";
-import {useParams} from "react-router-dom";
+import {NavLink, useParams} from "react-router-dom";
 
 export default function DetailPage() {
 
@@ -40,7 +40,7 @@ export default function DetailPage() {
         <Container maxWidth="lg" sx={{display: 'flex', justifyContent: 'space-between', pt: 25}}>
             <Box sx={{
                 width: "31%",
-                height: "60vh",
+                height: "580.8px",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 backgroundImage: `url(https://image.tmdb.org/t/p/w500/${(item.poster_path)})`,
@@ -52,7 +52,7 @@ export default function DetailPage() {
                     <Box sx={{width: '80%'}}>
                         {
                             item.genres && item.genres.slice(0, 5).map((genre, i) => (
-                                <Button variant="outlined" sx={(theme) => ({backgroundColor: theme.palette.common.black,mr: 1, py:0.4, px: 3})}>{genre.name}</Button>
+                                <Button variant="outlined" component={NavLink} to={"/"+category+"/genre/"+genre.id} sx={(theme) => ({backgroundColor: theme.palette.common.black,mr: 1, py:0.4, px: 3})}>{genre.name}</Button>
                             ))
                         }
                     </Box>
@@ -74,13 +74,13 @@ export default function DetailPage() {
                     {Array.from(Array(5)).map((_, i) => (
                         <Box sx={{
                             width: "15%",
-                            height: "18vh",
+                            height: "174.24px",
                             mr: 1,
                             backgroundSize: "cover",
                             backgroundPosition: "center",
                             backgroundImage: 'url(\'https://cdn.britannica.com/28/215028-050-94E9EA1E/American-actor-Chris-Evans-2019.jpg\')',
                             borderRadius: '5px'
-                        }}><Typography sx={{fontSize: '0.8rem', lineHeight: 1.2,mt: '18vh', fontWeight: 500}}>Chris Evans</Typography></Box>
+                        }}><Typography sx={{fontSize: '0.8rem', lineHeight: 1.2,mt: '174.24px', fontWeight: 500}}>Chris Evans</Typography></Box>
                     ))}
                 </Box>
             </Box>

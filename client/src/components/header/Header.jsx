@@ -3,7 +3,7 @@ import {Outlet, NavLink} from "react-router-dom";
 import {
   AppBar, Avatar, Backdrop,
   Box, Button,
-  ButtonBase, Container, Fade, Modal,
+  ButtonBase, Container, Fade, IconButton, Modal,
   styled, TextField,
   Toolbar,
   Typography,
@@ -12,6 +12,7 @@ import {
 import AuthContext from "../../AuthContext";
 import LoginPage from "../../pages/LoginPage";
 import SignupPage from "../../pages/SignupPage"
+import {Close} from "@mui/icons-material";
 
 function MenuButton(props) {
   const Line = styled("span")(({theme}) => ({
@@ -47,13 +48,19 @@ export default function Header() {
 
   const BlueSpan = styled("span")(({theme}) => ({color: theme.palette.primary.main}));
 
-  const [openLogin, setLoginOpen] = React.useState(false);
-  const handleLoginOpen = () => {setLoginOpen(true); setTimeout(() => {  setSignupOpen(false); }, 150)}
-  const handleLoginClose = () => {setLoginOpen(false); setSignupOpen(false)}
+  const [open, setOpen] = React.useState(false);
+  const [login, setLogin] = React.useState(false);
+  const handleLoginOpen = () => {
+    setOpen(true);
+    setLogin(true);
+  }
+  const handleSingupOpen = () => {
+    setOpen(true);
+    setLogin(false);
+  }
+  const handleClose = () => {setOpen(false);}
 
-  const [openSignup, setSignupOpen] = React.useState(false);
-  const handleSignupOpen = () => {setSignupOpen(true); setTimeout(() => { setLoginOpen(false); }, 150)}
-  const handleSignupClose = () => {setSignupOpen(false); setLoginOpen(false)}
+  const switchModal = () => {setLogin(!login)};
 
   return <>
     <AppBar
@@ -79,48 +86,38 @@ export default function Header() {
                 <Avatar />
               </>
               : <>
-                <MenuButton onClick={handleSignupOpen}>Sign Up</MenuButton>
+                <MenuButton onClick={handleSingupOpen}>Sign Up</MenuButton>
                 <MenuButton onClick={handleLoginOpen}>Log In</MenuButton>
               </>
           }
         </Box>
       </Toolbar>
     </AppBar>
-    {/*SignUp Modal*/}
     <Modal
         aria-labelledby="transition-modal-title"
         aria-describedby="transition-modal-description"
-        open={openSignup}
-        onClose={handleSignupClose}
+        open={open}
+        onClose={handleClose}
         closeAfterTransition
         BackdropComponent={Backdrop}
         BackdropProps={{
           timeout: 500,
         }}
     >
-      <Fade in={openSignup}>
-        <Box sx={(theme) => ({backgroundColor: theme.palette.background.paper, position: 'absolute', width: '30%',  top: '50%',
+      <Fade in={open}>
+        <Box id="modal" sx={(theme) => ({backgroundColor: theme.palette.background.paper, position: 'absolute', width: '30%',  top: '50%',
           left: '50%', transform: 'translate(-50%, -50%)', p:5, borderRadius: '15px'})}>
-          <SignupPage />
-        </Box>
-      </Fade>
-    </Modal>
-    {/*Login modal*/}
-    <Modal
-        aria-labelledby="transition-modal-title"
-        aria-describedby="transition-modal-description"
-        open={openLogin}
-        onClose={handleLoginClose}
-        closeAfterTransition
-        BackdropComponent={Backdrop}
-        BackdropProps={{
-          timeout: 500,
-        }}
-    >
-      <Fade in={openLogin}>
-        <Box sx={(theme) => ({backgroundColor: theme.palette.background.paper, position: 'absolute', width: '30%',  top: '50%',
-          left: '50%', transform: 'translate(-50%, -50%)', p:5, borderRadius: '15px'})}>
-          <LoginPage/>
+          <IconButton sx={{position: 'absolute', top: 35, right: 35}} onClick={handleClose}>
+            <Close/>
+          </IconButton>
+          {login
+              ? <>
+               <LoginPage switchModal={switchModal}/>
+              </>
+              : <>
+                <SignupPage switchModal={switchModal}/>
+              </>
+          }
         </Box>
       </Fade>
     </Modal>
