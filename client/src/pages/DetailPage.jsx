@@ -1,11 +1,13 @@
 import React, {useEffect, useState} from "react";
 
-import {Box, Button, Container, IconButton, TextField, Toolbar, Typography} from "@mui/material";
+import {Avatar, Box, Button, Container, IconButton, TextField, Toolbar, Typography} from "@mui/material";
 import {AccessTime, CalendarToday, PlayArrow, PlaylistAdd, Star, StarBorder} from "@mui/icons-material";
 import Carousel from "../components/carousel/Carousel";
 import {NavLink, useParams} from "react-router-dom";
+import AuthContext from "../AuthContext";
 
 export default function DetailPage() {
+    const auth = React.useContext(AuthContext);
 
     const { category, id } = useParams();
     const [item, setItem] = useState(null);
@@ -60,9 +62,14 @@ export default function DetailPage() {
                         <IconButton sx={(theme) => ({border: 2, borderColor: theme.palette.common.white})} component="span">
                             <PlayArrow/>
                         </IconButton>
-                        <IconButton sx={(theme) => ({border: 2, ml: 1, borderColor: theme.palette.common.white})} component="span">
-                            <PlaylistAdd/>
-                        </IconButton>
+                        {auth.accessToken
+                            ? <>
+                                <IconButton sx={(theme) => ({border: 2, ml: 1, borderColor: theme.palette.common.white})} component="span">
+                                    <PlaylistAdd/>
+                                </IconButton>
+                            </>
+                            : ""
+                        }
                     </Box>
                 </Box>
                 <Box sx={{display: 'flex', alignItems: 'center', mt: 3}}>

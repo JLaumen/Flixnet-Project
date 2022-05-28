@@ -4,10 +4,20 @@ import {Box, Button, Container, IconButton, TextField, Toolbar} from "@mui/mater
 import {MovieGrid} from "../components/movie-grid/MovieGrid";
 import {Search} from "@mui/icons-material";
 import {NavLink, useNavigate, useParams} from "react-router-dom";
+import Tabs from "@mui/material/Tabs";
+import Tab from "@mui/material/Tab";
 
 function CatalogPage() {
+    const [value, setValue] = React.useState(0);
 
-    const { category } = useParams();
+    const handleChange = (event, newValue) => {
+        setValue(newValue);
+    };
+
+    let { category } = useParams();
+    const watchlist = category;
+
+    value===0? category="film" : category="series"
 
     const [genres, setGenres] = useState(null);
 
@@ -23,7 +33,21 @@ function CatalogPage() {
     return <>
         <Toolbar/>
         <Container maxWidth="xl" sx={{mt: 10}}>
-            <MovieSearch category={category} />
+            {
+                watchlist==="watchlist"
+                ? <>
+                        <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+                            <Tabs value={value} onChange={handleChange} >
+                                <Tab label="Films" sx={{fontSize: '1.5rem', width: '20%'}} />
+                                <Tab label="Series" sx={{fontSize: '1.5rem', width: '20%'}} />
+                            </Tabs>
+                        </Box>
+                    </>
+                    :
+                    <>
+                        <MovieSearch category={category} />
+                    </>
+            }
             <Box sx={{my: 4}}>
             {
                 genres? genres.genres.map((genre, i) => <Button variant="outlined" component={NavLink} to={"/"+category+"/genre/"+genre.id} sx={(theme) => ({backgroundColor: theme.palette.common.black,mr: 1, mt: 1, py:0.4, px: 3})}>{genre.name}</Button>) : "wtf is going on"

@@ -8,6 +8,7 @@ import HomePage from "./pages/HomePage";
 import AuthContext from "./AuthContext";
 import CatalogPage from "./pages/CatalogPage";
 import DetailPage from "./pages/DetailPage";
+import WatchpartyPage from "./pages/WatchpartyPage"
 const theme = require("./theme");
 
 function App() {
@@ -26,6 +27,8 @@ function App() {
 
           <Route path="/:category/search/:keyword" element={<CatalogPage />} />
           <Route path="/:category/:id" element={<DetailPage />} />
+
+          <Route path="/watchparty" element={<WatchpartyPage />} />
 
           {/* Catch-all */}
           <Route path="*" element={<Navigate to="/" replace={true} />}/>

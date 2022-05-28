@@ -82,7 +82,7 @@ export default function Header() {
           <MenuButton to="/series">Series</MenuButton>
           {auth.accessToken
               ? <>
-                <MenuButton to="/signup">Watchlist</MenuButton>
+                <MenuButton to="/watchlist">Watchlist</MenuButton>
                 <Avatar />
               </>
               : <>
@@ -94,8 +94,6 @@ export default function Header() {
       </Toolbar>
     </AppBar>
     <Modal
-        aria-labelledby="transition-modal-title"
-        aria-describedby="transition-modal-description"
         open={open}
         onClose={handleClose}
         closeAfterTransition
