@@ -4,7 +4,7 @@ import {
     Autocomplete,
     Box,
     Button,
-    Checkbox,
+    Checkbox, CircularProgress,
     Container,
     LinearProgress,
     TextField,
@@ -114,7 +114,7 @@ export default function WatchpartyPage() {
                 {
                     value && progress < 100?
                         <><LinearProgress variant="buffer" value={progress} valueBuffer={buffer} />
-                        <Typography sx={{m: 'auto', mt: 10, p: 3, backgroundColor: 'divider', width: 0.4, borderRadius: '15px'}}>Our advanced AI is calculating the best film suitable to all of you using DEEP LEARNING. One moment please, this may take a while.</Typography>
+                        <Typography sx={{m: 'auto', mt: 10, p: 3, backgroundColor: 'divider', width: 0.4, borderRadius: '15px', textAlign: 'center'}}>Our advanced AI is calculating the best film suitable to all of you using DEEP LEARNING. One moment please, this may take a while.<CircularProgress sx={{mt:3}} /></Typography>
                         </>
                         :
                         <></>
