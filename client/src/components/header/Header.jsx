@@ -129,10 +129,10 @@ export default function Header() {
           <ButtonBase component={NavLink} to="/" sx={{my: 1}}>
             <Typography variant="body1" fontSize="2.8rem" fontWeight={500}>Fl<BlueSpan>i</BlueSpan>xnet</Typography>
           </ButtonBase>
-          <Typography>This website makes use of the <NavLink to="https://www.themoviedb.org/">TMDb</NavLink> API. All images and information about the films and series are therefore sourced by TMDb. This website is completely independent of TMDb and was not commissioned by TMDb.</Typography>
+          <Typography>This product uses the TMDB API but is not endorsed or certified by TMDB.</Typography>
         </Grid>
         <Grid item xs={6} sx={{display: 'flex', justifyContent: 'right'}}>
-          <img width="150px"src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg"/>
+          <img width="100px"src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg"/>
         </Grid>
       </Grid>
     </Container>
