@@ -54,7 +54,7 @@ export default function Header() {
     setOpen(true);
     setLogin(true);
   }
-  const handleSingupOpen = () => {
+  const handleSignUpOpen = () => {
     setOpen(true);
     setLogin(false);
   }
@@ -86,7 +86,7 @@ export default function Header() {
                 <Avatar />
               </>
               : <>
-                <MenuButton onClick={handleSingupOpen}>Sign Up</MenuButton>
+                <MenuButton onClick={handleSignUpOpen}>Sign Up</MenuButton>
                 <MenuButton onClick={handleLoginOpen}>Log In</MenuButton>
               </>
           }
@@ -109,12 +109,8 @@ export default function Header() {
             <Close/>
           </IconButton>
           {login
-              ? <>
-               <LoginPage switchModal={switchModal}/>
-              </>
-              : <>
-                <SignupPage switchModal={switchModal}/>
-              </>
+              ? <LoginPage switchModal={switchModal} closeModal={handleClose}/>
+              : <SignupPage switchModal={switchModal} closeModal={handleClose}/>
           }
         </Box>
       </Fade>
