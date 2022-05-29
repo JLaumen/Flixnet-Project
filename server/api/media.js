@@ -8,10 +8,10 @@ router.get("/film/:film", (req, res) => {
     tmdb.getNowPlayingFilms().then(films => res.status(200).json(films));
   } else if (req.params.film === "upcoming") {
     tmdb.getUpcomingFilms().then(films => res.status(200).json(films));
-  } else if (req.params.film === "upcoming") {
-    tmdb.getUpcomingFilms().then(films => res.status(200).json(films));
-  } else if (req.params.film === "upcoming") {
-    tmdb.getUpcomingFilms().then(films => res.status(200).json(films));
+  } else if (req.params.film === "popular") {
+    tmdb.getPopularFilms().then(films => res.status(200).json(films));
+  } else if (req.params.film === "top_rated") {
+    tmdb.getTopRatedFilms().then(films => res.status(200).json(films));
   } else {
     tmdb.getFilm(req.params.film).then(film => res.status(200).json(film));
   }
