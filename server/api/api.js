@@ -20,7 +20,7 @@ router.use("/auth", require("./auth"));
 
 router.use("/me", requireLogin, require("./me"));
 
-router.use("/user/:username", require("./user"));
+router.use("/user", require("./user"));
 
 router.use(require("./tmdb"));
 
