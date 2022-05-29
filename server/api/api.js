@@ -16,11 +16,11 @@ router.use(express.urlencoded({
   extended: false
 }));
 
-router.use("/auth", require('./auth'));
+router.use("/auth", require("./auth"));
 
-router.get("/me", requireLogin, (req, res) => {
-  res.status(200).json(req.user);
-});
+router.use("/me", requireLogin, require("./me"));
+
+router.use("/user/:username", require("./user"));
 
 router.use(require("./tmdb"));
 
