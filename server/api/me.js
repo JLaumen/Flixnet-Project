@@ -1,6 +1,6 @@
-const express = require("express");
-const requireFields = require("../middleware/requireFields");
-const db = require("../db");
+import express from "express";
+import requireFields from "../middleware/requireFields.js";
+import db from "../db.js";
 
 const router = new express.Router();
 
@@ -27,6 +27,7 @@ router.get("/watchlist/series", (req, res) => {
       .catch(() => res.sendStatus(500));
 });
 
+// TODO: check if id is valid
 router.post("/watchlist", requireFields("type", "id", "watchlist"), (req, res) => {
   let query;
   switch (req.body.type) {
@@ -53,4 +54,4 @@ router.post("/watchlist", requireFields("type", "id", "watchlist"), (req, res) =
       .catch(() => res.sendStatus(500));
 });
 
-module.exports = router;
+export default router;

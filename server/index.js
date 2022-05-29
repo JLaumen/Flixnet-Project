@@ -1,14 +1,16 @@
-const express = require("express");
-const history = require("connect-history-api-fallback");
-const path = require("path");
+import express from "express";
+import url from "url";
+import history from "connect-history-api-fallback";
+
+import api from "./api/api.js";
 
 const PORT = 8000;
 
 const app = express();
 
-app.use("/api", [require("./api/api")]);
-app.use("/dist", express.static(path.join(__dirname, "../client/dist/")));
+app.use("/api", [api]);
+app.use("/dist", express.static(url.fileURLToPath(new URL("../client/dist", import.meta.url))));
 
 app.use(history());
-app.use(express.static(path.join(__dirname, "../client/public/")));
+app.use(express.static(url.fileURLToPath(new URL("../client/public", import.meta.url))));
 app.listen(PORT);

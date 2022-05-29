@@ -8,8 +8,8 @@ import HomePage from "./pages/HomePage";
 import AuthContext from "./AuthContext";
 import CatalogPage from "./pages/CatalogPage";
 import DetailPage from "./pages/DetailPage";
-import WatchpartyPage from "./pages/WatchpartyPage"
-const theme = require("./theme");
+import WatchpartyPage from "./pages/WatchpartyPage";
+import theme from "./theme.js";
 
 function App() {
   const [accessToken, setAccessToken] = React.useState();
@@ -39,4 +39,3 @@ function App() {
 }
 
 export default App;
-  

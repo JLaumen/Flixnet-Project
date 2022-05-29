@@ -1,8 +1,4 @@
-let config;
-try {
-  config = require("../config.json");
-} catch {
-  config = {};
-}
+const config = await import("../config.json", {assert: {type: "json"}})
+    //.catch(() => ({})); // return empty object on fail
 
-module.exports = config;
+export default config.default;

@@ -1,5 +1,5 @@
-const express = require("express");
-const db = require("../db");
+import express from "express";
+import db from "../db.js";
 
 const router = new express.Router();
 
@@ -22,4 +22,4 @@ router.get("/:username/watchlist/series", (req, res) => {
       .catch(() => res.sendStatus(500));
 });
 
-module.exports = router;
+export default router;

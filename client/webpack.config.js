@@ -1,9 +1,10 @@
-const path = require("path");
+import path from "path";
+import url from "url";
 
-module.exports = {
+export default {
   entry: "./src/index.jsx",
   output: {
-    path: path.resolve(__dirname, "dist"),
+    path: url.fileURLToPath(new URL("./dist", import.meta.url)),
     publicPath: "/dist/",
     filename: "bundle.js"
   },

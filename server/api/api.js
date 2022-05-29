@@ -1,6 +1,11 @@
-const express = require("express");
-const rateLimit = require("express-rate-limit");
-const requireLogin = require("../middleware/requireLogin");
+import express from "express";
+import rateLimit from "express-rate-limit";
+import requireLogin from "../middleware/requireLogin.js";
+
+import auth from "./auth.js";
+import me from "./me.js";
+import user from "./user.js";
+import media from "./media.js";
 
 const router = express.Router();
 
@@ -16,12 +21,12 @@ router.use(express.urlencoded({
   extended: false
 }));
 
-router.use("/auth", require("./auth"));
+router.use("/auth", auth);
 
-router.use("/me", requireLogin, require("./me"));
+router.use("/me", requireLogin, me);
 
-router.use("/user", require("./user"));
+router.use("/user", user);
 
-router.use(require("./tmdb"));
+router.use(media);
 
-module.exports = router;
+export default router;

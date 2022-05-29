@@ -1,4 +1,4 @@
-const { verifyAccessToken } = require("../tokens");
+import {verifyAccessToken} from "../tokens.js";
 
 function requireLogin(req, res, next) {
   const header = req.get("Authorization");
@@ -13,4 +13,4 @@ function requireLogin(req, res, next) {
   res.status(401).send();
 }
 
-module.exports = requireLogin;
+export default requireLogin;
