@@ -1,6 +1,6 @@
 import {verifyAccessToken} from "../tokens.js";
 
-function requireLogin(req, res, next) {
+export default (required) => (req, res, next) => {
   const header = req.get("Authorization");
   if (header && header.startsWith("Bearer ")) {
     let user = verifyAccessToken(header.slice(7));
@@ -8,9 +8,12 @@ function requireLogin(req, res, next) {
       req.user = user;
       return next();
     }
+    required = true;
   }
-  res.set("WWW-Authenticate", "Bearer error=\"invalid_token\"")
-  res.status(401).send();
-}
-
-export default requireLogin;
+  if (required) {
+    res.set("WWW-Authenticate", "Bearer error=\"invalid_token\"")
+    res.status(401).send();
+    return;
+  }
+  next();
+};
