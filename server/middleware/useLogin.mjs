@@ -1,4 +1,4 @@
-import {verifyAccessToken} from "../tokens.js";
+import {verifyAccessToken} from "../tokens.mjs";
 
 export default (required) => (req, res, next) => {
   const header = req.get("Authorization");

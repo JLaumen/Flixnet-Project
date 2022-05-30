@@ -1,7 +1,7 @@
 import pg from "pg";
 import fs from "fs";
 import path from "path";
-import config from "./config.js";
+import config from "./config.mjs";
 
 const DB_VERSION = 2;
 

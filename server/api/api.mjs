@@ -1,11 +1,11 @@
 import express from "express";
 import rateLimit from "express-rate-limit";
-import useLogin from "../middleware/useLogin.js";
+import useLogin from "../middleware/useLogin.mjs";
 
-import auth from "./auth.js";
-import me from "./me.js";
-import user from "./user.js";
-import media from "./media.js";
+import auth from "./auth.mjs";
+import me from "./me.mjs";
+import user from "./user.mjs";
+import media from "./media.mjs";
 
 const router = express.Router();
 

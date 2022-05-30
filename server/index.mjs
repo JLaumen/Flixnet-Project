@@ -2,7 +2,7 @@ import express from "express";
 import url from "url";
 import history from "connect-history-api-fallback";
 
-import api from "./api/api.js";
+import api from "./api/api.mjs";
 
 const PORT = 8000;
 

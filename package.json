@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "cd client; npx webpack --mode=production",
-    "start": "node server/index.js",
+    "start": "node server/index.mjs",
     "serve": "cd client; npx webpack serve --mode=development"
   },
   "devDependencies": {
