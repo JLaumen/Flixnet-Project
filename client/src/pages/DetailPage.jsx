@@ -61,7 +61,7 @@ export default function DetailPage() {
               <Box sx={{width: '80%'}}>
                 {
                     item.genres && item.genres.slice(0, 5).map((genre, i) => (
-                        <Button variant="outlined" component={NavLink} to={"/"+category+"/genre/"+genre.id} sx={(theme) => ({backgroundColor: theme.palette.common.black,mr: 1, py:0.4, px: 3})}>{genre.name}</Button>
+                        <Button key={i} variant="outlined" component={NavLink} to={"/"+category+"/genre/"+genre.id} sx={(theme) => ({backgroundColor: theme.palette.common.black,mr: 1, py:0.4, px: 3})}>{genre.name}</Button>
                     ))
                 }
               </Box>
