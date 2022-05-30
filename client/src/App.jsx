@@ -8,8 +8,9 @@ import HomePage from "./pages/HomePage";
 import AuthContext from "./AuthContext";
 import CatalogPage from "./pages/CatalogPage";
 import DetailPage from "./pages/DetailPage";
-import WatchpartyPage from "./pages/WatchpartyPage";
+import WatchPartyPage from "./pages/WatchPartyPage";
 import theme from "./theme.js";
+import UserPage from "./pages/UserPage";
 
 function App() {
   const [accessToken, setAccessToken] = React.useState();
@@ -21,14 +22,15 @@ function App() {
         <Route element={<Header />}>
           <Route path="/" element={<HomePage />} />
 
-          {/* Dummy pages to demonstrate menu */}
           <Route path="/:category" element={<CatalogPage />}/>
           <Route path="/:category/genre/:id" element={<CatalogPage />}/>
 
           <Route path="/:category/search/:keyword" element={<CatalogPage />} />
           <Route path="/:category/:id" element={<DetailPage />} />
 
-          <Route path="/watchparty" element={<WatchpartyPage />} />
+          <Route path="/watchparty" element={<WatchPartyPage />} />
+
+          <Route path="/user/:username" element={<UserPage />} />
 
           {/* Catch-all */}
           <Route path="*" element={<Navigate to="/" replace={true} />}/>

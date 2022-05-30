@@ -4,7 +4,17 @@ import db from "../db.js";
 const router = new express.Router();
 
 router.get("/:username", (req, res) => {
-  res.status(200).json({username: req.params.username});
+  db.query("SELECT * FROM logins NATURAL JOIN profiles WHERE login_name = $1", [req.params.username])
+      .then(r => {
+        if (r.rows.length === 0) {
+          res.sendStatus(404);
+          return;
+        }
+        res.status(200).json({
+          username: r.rows[0]["login_name"],
+          displayName: r.rows[0]["display_name"]
+        });
+      });
 });
 
 router.get("/:username/watchlist/film", (req, res) => {

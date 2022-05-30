@@ -1,6 +1,6 @@
 import express from "express";
 import rateLimit from "express-rate-limit";
-import requireLogin from "../middleware/requireLogin.js";
+import useLogin from "../middleware/useLogin.js";
 
 import auth from "./auth.js";
 import me from "./me.js";
@@ -23,7 +23,7 @@ router.use(express.urlencoded({
 
 router.use("/auth", auth);
 
-router.use("/me", requireLogin, me);
+router.use("/me", useLogin(true), me);
 
 router.use("/user", user);
 

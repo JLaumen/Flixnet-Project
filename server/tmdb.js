@@ -1,20 +1,82 @@
 import fetch from "node-fetch";
 import config from "./config.js";
+import db from "./db.js";
 
 const API_KEY = process.env.TMDB_KEY ? process.env.TMDB_KEY : config.TMDBKey;
 if (!API_KEY) throw new Error("No TMDB API key provided");
 
-const tmdb_fetch = async (endpoint, params, init) => {
+const tmdbFetch = async (endpoint, params, init) => {
   return (await fetch(`https://api.themoviedb.org/3${endpoint}?api_key=${API_KEY}&${new URLSearchParams(params)}`, init))
       .json();
+};
+
+const watchlistItems = async (type, items, user) => {
+  if (!user) return items;
+
+  const NAMES = {
+    film: {col: "fid", "table": "film_watchlists"},
+    series: {col: "sid", table: "series_watchlists"}
+  };
+
+  let table = NAMES[type].table;
+  let col = NAMES[type].col;
+  let res = await db.query(`SELECT array(SELECT ${col} FROM ${table} WHERE uid = $1::uuid AND ${col} = ANY($2))`,
+      [user.uid, items.results.map(item => item.id)]);
+  items.results = items.results.map(item => ({
+    ...item,
+    watchlist: res.rows[0].array.includes(item.id)
+  }));
+  return items;
 }
 
-export const getFilm = async (id) => {
-  return tmdb_fetch("/movie/" + id, {"append_to_response": "credits,videos"});
-}
+export const getFilm = async (id, user) => {
+  let film = await tmdbFetch("/movie/" + id, {"append_to_response": "credits,videos"});
+  if (!user) return film;
+  let res = await db.query("SELECT EXISTS(SELECT * FROM film_watchlists WHERE (uid, fid) = ($1::uuid, $2))", [user.uid, film.id]);
+  return {...film, watchlist: res.rows[0].exists};
+};
 
-export const getSeries = (id) => {
-  return tmdb_fetch("/tv/" + id, {"append_to_response": "credits,videos"});
-}
+export const getNowPlayingFilms = (user) => {
+  return tmdbFetch("/movie/now_playing")
+      .then(res => watchlistItems("film", res, user));
+};
+export const getUpcomingFilms = (user) => {
+  return tmdbFetch("/movie/upcoming")
+      .then(res => watchlistItems("film", res, user));
+};
+export const getPopularFilms = (user) => {
+  return tmdbFetch("/movie/popular")
+      .then(res => watchlistItems("film", res, user));
+};
+export const getTopRatedFilms = (user) => {
+  return tmdbFetch("/movie/top_rated")
+      .then(res => watchlistItems("film", res, user));
+};
 
-export default {getFilm, getSeries};
+export const getSeries = async (id, user) => {
+  let series = await tmdbFetch("/tv/" + id, {"append_to_response": "credits,videos"});
+  if (!user) return series;
+  let res = await db.query("SELECT EXISTS(SELECT * FROM series_watchlists WHERE (uid, sid) = ($1::uuid, $2))", [user.uid, series.id]);
+  return {...series, watchlist: res.rows[0].exists};
+}
+export const getOnTheAirSeries = (user) => {
+  return tmdbFetch("/tv/on_the_air")
+      .then(res => watchlistItems("film", res, user));
+};
+export const getPopularSeries = (user) => {
+  return tmdbFetch("/tv/popular")
+      .then(res => watchlistItems("film", res, user));
+};
+export const getTopRatedSeries = (user) => {
+  return tmdbFetch("/tv/top_rated")
+      .then(res => watchlistItems("film", res, user));
+};
+
+export const getFilmGenres = () => {
+  return tmdbFetch("/genre/movie/list").then(res => res.genres);
+};
+export const getSeriesGenres = () => {
+  return tmdbFetch("/genre/tv/list").then(res => res.genres);
+};
+
+export default {getFilm, getSeries, getNowPlayingFilms, getPopularFilms, getTopRatedFilms, getUpcomingFilms, getPopularSeries, getOnTheAirSeries, getTopRatedSeries, getFilmGenres, getSeriesGenres};

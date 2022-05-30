@@ -115,7 +115,6 @@ export default function Header() {
         </Box>
       </Fade>
     </Modal>
-    {/*<Toolbar />*/}
 
     <Outlet />
 
