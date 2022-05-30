@@ -26,7 +26,8 @@ export default function DetailPage() {
       body: new URLSearchParams({type: category, id, watchlist: !item.watchlist}),
       method: "POST", headers: {"Authorization": "Bearer " + auth.accessToken}})
         .then(r => r.json())
-        .then(r => setItem(item => ({...item, watchlist: r.watchlist})));
+        .then(r => setItem(item => ({...item, watchlist: r.watchlist})))
+        .then(() => console.log(item));
   }
 
   window.scrollTo(0,0);
