@@ -5,12 +5,13 @@ import {CssBaseline, ThemeProvider} from "@mui/material";
 
 import Header from "./components/header/Header"
 import HomePage from "./pages/HomePage";
-import SignupPage from "./pages/SignupPage";
-import LoginPage from "./pages/LoginPage";
 import AuthContext from "./AuthContext";
 import CatalogPage from "./pages/CatalogPage";
 import DetailPage from "./pages/DetailPage";
-const theme = require("./theme");
+import WatchPartyPage from "./pages/WatchPartyPage";
+import theme from "./theme.js";
+import UserPage from "./pages/UserPage";
+import WatchlistPage from "./pages/WatchlistPage";
 
 function App() {
   const [accessToken, setAccessToken] = React.useState();
@@ -22,15 +23,17 @@ function App() {
         <Route element={<Header />}>
           <Route path="/" element={<HomePage />} />
 
-          {/* Dummy pages to demonstrate menu */}
-          <Route path="/films" element={<CatalogPage/>}/>
-          <Route path="/series" />
+          <Route path="/:category" element={<CatalogPage />}/>
+          <Route path="/:category/genre/:id" element={<CatalogPage />}/>
 
           <Route path="/:category/search/:keyword" element={<CatalogPage />} />
-
-          <Route path="/signup" element={<SignupPage />} />
-          <Route path="/login" element={<LoginPage />} />
           <Route path="/:category/:id" element={<DetailPage />} />
+
+          <Route path="/watchlist" element={<WatchlistPage />} />
+
+          <Route path="/watchparty" element={<WatchPartyPage />} />
+
+          <Route path="/user/:username" element={<UserPage />} />
 
           {/* Catch-all */}
           <Route path="*" element={<Navigate to="/" replace={true} />}/>

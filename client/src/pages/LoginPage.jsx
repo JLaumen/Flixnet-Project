@@ -1,6 +1,5 @@
 import React from "react";
 import {Alert, AlertTitle, Backdrop, Button, CircularProgress, Container, Grid, Link, TextField, Typography} from "@mui/material";
-import {Link as RouterLink, Navigate} from "react-router-dom";
 import AuthContext from "../AuthContext";
 
 export default function LoginPage(props) {
@@ -10,11 +9,6 @@ export default function LoginPage(props) {
   const [password, setPassword] = React.useState("");
   const [loading, setLoading] = React.useState(false);
   const [alert, setAlert] = React.useState(null);
-
-  let location = props.location;
-  if (!location) location = "/";
-
-  if (auth.accessToken) return <Navigate to={location} />
 
   const handleSubmit = async () => {
     setLoading(true);
@@ -44,10 +38,14 @@ export default function LoginPage(props) {
     }
 
     setLoading(false);
+    props.closeModal();
   }
   
   return <Container maxWidth="sm" fixed>
     <Grid component="form" noValidate autoComplete="off" container spacing={2} py={2}>
+      <Grid item xs={12}>
+        <Typography variant="h4">Log In</Typography>
+      </Grid>
       {alert && <Grid item xs={12}>
         <Alert severity="error" onClose={() => {setAlert(null)}}>
           <AlertTitle>{alert.title}</AlertTitle>
@@ -77,7 +75,7 @@ export default function LoginPage(props) {
         <Button fullWidth variant="contained" onClick={handleSubmit}>Log In</Button>
       </Grid>
       <Grid item xs={12}>
-        <Typography variant="body2">Don't have an account yet?  <Link component={RouterLink} to="/signup">Sign up</Link></Typography>
+        <Typography variant="body2">Don't have an account yet? <Link onClick={props.switchModal}>Sign up</Link></Typography>
       </Grid>
     </Grid>
 

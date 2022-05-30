@@ -1,12 +1,17 @@
-const express = require("express");
-const rateLimit = require("express-rate-limit");
-const requireLogin = require("../middleware/requireLogin");
+import express from "express";
+import rateLimit from "express-rate-limit";
+import useLogin from "../middleware/useLogin.js";
+
+import auth from "./auth.js";
+import me from "./me.js";
+import user from "./user.js";
+import media from "./media.js";
 
 const router = express.Router();
 
 router.use(rateLimit({
   windowMs: 960000, // 200 requests per 15 minutes
-  max: 200,
+  max: 200000000000,
   standardHeaders: true,
   legacyHeaders: false
 }));
@@ -16,12 +21,12 @@ router.use(express.urlencoded({
   extended: false
 }));
 
-router.use("/auth", require('./auth'));
+router.use("/auth", auth);
 
-router.get("/me", requireLogin, (req, res) => {
-  res.status(200).json(req.user);
-});
+router.use("/me", useLogin(true), me);
 
-router.use(require("./tmdb"));
+router.use("/user", user);
 
-module.exports = router;
+router.use(media);
+
+export default router;

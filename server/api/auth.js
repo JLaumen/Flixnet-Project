@@ -1,9 +1,9 @@
-const express = require("express");
-const crypto = require("crypto");
-const rateLimit = require("express-rate-limit");
-const requireFields = require("../middleware/requireFields");
-const db = require("../db");
-const { createAccessToken } = require("../tokens");
+import express from "express";
+import rateLimit from "express-rate-limit";
+import crypto from "crypto";
+import requireFields from "../middleware/requireFields.js";
+import db from "../db.js";
+import {createAccessToken} from "../tokens.js";
 
 const router = express.Router();
 
@@ -62,4 +62,4 @@ router.post("/login", requireFields("username", "password"), (req, res) => {
   );
 });
 
-module.exports = router;
+export default router;
