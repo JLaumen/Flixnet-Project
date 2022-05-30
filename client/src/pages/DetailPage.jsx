@@ -19,7 +19,7 @@ export default function DetailPage() {
         .then(response => response.json())
         .then(json => setItem(json))
         .catch(() => {});
-  }, [category, id]);
+  }, [category, id, auth]);
 
   const onWatchlist = () => {
     fetch("/api/me/watchlist", {

@@ -50,7 +50,7 @@ router.post("/watchlist", requireFields("type", "id", "watchlist"), (req, res) =
       return;
   }
   db.query(query, [req.user.uid, req.body.id])
-      .then(() => res.status(200).json(({type: req.body.type, id: req.body.id, watchlist: !!req.body.watchlist})))
+      .then(() => res.status(200).json(({type: req.body.type, id: req.body.id, watchlist: req.body.watchlist === "true"})))
       .catch(() => res.sendStatus(500));
 });
 
