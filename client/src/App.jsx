@@ -10,6 +10,7 @@ import CatalogPage from "./pages/CatalogPage";
 import DetailPage from "./pages/DetailPage";
 import WatchPartyPage from "./pages/WatchPartyPage";
 import theme from "./theme.js";
+import UserPage from "./pages/UserPage";
 
 function App() {
   const [accessToken, setAccessToken] = React.useState();
@@ -28,6 +29,8 @@ function App() {
           <Route path="/:category/:id" element={<DetailPage />} />
 
           <Route path="/watchparty" element={<WatchPartyPage />} />
+
+          <Route path="/user/:username" element={<UserPage />} />
 
           {/* Catch-all */}
           <Route path="*" element={<Navigate to="/" replace={true} />}/>
