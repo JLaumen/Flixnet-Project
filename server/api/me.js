@@ -1,6 +1,7 @@
 import express from "express";
 import requireFields from "../middleware/requireFields.js";
 import db from "../db.js";
+import {getFilm, getSeries} from "../tmdb.js";
 
 const router = new express.Router();
 
@@ -14,15 +15,17 @@ router.post("/", (req, res) => {
 
 router.get("/watchlist/film", (req, res) => {
   db.query("SELECT fid FROM film_watchlists WHERE uid = $1::uuid ORDER BY created_at DESC", [req.user.uid])
-      .then(result => res.status(200).json(
-          {watchlist: result.rows.map(row => ({id: row.fid}))}
+      .then((result => Promise.all(result.rows.map(row => getFilm(row.fid)))))
+      .then(films => res.status(200).json(
+          {watchlist: films}
       ))
       .catch(() => res.sendStatus(500));
 });
 router.get("/watchlist/series", (req, res) => {
   db.query("SELECT sid FROM series_watchlists WHERE uid = $1::uuid ORDER BY created_at DESC", [req.user.uid])
-      .then(result => res.status(200).json(
-          {watchlist: result.rows.map(row => ({id: row.sid}))}
+      .then((result => Promise.all(result.rows.map(row => getSeries(row.sid)))))
+      .then(series => res.status(200).json(
+          {watchlist: series}
       ))
       .catch(() => res.sendStatus(500));
 });
@@ -32,14 +35,14 @@ router.post("/watchlist", requireFields("type", "id", "watchlist"), (req, res) =
   let query;
   switch (req.body.type) {
     case "film":
-      if (req.body.watchlist) {
+      if (req.body.watchlist === "true") {
         query = "INSERT INTO film_watchlists (uid, fid) VALUES ($1::uuid, $2) ON CONFLICT DO NOTHING"
       } else {
         query = "DELETE FROM film_watchlists WHERE (uid, fid) = ($1::uuid, $2)"
       }
       break;
     case "series":
-      if (req.body.watchlist) {
+      if (req.body.watchlist === "true") {
         query = "INSERT INTO series_watchlists (uid, sid) VALUES ($1::uuid, $2) ON CONFLICT DO NOTHING"
       } else {
         query = "DELETE FROM series_watchlists WHERE (uid, sid) = ($1::uuid, $2)"

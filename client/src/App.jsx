@@ -11,6 +11,7 @@ import DetailPage from "./pages/DetailPage";
 import WatchPartyPage from "./pages/WatchPartyPage";
 import theme from "./theme.js";
 import UserPage from "./pages/UserPage";
+import WatchlistPage from "./pages/WatchlistPage";
 
 function App() {
   const [accessToken, setAccessToken] = React.useState();
@@ -27,6 +28,8 @@ function App() {
 
           <Route path="/:category/search/:keyword" element={<CatalogPage />} />
           <Route path="/:category/:id" element={<DetailPage />} />
+
+          <Route path="/watchlist" element={<WatchlistPage />} />
 
           <Route path="/watchparty" element={<WatchPartyPage />} />
 
