@@ -29,7 +29,7 @@ const pool = new pg.Pool(config.db);
         throw new Error(`Found a higher database version (${currentVersion}) than supported (${DB_VERSION})`);
       } else if (currentVersion < DB_VERSION) {
         // Upgrade database
-        const sql = fs.readFileSync(path.join(__dirname, `sql/${currentVersion}.sql`)).toString();
+        const sql = fs.readFileSync(new URL(`./sql/${currentVersion}.sql`, import.meta.url)).toString();
         await client.query(sql);
       } else {
         // DB versions match, so stop upgrading
