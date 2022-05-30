@@ -33,17 +33,26 @@ export default function WatchpartyPage() {
     const [value, setValue] = React.useState(false);
     const [progress, setProgress] = React.useState(0);
     const [buffer, setBuffer] = React.useState(0);
+    const [selectedUsers, setSelectedUsers] = React.useState([]);
+    const [filmList, setFilmList] = React.useState([]);
+    let potentialFilms = [];
 
     const handleValue = () => {
         setValue(true);
+        if(!value) {
+            let userList = handleSelectedUsers(selectedUsers);
+            for (let i = 0; i < userList.length; i++) {
+                fetchWatchlist(userList[i]);
+            }
+        }
     }
 
     const progressRef = React.useRef(() => {});
     React.useEffect(() => {
         progressRef.current = () => {
             if (value && progress < 100) {
-                const diff = Math.random() * 10;
-                const diff2 = Math.random() * 10;
+                const diff = Math.random() * 20;
+                const diff2 = Math.random() * 20;
                 setProgress(progress + diff);
                 setBuffer(progress + diff + diff2);
             }
@@ -60,6 +69,54 @@ export default function WatchpartyPage() {
         };
     }, []);
     window.scrollTo(0,0);
+
+    function handleSelectedUsers(array) {
+        let output = [];
+        for (let i = 0; i < array.length; i++) {
+            output.push(array[i].label);
+        }
+        return output;
+    }
+
+    function getWatchlist(films) {
+        let output = [];
+        for (let i = 0; i < films.length; i++) {
+            output.push(films[i].id);
+        }
+        potentialFilms.push(...output);
+        calculateBest();
+    }
+
+    function fetchWatchlist(user) {
+        fetch("api/user/" + user + "/watchlist/film")
+            .then(response => response.json())
+            .then(json => {getWatchlist(json.watchlist);})
+            .catch(err => {getWatchlist([{id:0}])})
+    }
+
+    function calculateBest() {
+        let bestFilmList = [];
+        let bestFilmCount = 0;
+        let count = 0;
+        for (let i = 0; i < potentialFilms.length; i++) {
+            for (let j = 0; j < potentialFilms.length; j++) {
+                if(potentialFilms[i] === potentialFilms[j]) {
+                    count++;
+                }
+            }
+            if(count === bestFilmCount && !bestFilmList.includes(potentialFilms[i])) {
+                bestFilmList.push(potentialFilms[i]);
+            }
+            else if(count > bestFilmCount) {
+                bestFilmList = [potentialFilms[i]];
+                bestFilmCount = count;
+            }
+            count = 0;
+        }
+        setFilmList(bestFilmList);
+    }
+
+
     return <>
         <Toolbar/>
         <Container maxWidth="xl" sx={{mt: 10}}>
@@ -72,6 +129,10 @@ export default function WatchpartyPage() {
                             groupBy={(option) => option.firstLetter}
                             getOptionLabel={(option) => option.label}
                             filterSelectedOptions
+                            input={friends[0].label}
+                            onChange={(event, newValue) => {
+                                setSelectedUsers(newValue);
+                            }}
                             renderInput={(params) => (
                                 <TextField
                                     {...params}
@@ -121,7 +182,11 @@ export default function WatchpartyPage() {
                 }
                 {
                     progress>100?
-                        <><MovieGrid category={"film"}/></>
+                        <>
+                            <Typography>This doesn't look very good yet, but eventually
+                                these ids will be shown as actual films.</Typography>
+                            <Typography>But anyway, here is the list of best films: {filmList.toString()}</Typography>
+                            <MovieGrid category={"film"}/></>
                         :
                         <></>
                 }
