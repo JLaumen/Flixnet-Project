@@ -1,6 +1,6 @@
 import express from "express";
-import tmdb from "../tmdb.js";
-import useLogin from "../middleware/useLogin.js";
+import tmdb from "../tmdb.mjs";
+import useLogin from "../middleware/useLogin.mjs";
 
 const router = new express.Router();
 

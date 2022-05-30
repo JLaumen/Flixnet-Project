@@ -1,7 +1,7 @@
 import express from "express";
-import requireFields from "../middleware/requireFields.js";
-import db from "../db.js";
-import {getFilm, getSeries} from "../tmdb.js";
+import requireFields from "../middleware/requireFields.mjs";
+import db from "../db.mjs";
+import {getFilm, getSeries} from "../tmdb.mjs";
 
 const router = new express.Router();
 

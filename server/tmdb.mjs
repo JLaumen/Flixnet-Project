@@ -1,6 +1,6 @@
 import fetch from "node-fetch";
-import config from "./config.js";
-import db from "./db.js";
+import config from "./config.mjs";
+import db from "./db.mjs";
 
 const API_KEY = process.env.TMDB_KEY ? process.env.TMDB_KEY : config.TMDBKey;
 if (!API_KEY) throw new Error("No TMDB API key provided");

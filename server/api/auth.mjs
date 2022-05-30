@@ -1,9 +1,9 @@
 import express from "express";
 import rateLimit from "express-rate-limit";
 import crypto from "crypto";
-import requireFields from "../middleware/requireFields.js";
-import db from "../db.js";
-import {createAccessToken} from "../tokens.js";
+import requireFields from "../middleware/requireFields.mjs";
+import db from "../db.mjs";
+import {createAccessToken} from "../tokens.mjs";
 
 const router = express.Router();
 

@@ -1,6 +1,6 @@
 import express from "express";
-import db from "../db.js";
-import {getFilm, getSeries} from "../tmdb.js";
+import db from "../db.mjs";
+import {getFilm, getSeries} from "../tmdb.mjs";
 
 const router = new express.Router();
 
