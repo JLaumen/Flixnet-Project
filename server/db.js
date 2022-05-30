@@ -1,7 +1,7 @@
-const pg = require("pg");
-const fs = require("fs");
-const path = require("path");
-const config = require("./config");
+import pg from "pg";
+import fs from "fs";
+import path from "path";
+import config from "./config.js";
 
 const DB_VERSION = 2;
 
@@ -46,6 +46,7 @@ const pool = new pg.Pool(config.db);
   }
 })();
 
-module.exports = {
-  query: (text, params, callback) => pool.query(text, params, callback), connect: callback => pool.connect(callback)
-};
+export const query = (text, params, callback) => pool.query(text, params, callback);
+export const connect = callback => pool.connect(callback)
+
+export default {query, connect};

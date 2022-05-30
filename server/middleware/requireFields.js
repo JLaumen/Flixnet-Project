@@ -1,4 +1,4 @@
-function requireFields(...fields) {
+export default function requireFields(...fields) {
   return function (req, res, next) {
     // Return immediately if we don't expect any fields
     if (!fields) {
@@ -21,5 +21,3 @@ function requireFields(...fields) {
     res.status(400).send();
   }
 }
-
-module.exports = requireFields;

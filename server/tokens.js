@@ -1,15 +1,15 @@
-const crypto = require("crypto");
-const jwt = require("jsonwebtoken");
+import crypto from "crypto";
+import jwt from "jsonwebtoken";
 
 const JWT_SECRET = crypto.randomBytes(32);
 
-function createAccessToken(id) {
+export function createAccessToken(id) {
   return jwt.sign({}, JWT_SECRET, {
     subject: id
   });
 }
 
-function verifyAccessToken(token) {
+export function verifyAccessToken(token) {
   let payload;
   try {
     payload = jwt.verify(token, JWT_SECRET, {});
@@ -19,5 +19,3 @@ function verifyAccessToken(token) {
 
   return { uid: payload.sub };
 }
-
-module.exports = { createAccessToken, verifyAccessToken };

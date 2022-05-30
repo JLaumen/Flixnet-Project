@@ -1,4 +1,4 @@
-const {createTheme} = require("@mui/material");
+import {createTheme} from "@mui/material";
 
 let theme = createTheme({
   palette: {
@@ -65,4 +65,4 @@ theme = createTheme(theme, {
   }
 });
 
-module.exports = theme;
+export default theme;

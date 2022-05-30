@@ -35,7 +35,8 @@ export default function HeroSlide() {
         height: "100vh",
         backgroundSize: "cover",
         backgroundPosition: "center",
-        backgroundImage: "linear-gradient(to top, #121212, rgba(0, 0, 0, 0)), url(\"https://wwcsff.com/wp-content/uploads/2019/05/film-background-1334067869u9d.jpg\")"
+        // backgroundImage: "linear-gradient(to top, #121212, rgba(0, 0, 0, 0)), url(\"https://wwcsff.com/wp-content/uploads/2019/05/film-background-1334067869u9d.jpg\")",
+        backgroundImage: "linear-gradient(to top, #121212, rgba(0, 0, 0, 0)), url(\"https://www.lukasnieuweboer.nl/aranyani/wp-content/uploads/2022/05/cinema-e1653580995630.jpeg\")"
       }}
       data-swiper-parallax="-23%"
   ></div>

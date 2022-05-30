@@ -1,15 +1,18 @@
 import React from "react";
 import {Outlet, NavLink} from "react-router-dom";
 import {
-  AppBar, Avatar,
-  Box,
-  ButtonBase, Container,
-  styled,
+  AppBar, Avatar, Backdrop,
+  Box, Button,
+  ButtonBase, Container, Fade, Grid, IconButton, Modal,
+  styled, TextField,
   Toolbar,
   Typography,
   useScrollTrigger
 } from "@mui/material";
 import AuthContext from "../../AuthContext";
+import LoginPage from "../../pages/LoginPage";
+import SignupPage from "../../pages/SignupPage"
+import {Close} from "@mui/icons-material";
 
 function MenuButton(props) {
   const Line = styled("span")(({theme}) => ({
@@ -45,6 +48,20 @@ export default function Header() {
 
   const BlueSpan = styled("span")(({theme}) => ({color: theme.palette.primary.main}));
 
+  const [open, setOpen] = React.useState(false);
+  const [login, setLogin] = React.useState(false);
+  const handleLoginOpen = () => {
+    setOpen(true);
+    setLogin(true);
+  }
+  const handleSignUpOpen = () => {
+    setOpen(true);
+    setLogin(false);
+  }
+  const handleClose = () => {setOpen(false);}
+
+  const switchModal = () => {setLogin(!login)};
+
   return <>
     <AppBar
         elevation={0}
@@ -61,23 +78,58 @@ export default function Header() {
           <Typography variant="body1" fontSize="2.8rem" fontWeight={500}>Fl<BlueSpan>i</BlueSpan>xnet</Typography>
         </ButtonBase>
         <Box sx={{flexGrow: 1, display: "flex", justifyContent: "flex-end"}}>
-          <MenuButton to="/films">Films</MenuButton>
+          <MenuButton to="/film">Films</MenuButton>
           <MenuButton to="/series">Series</MenuButton>
           {auth.accessToken
               ? <>
-                <MenuButton to="/signup">Watchlist</MenuButton>
+                <MenuButton to="/watchlist">Watchlist</MenuButton>
                 <Avatar />
               </>
               : <>
-                <MenuButton to="/signup">Sign Up</MenuButton>
-                <MenuButton onClick={() => alert("Job has a pet zebra")}>Log In</MenuButton>
+                <MenuButton onClick={handleSignUpOpen}>Sign Up</MenuButton>
+                <MenuButton onClick={handleLoginOpen}>Log In</MenuButton>
               </>
           }
         </Box>
       </Toolbar>
     </AppBar>
-    {/*<Toolbar />*/}
+    <Modal
+        open={open}
+        onClose={handleClose}
+        closeAfterTransition
+        BackdropComponent={Backdrop}
+        BackdropProps={{
+          timeout: 500,
+        }}
+    >
+      <Fade in={open}>
+        <Box id="modal" sx={(theme) => ({backgroundColor: theme.palette.background.paper, position: 'absolute', width: '30%',  top: '50%',
+          left: '50%', transform: 'translate(-50%, -50%)', p:5, borderRadius: '15px'})}>
+          <IconButton sx={{position: 'absolute', top: 35, right: 35}} onClick={handleClose}>
+            <Close/>
+          </IconButton>
+          {login
+              ? <LoginPage switchModal={switchModal} closeModal={handleClose}/>
+              : <SignupPage switchModal={switchModal} closeModal={handleClose}/>
+          }
+        </Box>
+      </Fade>
+    </Modal>
 
     <Outlet />
+
+    <Container maxWidth="xl" sx={{py: 15}}>
+      <Grid container spacing={2}>
+        <Grid item xs={6}>
+          <ButtonBase component={NavLink} to="/" sx={{my: 1}}>
+            <Typography variant="body1" fontSize="2.8rem" fontWeight={500}>Fl<BlueSpan>i</BlueSpan>xnet</Typography>
+          </ButtonBase>
+          <Typography>This product uses the TMDB API but is not endorsed or certified by TMDB.</Typography>
+        </Grid>
+        <Grid item xs={6} sx={{display: 'flex', justifyContent: 'right'}}>
+          <img width="100px"src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg"/>
+        </Grid>
+      </Grid>
+    </Container>
   </>
 }
