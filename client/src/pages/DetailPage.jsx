@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import React from "react";
 
 import {Avatar, Box, Button, Container, IconButton, TextField, Toolbar, Typography} from "@mui/material";
 import {AccessTime, CalendarToday, PlayArrow, PlaylistAdd, PlaylistRemove, Star, StarBorder} from "@mui/icons-material";
@@ -10,17 +10,15 @@ export default function DetailPage() {
   const auth = React.useContext(AuthContext);
 
   const { category, id } = useParams();
-  const [item, setItem] = useState(null);
+  const [item, setItem] = React.useState(null);
 
-  useEffect(() => {
+  React.useEffect(() => {
     let headers = {};
     if (auth.accessToken) headers["Authorization"] = "Bearer " + auth.accessToken;
     fetch("/api/"+category+"/"+id, {headers})
         .then(response => response.json())
         .then(json => setItem(json))
-        .catch(err => {
-          /* handle hier trouwens even je errors, als iemand plotseling offline is wil je niet dat dingen ontploffen */
-        });
+        .catch(() => {});
   }, [category, id]);
 
   const onWatchlist = () => {
@@ -69,13 +67,9 @@ export default function DetailPage() {
                 <IconButton sx={(theme) => ({border: 2, borderColor: theme.palette.common.white})} component="span">
                   <PlayArrow/>
                 </IconButton>
-                {auth.accessToken
-                    ? <>
-                      <IconButton sx={(theme) => ({border: 2, ml: 1, borderColor: theme.palette.common.white})} component="span" onClick={onWatchlist}>
+                {auth.accessToken ? <IconButton sx={(theme) => ({border: 2, ml: 1, borderColor: theme.palette.common.white})} component="span" onClick={onWatchlist}>
                         {item.watchlist ? <PlaylistRemove /> : <PlaylistAdd/>}
-                      </IconButton>
-                    </>
-                    : ""
+                      </IconButton> : ""
                 }
               </Box>
             </Box>
@@ -86,7 +80,7 @@ export default function DetailPage() {
             <Typography sx={{fontSize: '2rem', mt: 3, fontWeight: 500}}>Cast</Typography>
             <Box sx={{display: 'flex'}}>
               {Array.from(Array(5)).map((_, i) => (
-                  <Box sx={{
+                  <Box key={i} sx={{
                     width: "15%",
                     height: "174.24px",
                     mr: 1,
