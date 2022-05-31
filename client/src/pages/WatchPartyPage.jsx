@@ -189,7 +189,7 @@ export default function WatchPartyPage() {
                 {filmItemList.map((item, key) => <WatchPartyItem title={item.title}
                                                             backdrop={item.backdrop_path}
                                                             to={`/${item.type}/${item.id}`}
-                                                            score={Math.round(Math.min((matchRatio*4 + 6 + 0.01*(filmList.length-key+1)**2 - Math.random()*0.1 + Number.EPSILON) * 100, 1000)) / 100
+                                                            score={Math.round(Math.min((matchRatio*4 + 6 + 0.01*(filmList.length-key+1)**2 + Number.EPSILON) * 100, 1000)) / 100
                                                             }/>)}
               </>
               :
