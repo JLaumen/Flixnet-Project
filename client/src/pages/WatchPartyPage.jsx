@@ -16,6 +16,7 @@ import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import Grid from '@mui/material/Grid';
 import {MovieGrid} from "../components/movie-grid/MovieGrid";
 import {MovieItem} from "../components/movie-item/MovieItem.jsx";
+import {WatchPartyItem} from "../components/WatchPartyItem.jsx";
 
 const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
 const checkedIcon = <CheckBoxIcon fontSize="small" />;
@@ -182,8 +183,10 @@ export default function WatchPartyPage() {
         {
           progress>100?
               <>
-                <Typography>Based on our ADVANCED MACHINE LEARNING MODEL, we recommend watching the following films:</Typography>
-                {filmItemList.map((item) => <MovieItem item={item} category={"film"} />)}
+                <Typography fontWeight={700} fontSize="1.1rem">Based on our ADVANCED MACHINE LEARNING MODEL, we recommend watching the following films:</Typography>
+                {filmItemList.map((item) => <WatchPartyItem title={item.title}
+                                                            backdrop={item.backdrop_path}
+                                                            to={`/${item.type}/${item.id}`}/>)}
               </>
               :
               <></>
