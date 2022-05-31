@@ -22,7 +22,11 @@ export function WatchPartyItem(props) {
         color: theme.palette.primary.main
       }})}>
       {props.title}
-    </Typography></Link>
+    </Typography>
+      <Typography position={"relative"} zIndex={1} fontWeight={700} fontSize="1.1rem" sx={theme => ({
+        transition: theme.transitions.create(["color"]),
+        color: theme.palette.common.white,
+        })}>Score: {props.score}</Typography></Link>
 
   </Box>;
 }

@@ -37,6 +37,7 @@ export default function WatchPartyPage() {
   const [selectedUsers, setSelectedUsers] = React.useState([]);
   const [filmList, setFilmList] = React.useState([]);
   const [filmItemList, setFilmItemList] = React.useState([]);
+  const [matchRatio, setMatchRatio] = React.useState(0);
 
   const handleValue = () => {
     if(!value) {
@@ -56,8 +57,8 @@ export default function WatchPartyPage() {
     }
 
     let bestFilmList = [];
-    let bestFilmCount = 0;
     let count = 0;
+    let bestFilmCount = 0;
     for (let i = 0; i < potentialFilms.length; i++) {
       for (let j = 0; j < potentialFilms.length; j++) {
         if(potentialFilms[i].id === potentialFilms[j].id) {
@@ -75,6 +76,7 @@ export default function WatchPartyPage() {
       count = 0;
     }
     setFilmList(bestFilmList);
+    setMatchRatio(bestFilmCount / userList.length);
 
     let itemList = [];
     for (let i = 0; i < bestFilmList.length; i++) {
@@ -90,7 +92,7 @@ export default function WatchPartyPage() {
   React.useEffect(() => {
     progressRef.current = () => {
       if (value && progress < 100) {
-        const diff = Math.random() * 10;
+        const diff = Math.random() * 20;
         const diff2 = Math.random() * 10;
         setProgress(progress + diff);
         setBuffer(progress + diff + diff2);
@@ -184,9 +186,11 @@ export default function WatchPartyPage() {
           progress>100?
               <>
                 <Typography fontWeight={700} fontSize="1.1rem">Based on our ADVANCED MACHINE LEARNING MODEL, we recommend watching the following films:</Typography>
-                {filmItemList.map((item) => <WatchPartyItem title={item.title}
+                {filmItemList.map((item, key) => <WatchPartyItem title={item.title}
                                                             backdrop={item.backdrop_path}
-                                                            to={`/${item.type}/${item.id}`}/>)}
+                                                            to={`/${item.type}/${item.id}`}
+                                                            score={Math.round(Math.min((matchRatio*4 + 6 + 0.01*(filmList.length-key+1)**2 - Math.random()*0.1 + Number.EPSILON) * 100, 1000)) / 100
+                                                            }/>)}
               </>
               :
               <></>
