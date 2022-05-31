@@ -15,6 +15,8 @@ import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import Grid from '@mui/material/Grid';
 import {MovieGrid} from "../components/movie-grid/MovieGrid";
+import {MovieItem} from "../components/movie-item/MovieItem.jsx";
+import {WatchPartyItem} from "../components/WatchPartyItem.jsx";
 
 const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
 const checkedIcon = <CheckBoxIcon fontSize="small" />;
@@ -34,23 +36,63 @@ export default function WatchPartyPage() {
   const [buffer, setBuffer] = React.useState(0);
   const [selectedUsers, setSelectedUsers] = React.useState([]);
   const [filmList, setFilmList] = React.useState([]);
-  let potentialFilms = [];
+  const [filmItemList, setFilmItemList] = React.useState([]);
+  const [matchRatio, setMatchRatio] = React.useState(0);
 
   const handleValue = () => {
-    setValue(true);
     if(!value) {
-      let userList = handleSelectedUsers(selectedUsers);
-      for (let i = 0; i < userList.length; i++) {
-        fetchWatchlist(userList[i]);
-      }
+      watchPartyCalculator().then(itemList => setFilmItemList(itemList));
     }
+    setValue(true);
+  }
+
+  async function watchPartyCalculator() {
+    let userList = handleSelectedUsers(selectedUsers);
+    let potentialFilms = [];
+    for (let i = 0; i < userList.length; i++) {
+      let watchlist = await fetch("api/user/" + userList[i] + "/watchlist/film")
+          .then(response => response.json())
+          .catch(err => {alert(err);});
+      potentialFilms.push(...watchlist.watchlist);
+    }
+
+    let bestFilmList = [];
+    let count = 0;
+    let bestFilmCount = 0;
+    for (let i = 0; i < potentialFilms.length; i++) {
+      for (let j = 0; j < potentialFilms.length; j++) {
+        if(potentialFilms[i].id === potentialFilms[j].id) {
+          count++;
+        }
+      }
+      if(count === bestFilmCount && !bestFilmList.includes(potentialFilms[i].id)) {
+        bestFilmList.push(potentialFilms[i].id);
+      }
+
+      else if(count > bestFilmCount) {
+        bestFilmList = [potentialFilms[i].id];
+        bestFilmCount = count;
+      }
+      count = 0;
+    }
+    setFilmList(bestFilmList);
+    setMatchRatio(bestFilmCount / userList.length);
+
+    let itemList = [];
+    for (let i = 0; i < bestFilmList.length; i++) {
+      let item = await fetch("/api/film/" + bestFilmList[i].toString())
+          .then(response => response.json())
+          .catch(err => alert(err));
+      itemList.push(item);
+    }
+    return itemList;
   }
 
   const progressRef = React.useRef(() => {});
   React.useEffect(() => {
     progressRef.current = () => {
       if (value && progress < 100) {
-        const diff = Math.random() * 10;
+        const diff = Math.random() * 20;
         const diff2 = Math.random() * 10;
         setProgress(progress + diff);
         setBuffer(progress + diff + diff2);
@@ -75,44 +117,6 @@ export default function WatchPartyPage() {
       output.push(array[i].label);
     }
     return output;
-  }
-
-  function getWatchlist(films) {
-    let output = [];
-    for (let i = 0; i < films.length; i++) {
-      output.push(films[i].id);
-    }
-    potentialFilms.push(...output);
-    calculateBest();
-  }
-
-  function fetchWatchlist(user) {
-    fetch("api/user/" + user + "/watchlist/film")
-        .then(response => response.json())
-        .then(json => {getWatchlist(json.watchlist);})
-        .catch(err => {getWatchlist([{id:0}])})
-  }
-
-  function calculateBest() {
-    let bestFilmList = [];
-    let bestFilmCount = 0;
-    let count = 0;
-    for (let i = 0; i < potentialFilms.length; i++) {
-      for (let j = 0; j < potentialFilms.length; j++) {
-        if(potentialFilms[i] === potentialFilms[j]) {
-          count++;
-        }
-      }
-      if(count === bestFilmCount && !bestFilmList.includes(potentialFilms[i])) {
-        bestFilmList.push(potentialFilms[i]);
-      }
-      else if(count > bestFilmCount) {
-        bestFilmList = [potentialFilms[i]];
-        bestFilmCount = count;
-      }
-      count = 0;
-    }
-    setFilmList(bestFilmList);
   }
 
 
@@ -181,10 +185,13 @@ export default function WatchPartyPage() {
         {
           progress>100?
               <>
-                <Typography>This doesn't look very good yet, but eventually
-                  these ids will be shown as actual films.</Typography>
-                <Typography>But anyway, here is the list of best films: {filmList.toString()}</Typography>
-                <MovieGrid category={"film"}/></>
+                <Typography fontWeight={700} fontSize="1.1rem">Based on our ADVANCED MACHINE LEARNING MODEL, we recommend watching the following films:</Typography>
+                {filmItemList.map((item, key) => <WatchPartyItem title={item.title}
+                                                            backdrop={item.backdrop_path}
+                                                            to={`/${item.type}/${item.id}`}
+                                                            score={Math.round(Math.min((matchRatio*4 + 6 + 0.01*(filmList.length-key+1)**2 + Number.EPSILON) * 100, 1000)) / 100
+                                                            }/>)}
+              </>
               :
               <></>
         }
