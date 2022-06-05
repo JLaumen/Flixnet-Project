@@ -212,11 +212,14 @@ export default () => {
                             <Typography fontWeight={700} fontSize="1.1rem">
                                 Based on your watchlists, we recommend watching the following movies:
                             </Typography>
-                            {filmItemList.map((item, key) => <WatchPartyItem title={item.title}
-                                                                             backdrop={item.backdrop_path}
-                                                                             to={`/film/${item.id}`}
-                                                                             score={Math.round(Math.min((matchRatio * 4 + 6 + 0.01 * (filmList.length - key + 1) ** 2 + Number.EPSILON) * 100, 1000)) / 100
-                                                                             }/>)}
+                            <Grid container spacing={2}>
+                                {filmItemList.map((film, key) => <Grid item xs={12} sm={12} md={6}><WatchPartyItem
+                                    title={film.title}
+                                    backdrop={film.backdrop_path}
+                                    to={`/film/${film.id}`}
+                                    score={Math.round(Math.min((matchRatio * 4 + 6 + 0.01 * (filmList.length - key + 1) ** 2 + Number.EPSILON) * 100, 1000)) / 100
+                                    }/></Grid>)}
+                            </Grid>
                         </>
                         :
                         <>

@@ -2,7 +2,7 @@ import React from "react";
 import {Box, Typography} from "@mui/material";
 import {Link} from "react-router-dom";
 
-export const WatchPartyItem = props => <Box p={2} position={"relative"} minHeight="7rem" sx={{mt: "1rem"}}>
+export const WatchPartyItem = props => <Box p={2} position={"relative"} minHeight="15rem" sx={{mt: "0rem"}}>
     <Box position={"absolute"} top={0} left={0}
          height={"100%"} width={"100%"}
          borderRadius={1}
