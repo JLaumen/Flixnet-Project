@@ -6,8 +6,7 @@ import {Search} from "@mui/icons-material";
 import {NavLink, useNavigate, useParams} from "react-router-dom";
 
 function CatalogPage() {
-  let { category } = useParams();
-  const { keyword, genre_id} = useParams();
+  let { category, keyword, genre_id } = useParams();
   const [tabsValue, setTabsValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {

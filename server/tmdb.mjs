@@ -54,7 +54,7 @@ export const getTopRatedFilms = (user) => {
 };
 
 export const getSearchFilms = async (keyword, user) => {
-  return tmdbFetch("/search/movie", keyword)
+  return tmdbFetch("/search/movie", {query: keyword})
       .then(res => watchlistItems("film", res, user));
 };
 
