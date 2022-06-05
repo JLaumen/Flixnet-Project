@@ -43,7 +43,7 @@ function CatalogPage() {
           .catch(() => {
           });
     }
-  }, [category]);
+  }, [category, keyword]);
 
   return <>
     <Toolbar/>
