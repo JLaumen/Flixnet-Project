@@ -83,7 +83,7 @@ export default function Header() {
           {auth.accessToken
               ? <>
                 <MenuButton to="/watchlist">Watchlist</MenuButton>
-                <MenuButton to="/watchparty">Watchparty</MenuButton>
+                <MenuButton to="/watchparty">Watch Party</MenuButton>
                 <MenuButton><Avatar /></MenuButton>
               </>
               : <>

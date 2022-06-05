@@ -34,6 +34,10 @@ router.get("/series/:series", useLogin(false), (req, res) => {
   }
 });
 
+router.get("/series/search/:keyword", (req, res) => {
+  tmdb.getSearchSeries(req.params.keyword, req.user).then(series => res.status(200).json(series));
+});
+
 router.get("/genre/film", (req, res) => {
   tmdb.getFilmGenres().then(genres => res.status(200).json({genres}));
 });

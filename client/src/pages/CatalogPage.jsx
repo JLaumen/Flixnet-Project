@@ -84,7 +84,7 @@ const MovieSearch = props => {
           navigate(`/${props.category}/search/${keyword}`);
         }
       },
-      [keyword, props.category, history]
+      [keyword, props.category]
   );
 
   useEffect(() => {

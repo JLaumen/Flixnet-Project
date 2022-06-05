@@ -84,4 +84,9 @@ export const getSeriesGenres = () => {
   return tmdbFetch("/genre/tv/list").then(res => res.genres);
 };
 
-export default {getFilm, getSeries, getNowPlayingFilms, getPopularFilms, getTopRatedFilms, getUpcomingFilms, getSearchFilms, getPopularSeries, getOnTheAirSeries, getTopRatedSeries, getFilmGenres, getSeriesGenres};
+export const getSearchSeries = async (keyword, user) => {
+  return tmdbFetch("/search/tv", {query: keyword})
+      .then(res => watchlistItems("film", res, user));
+};
+
+export default {getFilm, getSeries, getNowPlayingFilms, getPopularFilms, getTopRatedFilms, getUpcomingFilms, getSearchFilms, getPopularSeries, getOnTheAirSeries, getTopRatedSeries, getSearchSeries, getFilmGenres, getSeriesGenres};

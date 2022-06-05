@@ -42,9 +42,6 @@ export default function DetailPage() {
   const similar = (item? item.similar : {});
   const video = (item? item.videos.results[0] : {});
 
-  console.log(item);
-  console.log(item);
-
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => {
     setOpen(true);
@@ -78,7 +75,7 @@ export default function DetailPage() {
             borderRadius: '15px'
           }}></Box>
           <Box sx={{width: '66%'}}>
-            <Typography variant={"h2"} sx={{fontSize: '4rem', fontWeight: 700, lineHeight: 1}}>{item.original_title || item.original_name}</Typography>
+            <Typography variant={"h2"} sx={{fontSize: '4rem', fontWeight: 700, lineHeight: 1}}>{item.title || item.name}</Typography>
             <Box sx={{display: 'flex', justifyContent: 'space-between',mt: 3}}>
               <Box sx={{width: '80%'}}>
                 {
@@ -88,9 +85,14 @@ export default function DetailPage() {
                 }
               </Box>
               <Box>
-                <IconButton onClick={handleOpen} sx={(theme) => ({border: 2, borderColor: theme.palette.common.white})} component="span">
-                  <PlayArrow/>
-                </IconButton>
+                {
+                  video && <>
+                        <IconButton onClick={handleOpen} sx={(theme) => ({border: 2, borderColor: theme.palette.common.white})} component="span">
+                          <PlayArrow/>
+                        </IconButton>
+                  </>
+                }
+
                 {auth.accessToken ? <IconButton sx={(theme) => ({border: 2, ml: 1, borderColor: theme.palette.common.white})} component="span" onClick={onWatchlist}>
                         {item.watchlist ? <PlaylistRemove /> : <PlaylistAdd/>}
                       </IconButton> : ""
@@ -136,9 +138,9 @@ export default function DetailPage() {
                 <Close/>
               </IconButton>
               {
-                video.key? <>
+                video && <>
                   <iframe frameBorder="0" src={'https://www.youtube.com/embed/' + video.key} width="100%" height="100%" allowFullScreen="true" allowscriptaccess="always"></iframe>
-                </> : <Typography>No trailer available.</Typography>
+                </>
               }
             </Box>
           </Fade>
