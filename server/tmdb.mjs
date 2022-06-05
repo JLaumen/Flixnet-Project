@@ -30,7 +30,7 @@ const watchlistItems = async (type, items, user) => {
 }
 
 export const getFilm = async (id, user) => {
-  let film = await tmdbFetch("/movie/" + id, {"append_to_response": "credits,videos"});
+  let film = await tmdbFetch("/movie/" + id, {"append_to_response": "credits,videos,similar,watch/providers"});
   if (!user) return film;
   let res = await db.query("SELECT EXISTS(SELECT * FROM film_watchlists WHERE (uid, fid) = ($1::uuid, $2))", [user.uid, film.id]);
   return {...film, watchlist: res.rows[0].exists};
@@ -53,8 +53,13 @@ export const getTopRatedFilms = (user) => {
       .then(res => watchlistItems("film", res, user));
 };
 
+export const getSearchFilms = async (keyword, user) => {
+  return tmdbFetch("/search/movie", keyword)
+      .then(res => watchlistItems("film", res, user));
+};
+
 export const getSeries = async (id, user) => {
-  let series = await tmdbFetch("/tv/" + id, {"append_to_response": "credits,videos"});
+  let series = await tmdbFetch("/tv/" + id, {"append_to_response": "credits,videos,similar,watch/providers"});
   if (!user) return series;
   let res = await db.query("SELECT EXISTS(SELECT * FROM series_watchlists WHERE (uid, sid) = ($1::uuid, $2))", [user.uid, series.id]);
   return {...series, watchlist: res.rows[0].exists};
@@ -79,4 +84,4 @@ export const getSeriesGenres = () => {
   return tmdbFetch("/genre/tv/list").then(res => res.genres);
 };
 
-export default {getFilm, getSeries, getNowPlayingFilms, getPopularFilms, getTopRatedFilms, getUpcomingFilms, getPopularSeries, getOnTheAirSeries, getTopRatedSeries, getFilmGenres, getSeriesGenres};
+export default {getFilm, getSeries, getNowPlayingFilms, getPopularFilms, getTopRatedFilms, getUpcomingFilms, getSearchFilms, getPopularSeries, getOnTheAirSeries, getTopRatedSeries, getFilmGenres, getSeriesGenres};

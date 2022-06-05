@@ -10,17 +10,19 @@ import {NavLink, useParams} from "react-router-dom";
 
 function Carousel(props) {
 
-    const category = props.category;
-    const [items, setItems] = useState(null);
+  const category = props.category;
+  const type = props.type
+  const [items, setItems] = useState(null);
 
-    useEffect(() => {
-        fetch("/api/"+category+"/popular")
-            .then(response => response.json())
-            .then(json => setItems(json))
-            .catch(err => {
-                /* handle hier trouwens even je errors, als iemand plotseling offline is wil je niet dat dingen ontploffen */
-            });
-    }, [category]);
+  useEffect(() => {
+    fetch("/api/" + category + "/" + type)
+        .then(response => response.json())
+        .then(json => setItems(json))
+        .catch(err => {
+          /* handle hier trouwens even je errors, als iemand plotseling offline is wil je niet dat dingen ontploffen */
+        });
+  }, [category]);
+
 
     return ( <><Box sx={{mb: 4}}>
             <Box sx={{display: 'flex', justifyContent: 'space-between',py: 2}}>

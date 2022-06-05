@@ -7,6 +7,7 @@ import {NavLink, useNavigate, useParams} from "react-router-dom";
 
 function CatalogPage() {
   let { category } = useParams();
+  const { keyword, genre_id} = useParams();
   const [tabsValue, setTabsValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
@@ -20,12 +21,27 @@ function CatalogPage() {
   }
 
   const [genres, setGenres] = useState(null);
+  const [items, setItems] = useState(null);
 
   useEffect(() => {
     fetch("/api/genre/"+category)
         .then(r => r.json())
         .then(r => setGenres(r))
         .catch(() => {});
+  }, [category]);
+
+  useEffect(() => {
+    if(keyword === undefined) {
+      fetch("/api/"+category+"/popular")
+          .then(response => response.json())
+          .then(json => setItems(json))
+          .catch(() => {});
+    } else {
+      fetch("/api/"+category+"/search/"+keyword)
+          .then(response => response.json())
+          .then(json => setItems(json))
+          .catch(() => {});
+    }
   }, [category]);
 
   return <>
@@ -42,11 +58,11 @@ function CatalogPage() {
       }
       <Box sx={{my: 4}}>
         {
-          genres ? genres.genres.map((genre, i) => <Button key={i} variant="outlined" component={NavLink} to={"/"+category+"/genre/"+genre.id} sx={(theme) => ({backgroundColor: theme.palette.common.black,mr: 1, mt: 1, py:0.4, px: 3})}>{genre.name}</Button>) : "wtf is going on"
+          genres ? genres.genres.map((genre, i) => <Button key={i} variant="outlined" component={NavLink} to={"/"+category+"/genre/"+genre.id} sx={(theme) => (parseInt(genre_id)===genre.id? {backgroundColor: theme.palette.primary.main, borderColor: theme.palette.primary.main,mr: 1, mt: 1, py:0.4, px: 3} : {backgroundColor: theme.palette.common.black, mr: 1, mt: 1, py:0.4, px: 3})}>{genre.name}</Button>) : "wtf is going on"
         }
       </Box>
       <Box sx={{my: 4}}>
-        <MovieGrid category={category}/>
+        <MovieGrid category={category} items={items}/>
       </Box>
       <Box sx={{display: 'flex', justifyContent: 'center', my: 4}}>
         <Button variant="outlined">Load more</Button>

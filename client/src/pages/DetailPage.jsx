@@ -1,10 +1,18 @@
 import React from "react";
 
-import {Avatar, Box, Button, Container, IconButton, TextField, Toolbar, Typography} from "@mui/material";
-import {AccessTime, CalendarToday, PlayArrow, PlaylistAdd, PlaylistRemove, Star, StarBorder} from "@mui/icons-material";
-import Carousel from "../components/carousel/Carousel";
+import {Backdrop, Box, Button, Container, Fade, IconButton, Modal, Toolbar, Typography} from "@mui/material";
+import {
+  AccessTime,
+  CalendarToday,
+  Close,
+  PlayArrow,
+  PlaylistAdd,
+  PlaylistRemove,
+  StarBorder
+} from "@mui/icons-material";
 import {NavLink, useParams} from "react-router-dom";
 import AuthContext from "../AuthContext";
+import Similar from "../components/similar/Similar.jsx";
 
 export default function DetailPage() {
   const auth = React.useContext(AuthContext);
@@ -30,6 +38,21 @@ export default function DetailPage() {
         .then(() => console.log(item));
   }
 
+  const cast = (item? item.credits.cast.slice(0, 5) : {});
+  const similar = (item? item.similar : {});
+  const video = (item? item.videos.results[0] : {});
+
+  console.log(item);
+  console.log(item);
+
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => {
+    setOpen(true);
+  }
+  const handleClose = () => {
+    setOpen(false);
+  }
+
   window.scrollTo(0,0);
   return item && (
       <>
@@ -41,7 +64,7 @@ export default function DetailPage() {
           width: "100vw",
           height: "50vh",
           backgroundSize: "cover",
-          backgroundPosition: "center",
+          backgroundPosition: "50% 20%",
           backgroundImage: `linear-gradient(to top, #121212, rgba(0, 0, 0, 0.5)), url(https://image.tmdb.org/t/p/original/${item.backdrop_path})`
         }}>
         </Box>
@@ -65,7 +88,7 @@ export default function DetailPage() {
                 }
               </Box>
               <Box>
-                <IconButton sx={(theme) => ({border: 2, borderColor: theme.palette.common.white})} component="span">
+                <IconButton onClick={handleOpen} sx={(theme) => ({border: 2, borderColor: theme.palette.common.white})} component="span">
                   <PlayArrow/>
                 </IconButton>
                 {auth.accessToken ? <IconButton sx={(theme) => ({border: 2, ml: 1, borderColor: theme.palette.common.white})} component="span" onClick={onWatchlist}>
@@ -80,23 +103,46 @@ export default function DetailPage() {
             <Typography sx={{mt: 3, lineHeight: 1.3}}>{item.overview}</Typography>
             <Typography sx={{fontSize: '2rem', mt: 3, fontWeight: 500}}>Cast</Typography>
             <Box sx={{display: 'flex'}}>
-              {Array.from(Array(5)).map((_, i) => (
-                  <Box key={i} sx={{
-                    width: "15%",
-                    height: "174.24px",
-                    mr: 1,
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    backgroundImage: 'url(\'https://cdn.britannica.com/28/215028-050-94E9EA1E/American-actor-Chris-Evans-2019.jpg\')',
-                    borderRadius: '5px'
-                  }}><Typography sx={{fontSize: '0.8rem', lineHeight: 1.2,mt: '174.24px', fontWeight: 500}}>Chris Evans</Typography></Box>
+              {cast.map((person, i) => (
+              <Box key={i} sx={{
+                width: "15%",
+                height: "174.24px",
+                mr: 1,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundImage: `url(https://image.tmdb.org/t/p/w500/${(person.profile_path)})`,
+                borderRadius: '5px'
+              }}><Typography sx={{fontSize: '0.9rem', lineHeight: 1.2,mt: '180px', fontWeight: 500}}>{person.name}</Typography></Box>
               ))}
             </Box>
           </Box>
         </Container>
         <Container maxWidth="xl" sx={{mt:7}}>
-          <Carousel title="Similar films" category={category}/>
+          <Similar title="Similar films" category={category} type="similar" items={similar}/>
         </Container>
+        <Modal
+            open={open}
+            onClose={handleClose}
+            closeAfterTransition
+            BackdropComponent={Backdrop}
+            BackdropProps={{
+              timeout: 500,
+            }}
+        >
+          <Fade in={open}>
+            <Box id="modal" sx={(theme) => ({ position: 'absolute', width: '70%',  height: '78vh', top: '50%',
+              left: '50%', transform: 'translate(-50%, -50%)'})}>
+              <IconButton sx={{position: 'absolute', top: 35, right: 35}} onClick={handleClose}>
+                <Close/>
+              </IconButton>
+              {
+                video.key? <>
+                  <iframe frameBorder="0" src={'https://www.youtube.com/embed/' + video.key} width="100%" height="100%" allowFullScreen="true" allowscriptaccess="always"></iframe>
+                </> : <Typography>No trailer available.</Typography>
+              }
+            </Box>
+          </Fade>
+        </Modal>
       </>
   );
 }
