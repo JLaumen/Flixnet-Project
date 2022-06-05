@@ -19,7 +19,7 @@ router.get("/film/:film", useLogin(false), (req, res) => {
 });
 
 router.get("/film/search/:keyword", (req, res) => {
-  tmdb.getSearchFilms(req.params.keyword, req.user).then(films => res.status(200).json({films}));
+  tmdb.getSearchFilms(req.params.keyword, req.user).then(films => res.status(200).json(films));
 });
 
 router.get("/series/:series", useLogin(false), (req, res) => {

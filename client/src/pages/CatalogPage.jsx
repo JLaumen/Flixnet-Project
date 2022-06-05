@@ -30,16 +30,18 @@ function CatalogPage() {
   }, [category]);
 
   useEffect(() => {
-    if(keyword === undefined) {
-      fetch("/api/"+category+"/popular")
+    if (keyword) {
+      fetch("/api/" + category + "/search/" + keyword)
           .then(response => response.json())
           .then(json => setItems(json))
-          .catch(() => {});
+          .catch(() => {
+          });
     } else {
-      fetch("/api/"+category+"/search/"+keyword)
+      fetch("/api/" + category + "/popular")
           .then(response => response.json())
           .then(json => setItems(json))
-          .catch(() => {});
+          .catch(() => {
+          });
     }
   }, [category]);
 
