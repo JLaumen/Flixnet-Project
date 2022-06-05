@@ -53,8 +53,8 @@ export default () => {
         for (let user of userList) {
             let watchlist = await fetch("api/user/" + user + "/watchlist/film")
                 .then(response => response.json())
-                .catch(err => {
-                    alert(err);
+                .catch(ignore => {
+                    alert("Error connecting to the server. Please check your internet connection!");
                 });
             potentialFilms.push(...watchlist.watchlist);
         }
@@ -83,7 +83,7 @@ export default () => {
         for (const film of bestFilmList) {
             const item = await fetch("/api/film/" + film.toString())
                 .then(response => response.json())
-                .catch(err => alert(err));
+                .catch(ignore => alert("Error connecting to the server. Please check your internet connection!"));
             itemList.push(item);
         }
         return itemList;

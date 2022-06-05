@@ -26,7 +26,7 @@ export const WatchPartyItem = props => <Box p={2} position={"relative"} minHeigh
     <Typography position={"relative"} zIndex={1} fontWeight={700} fontSize="1.1rem" sx={theme => ({
         transition: theme.transitions.create(["color"]), color: theme.palette.common.white,
     })}>
-        Score: {props.score}
+        Matching Score: {props.score}
     </Typography>
 
 </Box>;
