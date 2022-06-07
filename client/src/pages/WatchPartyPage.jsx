@@ -81,7 +81,7 @@ export default () => {
 
         const itemList = [];
         for (const film of bestFilmList) {
-            const item = await fetch("/api/film/" + film.toString())
+            const item = await fetch("/api/film/" + film.toString() + "/0")
                 .then(response => response.json())
                 .catch(ignore => alert("Error connecting to the server. Please check your internet connection!"));
             itemList.push(item);
