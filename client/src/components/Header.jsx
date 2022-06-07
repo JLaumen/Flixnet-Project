@@ -93,6 +93,7 @@ export default function Header() {
                     anchorEl={profileMenuAnchor}
                     open={profileMenuOpen}
                     onClose={() => setProfileMenuAnchor(null)}
+                    onClick={() => setProfileMenuAnchor(null)}
                 >
                   <MenuItem component={Link} to="/settings">Account Settings</MenuItem>
                   <MenuItem onClick={() => auth.setAccessToken(null)}>Log Out</MenuItem>
