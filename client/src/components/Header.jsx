@@ -1,6 +1,18 @@
 import React from "react";
-import {Outlet, NavLink} from "react-router-dom";
-import {AppBar, Avatar, Box, ButtonBase, Container, Grid, styled, Toolbar, Typography, useScrollTrigger} from "@mui/material";
+import {Outlet, NavLink, Link} from "react-router-dom";
+import {
+  AppBar,
+  Avatar,
+  Box,
+  ButtonBase,
+  Container,
+  Grid,
+  Icon, IconButton, Menu, MenuItem,
+  styled,
+  Toolbar,
+  Typography,
+  useScrollTrigger
+} from "@mui/material";
 import AuthContext from "../AuthContext.js";
 import AuthDialog from "./AuthDialog.jsx";
 
@@ -48,9 +60,10 @@ export default function Header() {
     setAuthModalOpen(true);
     setLogin(false);
   }
-  const handleClose = () => {setAuthModalOpen(false);}
+  const handleClose = () => setAuthModalOpen(false);
 
-  const switchModal = () => {setLogin(!login)};
+  const [profileMenuAnchor, setProfileMenuAnchor] = React.useState(null);
+  const profileMenuOpen = Boolean(profileMenuAnchor);
 
   return <>
     <AppBar
@@ -73,7 +86,17 @@ export default function Header() {
           {auth.accessToken
               ? <>
                 <MenuButton to="/watchlist">Watchlist</MenuButton>
-                <Avatar />
+                <IconButton sx={{ml: 6}} onClick={event => setProfileMenuAnchor(event.currentTarget)}>
+                  <Avatar />
+                </IconButton>
+                <Menu
+                    anchorEl={profileMenuAnchor}
+                    open={profileMenuOpen}
+                    onClose={() => setProfileMenuAnchor(null)}
+                >
+                  <MenuItem component={Link} to="/settings">Account Settings</MenuItem>
+                  <MenuItem onClick={() => auth.setAccessToken(null)}>Log Out</MenuItem>
+                </Menu>
               </>
               : <>
                 <MenuButton onClick={handleSignUpOpen}>Sign Up</MenuButton>
