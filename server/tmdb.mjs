@@ -36,25 +36,25 @@ export const getFilm = async (id, user) => {
   return {...film, watchlist: res.rows[0].exists};
 };
 
-export const getNowPlayingFilms = (user) => {
-  return tmdbFetch("/movie/now_playing")
+export const getNowPlayingFilms = (page, user) => {
+  return tmdbFetch("/movie/now_playing", {page: page})
       .then(res => watchlistItems("film", res, user));
 };
-export const getUpcomingFilms = (user) => {
-  return tmdbFetch("/movie/upcoming")
+export const getUpcomingFilms = (page, user) => {
+  return tmdbFetch("/movie/upcoming", {page: page})
       .then(res => watchlistItems("film", res, user));
 };
-export const getPopularFilms = (user) => {
-  return tmdbFetch("/movie/popular")
+export const getPopularFilms = (page, user) => {
+  return tmdbFetch("/movie/popular", {page: page})
       .then(res => watchlistItems("film", res, user));
 };
-export const getTopRatedFilms = (user) => {
-  return tmdbFetch("/movie/top_rated")
+export const getTopRatedFilms = (page, user) => {
+  return tmdbFetch("/movie/top_rated", {page: page})
       .then(res => watchlistItems("film", res, user));
 };
 
-export const getSearchFilms = async (keyword, user) => {
-  return tmdbFetch("/search/movie", {query: keyword})
+export const getSearchFilms = async (page, keyword, user) => {
+  return tmdbFetch("/search/movie", {query: keyword, page: page})
       .then(res => watchlistItems("film", res, user));
 };
 
@@ -64,16 +64,21 @@ export const getSeries = async (id, user) => {
   let res = await db.query("SELECT EXISTS(SELECT * FROM series_watchlists WHERE (uid, sid) = ($1::uuid, $2))", [user.uid, series.id]);
   return {...series, watchlist: res.rows[0].exists};
 }
-export const getOnTheAirSeries = (user) => {
-  return tmdbFetch("/tv/on_the_air")
+export const getOnTheAirSeries = (page, user) => {
+  return tmdbFetch("/tv/on_the_air", {page: page})
       .then(res => watchlistItems("film", res, user));
 };
-export const getPopularSeries = (user) => {
-  return tmdbFetch("/tv/popular")
+export const getPopularSeries = (page, user) => {
+  return tmdbFetch("/tv/popular", {page: page})
       .then(res => watchlistItems("film", res, user));
 };
-export const getTopRatedSeries = (user) => {
-  return tmdbFetch("/tv/top_rated")
+export const getTopRatedSeries = (page, user) => {
+  return tmdbFetch("/tv/top_rated", {page: page})
+      .then(res => watchlistItems("film", res, user));
+};
+
+export const getSearchSeries = async (page, keyword, user) => {
+  return tmdbFetch("/search/tv", {query: keyword, page: page})
       .then(res => watchlistItems("film", res, user));
 };
 
@@ -82,11 +87,6 @@ export const getFilmGenres = () => {
 };
 export const getSeriesGenres = () => {
   return tmdbFetch("/genre/tv/list").then(res => res.genres);
-};
-
-export const getSearchSeries = async (keyword, user) => {
-  return tmdbFetch("/search/tv", {query: keyword})
-      .then(res => watchlistItems("film", res, user));
 };
 
 export default {getFilm, getSeries, getNowPlayingFilms, getPopularFilms, getTopRatedFilms, getUpcomingFilms, getSearchFilms, getPopularSeries, getOnTheAirSeries, getTopRatedSeries, getSearchSeries, getFilmGenres, getSeriesGenres};

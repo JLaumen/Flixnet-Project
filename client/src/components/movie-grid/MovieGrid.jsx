@@ -1,4 +1,4 @@
-import {Grid} from "@mui/material";
+import {CircularProgress, Grid} from "@mui/material";
 import React, {useEffect, useState} from "react";
 import {MovieItem} from "../movie-item/MovieItem";
 import {useParams} from "react-router-dom";
@@ -24,7 +24,7 @@ export function MovieGrid(props) {
     {
       items ? items.results.map((item, i) => checkGenre(item)? <><Grid item xs={2} sm={2} md={2} key={i}>
         <MovieItem key={i} item={item} category={category}/>
-      </Grid></> : "") : "wtf is going on"
+      </Grid></> : "") : <><CircularProgress /></>
     }
   </Grid>;
 }

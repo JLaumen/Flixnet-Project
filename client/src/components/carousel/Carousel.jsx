@@ -2,7 +2,7 @@ import React, {useEffect, useState} from "react";
 import {Swiper, SwiperSlide} from "swiper/react";
 import "swiper/scss";
 
-import {Box, Button, Grid, Typography} from "@mui/material";
+import {Box, Button, CircularProgress, Grid, Typography} from "@mui/material";
 
 import {Keyboard, Mousewheel, Navigation, Pagination} from "swiper";
 import {MovieItem} from "../movie-item/MovieItem";
@@ -15,7 +15,7 @@ function Carousel(props) {
   const [items, setItems] = useState(null);
 
   useEffect(() => {
-    fetch("/api/" + category + "/" + type)
+    fetch("/api/" + category + "/" + type + "/1")
         .then(response => response.json())
         .then(json => setItems(json))
         .catch(err => {
@@ -55,7 +55,7 @@ function Carousel(props) {
             className="mySwiper"
         >
             {
-                items? items.results.map((item, i) => <SwiperSlide key={i}><MovieItem item={item} category={category}/></SwiperSlide>) : "wtf is going on"
+                items? items.results.map((item, i) => <SwiperSlide key={i}><MovieItem item={item} category={category}/></SwiperSlide>) : <><CircularProgress /></>
             }
         </Swiper>
 

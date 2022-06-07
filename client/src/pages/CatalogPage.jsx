@@ -1,6 +1,6 @@
 import React, {useCallback, useEffect, useState} from "react";
 
-import {Box, Button, Container, IconButton, TextField, Toolbar, Tabs, Tab} from "@mui/material";
+import {Box, Button, Container, IconButton, TextField, Toolbar, Tabs, Tab, CircularProgress} from "@mui/material";
 import {MovieGrid} from "../components/movie-grid/MovieGrid";
 import {Search} from "@mui/icons-material";
 import {NavLink, useNavigate, useParams} from "react-router-dom";
@@ -13,14 +13,10 @@ function CatalogPage() {
     setTabsValue(newValue);
   };
 
-  // Tabs are only used on the watchlist page, so only use the value on the watchlist page
-  const watchlist = category === "watchlist";
-  if (watchlist) {
-    category = ["film", "series"][tabsValue];
-  }
-
   const [genres, setGenres] = useState(null);
   const [items, setItems] = useState(null);
+
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     fetch("/api/genre/"+category)
@@ -30,43 +26,76 @@ function CatalogPage() {
   }, [category]);
 
   useEffect(() => {
+    fetchFilms();
+  }, [category, keyword]);
+
+  const fetchFilms = () => {
     if (keyword) {
-      fetch("/api/" + category + "/search/" + keyword)
+      fetch("/api/" + category + "/search/" + keyword + "/"+page)
           .then(response => response.json())
           .then(json => setItems(json))
           .catch(() => {
           });
     } else {
-      fetch("/api/" + category + "/popular")
+      fetch("/api/" + category + "/popular/"+page)
           .then(response => response.json())
           .then(json => setItems(json))
           .catch(() => {
           });
     }
-  }, [category, keyword]);
+  }
+
+  const nextPage = () => {
+    setPage(page+1);
+    console.log(page);
+    fetchFilms();
+  }
+
+  const previousPage = () => {
+    if (page>1) {
+      setPage(page-1);
+      console.log(page);
+      fetchFilms();
+    }
+  }
+
+  const loadMore = () => {
+    setPage(page +1);
+    console.log(page);
+    if (keyword) {
+      fetch("/api/" + category + "/search/" + keyword + "/"+page)
+          .then(response => response.json())
+          .then(json => setItems(items.concat(json)))
+          .catch(() => {
+          });
+    } else {
+      fetch("/api/" + category + "/popular/"+page)
+          .then(response => response.json())
+          .then(json => setItems(items.concat(json)))
+          .catch(() => {
+          });
+    }
+  }
 
   return <>
     <Toolbar/>
     <Container maxWidth="xl" sx={{mt: 10}}>
-      {
-        watchlist ? <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-              <Tabs value={tabsValue} onChange={handleChange} >
-                <Tab label="Films" sx={{fontSize: '1.5rem', width: '20%'}} />
-                <Tab label="Series" sx={{fontSize: '1.5rem', width: '20%'}} />
-              </Tabs>
-            </Box>
-            : <MovieSearch category={category} />
-      }
+      <MovieSearch category={category} />
       <Box sx={{my: 4}}>
         {
-          genres ? genres.genres.map((genre, i) => <Button key={i} variant="outlined" component={NavLink} to={"/"+category+"/genre/"+genre.id} sx={(theme) => (parseInt(genre_id)===genre.id? {backgroundColor: theme.palette.primary.main, borderColor: theme.palette.primary.main,mr: 1, mt: 1, py:0.4, px: 3} : {backgroundColor: theme.palette.common.black, mr: 1, mt: 1, py:0.4, px: 3})}>{genre.name}</Button>) : "wtf is going on"
+          genres ? genres.genres.map((genre, i) => <Button key={i} variant="outlined" component={NavLink} to={"/"+category+"/genre/"+genre.id} sx={(theme) => (parseInt(genre_id)===genre.id? {backgroundColor: theme.palette.primary.main, borderColor: theme.palette.primary.main,mr: 1, mt: 1, py:0.4, px: 3} : {backgroundColor: theme.palette.common.black, mr: 1, mt: 1, py:0.4, px: 3})}>{genre.name}</Button>) : <><CircularProgress /></>
         }
+      </Box>
+      <Box sx={(theme) =>({display: 'flex', justifyContent: 'space-between', my: 4})}>
+        <Button variant="contained" onClick={previousPage}>Previous Page</Button>
+        <Button variant="contained" onClick={nextPage}>Next Page</Button>
       </Box>
       <Box sx={{my: 4}}>
         <MovieGrid category={category} items={items}/>
       </Box>
-      <Box sx={{display: 'flex', justifyContent: 'center', my: 4}}>
-        <Button variant="outlined">Load more</Button>
+      <Box sx={(theme) =>({display: 'flex', justifyContent: 'space-between', my: 4})}>
+        <Button variant="contained" onClick={previousPage}>Previous Page</Button>
+        <Button variant="contained" onClick={nextPage}>Next Page</Button>
       </Box>
     </Container>
   </>;

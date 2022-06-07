@@ -4,7 +4,7 @@ import {Backdrop, Box, Button, Container, Fade, IconButton, Modal, Toolbar, Typo
 import {
   AccessTime,
   CalendarToday,
-  Close,
+  Close, Movie,
   PlayArrow,
   PlaylistAdd,
   PlaylistRemove,
@@ -23,11 +23,13 @@ export default function DetailPage() {
   React.useEffect(() => {
     let headers = {};
     if (auth.accessToken) headers["Authorization"] = "Bearer " + auth.accessToken;
-    fetch("/api/"+category+"/"+id, {headers})
+    fetch("/api/"+category+"/"+id+"/0", {headers})
         .then(response => response.json())
         .then(json => setItem(json))
         .catch(() => {});
   }, [category, id, auth]);
+
+  console.log(item);
 
   const onWatchlist = () => {
     fetch("/api/me/watchlist", {
@@ -49,8 +51,6 @@ export default function DetailPage() {
   const handleClose = () => {
     setOpen(false);
   }
-
-  window.scrollTo(0,0);
   return item && (
       <>
         <Toolbar/>
@@ -100,7 +100,7 @@ export default function DetailPage() {
               </Box>
             </Box>
             <Box sx={{display: 'flex', alignItems: 'center', mt: 3}}>
-              <StarBorder sx={{fontSize: '1.2rem', mr: 0.4}}/>{item.vote_average}<AccessTime sx={{fontSize: '1rem', mx: 0.4}}/>{item.runtime || item.episode_run_time} min<CalendarToday sx={{fontSize: '1rem', mx: 0.4}}/>{category==="film"? item.release_date.substr(0,4) : item.first_air_date.substr(0,4)}
+              <StarBorder sx={{fontSize: '1.2rem', mr: 0.4}}/>{item.vote_average}<AccessTime sx={{fontSize: '1rem', mx: 0.4}}/>{item.runtime || item.episode_run_time} min<CalendarToday sx={{fontSize: '1rem', mx: 0.4}}/>{category==="film"? item.release_date.substr(0,4) : (item.first_air_date.substr(0,4)===item.last_air_date.substr(0,4)? item.first_air_date.substr(0,4) : item.first_air_date.substr(0,4)+"-"+item.last_air_date.substr(0,4))}{category==="series" && item.number_of_seasons!==1 && <><Movie sx={{fontSize: '1.2rem', mx: 0.4}}/>{item.number_of_seasons+" seasons"}</>}
             </Box>
             <Typography sx={{mt: 3, lineHeight: 1.3}}>{item.overview}</Typography>
             <Typography sx={{fontSize: '2rem', mt: 3, fontWeight: 500}}>Cast</Typography>
