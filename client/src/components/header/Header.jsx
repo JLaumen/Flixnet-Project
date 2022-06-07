@@ -83,7 +83,8 @@ export default function Header() {
           {auth.accessToken
               ? <>
                 <MenuButton to="/watchlist">Watchlist</MenuButton>
-                <Avatar />
+                <MenuButton to="/watchparty">Watch Party</MenuButton>
+                <MenuButton><Avatar /></MenuButton>
               </>
               : <>
                 <MenuButton onClick={handleSignUpOpen}>Sign Up</MenuButton>
@@ -118,18 +119,9 @@ export default function Header() {
 
     <Outlet />
 
-    <Container maxWidth="xl" sx={{py: 15}}>
-      <Grid container spacing={2}>
-        <Grid item xs={6}>
-          <ButtonBase component={NavLink} to="/" sx={{my: 1}}>
-            <Typography variant="body1" fontSize="2.8rem" fontWeight={500}>Fl<BlueSpan>i</BlueSpan>xnet</Typography>
-          </ButtonBase>
-          <Typography>This product uses the TMDB API but is not endorsed or certified by TMDB.</Typography>
-        </Grid>
-        <Grid item xs={6} sx={{display: 'flex', justifyContent: 'right'}}>
-          <img width="100px"src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg"/>
-        </Grid>
-      </Grid>
+    <Container maxWidth="xl" sx={{py: 15, textAlign: 'center'}}>
+      <img width="420px"src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_long_2-9665a76b1ae401a510ec1e0ca40ddcb3b0cfe45f1d51b77a308fea0845885648.svg"/>
+      <Typography sx={{fontSize: '0.7rem'}}>This product uses the TMDB API but is not endorsed or certified by TMDB.</Typography>
     </Container>
   </>
 }

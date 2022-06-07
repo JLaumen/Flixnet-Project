@@ -24,7 +24,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
 
           <Route path="/:category" element={<CatalogPage />}/>
-          <Route path="/:category/genre/:id" element={<CatalogPage />}/>
+          <Route path="/:category/genre/:genre_id" element={<CatalogPage />}/>
 
           <Route path="/:category/search/:keyword" element={<CatalogPage />} />
           <Route path="/:category/:id" element={<DetailPage />} />

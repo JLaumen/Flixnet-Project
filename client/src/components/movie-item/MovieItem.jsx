@@ -25,6 +25,6 @@ export function MovieItem(props) {
       },
     })} >
     </Box>
-    <Typography sx={{fontSize: '1.1rem', fontWeight: 700, py: 1}}>{item? (item.original_title || item.original_name) : "Avengers: Endgame"}</Typography>
+    <Typography sx={{fontSize: '1.1rem', fontWeight: 700, py: 1}}>{item? (item.title || item.name) : "Avengers: Endgame"}</Typography>
   </Box></Link>;
 }
