@@ -11,6 +11,11 @@ export default function LoginPage(props) {
   const [alert, setAlert] = React.useState(null);
 
   const handleSubmit = async () => {
+    if (username === "" || password === "") {
+      setAlert({title: "Invalid credentials", text: "Please enter a username and password."});
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -23,6 +28,7 @@ export default function LoginPage(props) {
         case 200:
           const body = await r.json();
           auth.setAccessToken(body.accessToken);
+          props.closeModal();
           break;
         case 204:
           setAlert({title: "Incorrect username or password", text: "Did you spell everything correctly?"});
@@ -38,7 +44,6 @@ export default function LoginPage(props) {
     }
 
     setLoading(false);
-    props.closeModal();
   }
   
   return <Container maxWidth="sm" fixed>
