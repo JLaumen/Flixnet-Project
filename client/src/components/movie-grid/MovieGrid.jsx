@@ -22,9 +22,9 @@ export function MovieGrid(props) {
 
   return <Grid container spacing={{ xs: 1}} columns={{ xs: 2, sm: 8, md: 12 }}>
     {
-      items ? items.results.map((item, i) => checkGenre(item)? <><Grid item xs={2} sm={2} md={2} key={i}>
+      items ? items.results.map((item, i) => checkGenre(item) && item.poster_path && <><Grid item xs={2} sm={2} md={2} key={i}>
         <MovieItem key={i} item={item} category={category}/>
-      </Grid></> : "") : <><CircularProgress /></>
+      </Grid></>) : <><CircularProgress /></>
     }
   </Grid>;
 }

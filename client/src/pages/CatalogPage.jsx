@@ -45,56 +45,42 @@ function CatalogPage() {
     }
   }
 
-  const nextPage = () => {
-    setPage(page+1);
-    console.log(page);
+  useEffect(() => {
     fetchFilms();
+  }, [page, category, keyword]);
+
+  function nextPage() {
+    setPage(page+1);
   }
 
-  const previousPage = () => {
+  function previousPage() {
     if (page>1) {
       setPage(page-1);
-      console.log(page);
-      fetchFilms();
     }
   }
 
-  const loadMore = () => {
-    setPage(page +1);
-    console.log(page);
-    if (keyword) {
-      fetch("/api/" + category + "/search/" + keyword + "/"+page)
-          .then(response => response.json())
-          .then(json => setItems(items.concat(json)))
-          .catch(() => {
-          });
-    } else {
-      fetch("/api/" + category + "/popular/"+page)
-          .then(response => response.json())
-          .then(json => setItems(items.concat(json)))
-          .catch(() => {
-          });
-    }
+  const onSearch = () => {
+    setPage(1);
   }
 
   return <>
     <Toolbar/>
     <Container maxWidth="xl" sx={{mt: 10}}>
-      <MovieSearch category={category} />
+      <MovieSearch category={category} onSearch={onSearch}/>
       <Box sx={{my: 4}}>
-        {
-          genres ? genres.genres.map((genre, i) => <Button key={i} variant="outlined" component={NavLink} to={"/"+category+"/genre/"+genre.id} sx={(theme) => (parseInt(genre_id)===genre.id? {backgroundColor: theme.palette.primary.main, borderColor: theme.palette.primary.main,mr: 1, mt: 1, py:0.4, px: 3} : {backgroundColor: theme.palette.common.black, mr: 1, mt: 1, py:0.4, px: 3})}>{genre.name}</Button>) : <><CircularProgress /></>
+        { !keyword &&
+            (genres? genres.genres.map((genre, i) => <Button key={i} variant="outlined" component={NavLink} to={"/"+category+"/genre/"+genre.id} sx={(theme) => (parseInt(genre_id)===genre.id? {backgroundColor: theme.palette.primary.main, borderColor: theme.palette.primary.main,mr: 1, mt: 1, py:0.4, px: 3} : {backgroundColor: theme.palette.common.black, mr: 1, mt: 1, py:0.4, px: 3})}>{genre.name}</Button>) : <><CircularProgress /></>)
         }
       </Box>
       <Box sx={(theme) =>({display: 'flex', justifyContent: 'space-between', my: 4})}>
-        <Button variant="contained" onClick={previousPage}>Previous Page</Button>
+        <Button variant="contained" sx={theme => (page>1? {transition: theme.transitions.create(["opacity"]), opacity: 1} : {transition: theme.transitions.create(["opacity"]), opacity: 0})} onClick={previousPage}>Previous Page</Button>
         <Button variant="contained" onClick={nextPage}>Next Page</Button>
       </Box>
       <Box sx={{my: 4}}>
         <MovieGrid category={category} items={items}/>
       </Box>
       <Box sx={(theme) =>({display: 'flex', justifyContent: 'space-between', my: 4})}>
-        <Button variant="contained" onClick={previousPage}>Previous Page</Button>
+        <Button variant="contained" sx={page>1? {opacity: 1} : {opacity: 0}} onClick={previousPage}>Previous Page</Button>
         <Button variant="contained" onClick={nextPage}>Next Page</Button>
       </Box>
     </Container>
@@ -111,6 +97,7 @@ const MovieSearch = props => {
       () => {
         if (keyword.trim().length > 0) {
           navigate(`/${props.category}/search/${keyword}`);
+          props.onSearch();
         }
       },
       [keyword, props.category]
