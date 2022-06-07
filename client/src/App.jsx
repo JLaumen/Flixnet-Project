@@ -3,7 +3,7 @@ import {Routes, Route, Navigate} from "react-router-dom";
 
 import {CssBaseline, ThemeProvider} from "@mui/material";
 
-import Header from "./components/header/Header"
+import Header from "./components/Header.jsx"
 import HomePage from "./pages/HomePage";
 import AuthContext from "./AuthContext";
 import CatalogPage from "./pages/CatalogPage";
@@ -44,4 +44,3 @@ function App() {
 }
 
 export default App;
-  
