@@ -5,8 +5,8 @@ import {MovieGrid} from "../components/movie-grid/MovieGrid";
 import {Search} from "@mui/icons-material";
 import {NavLink, useNavigate, useParams} from "react-router-dom";
 
-function CatalogPage() {
-  let { category } = useParams();
+function CatalogPage(props) {
+  let { category } = props;
   const [tabsValue, setTabsValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {

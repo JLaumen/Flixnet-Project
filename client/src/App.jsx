@@ -12,6 +12,7 @@ import WatchPartyPage from "./pages/WatchPartyPage";
 import theme from "./theme.js";
 import UserPage from "./pages/UserPage";
 import WatchlistPage from "./pages/WatchlistPage";
+import SettingsPage from "./pages/SettingsPage.jsx";
 
 function App() {
   const [accessToken, setAccessToken] = React.useState();
@@ -23,15 +24,21 @@ function App() {
         <Route element={<Header />}>
           <Route path="/" element={<HomePage />} />
 
-          <Route path="/:category" element={<CatalogPage />}/>
-          <Route path="/:category/genre/:id" element={<CatalogPage />}/>
+          <Route path="/film" element={<CatalogPage category="film"/>}/>
+          <Route path="/film/genre/:id" element={<CatalogPage category="film"/>}/>
+          <Route path="/film/search/:keyword" element={<CatalogPage category="film"/>} />
+          <Route path="/film/:id" element={<DetailPage category="film"/>} />
 
-          <Route path="/:category/search/:keyword" element={<CatalogPage />} />
-          <Route path="/:category/:id" element={<DetailPage />} />
+          <Route path="/series" element={<CatalogPage category="series"/>}/>
+          <Route path="/series/genre/:id" element={<CatalogPage category="series"/>}/>
+          <Route path="/series/search/:keyword" element={<CatalogPage category="series"/>} />
+          <Route path="/series/:id" element={<DetailPage category="series"/>} />
 
           <Route path="/watchlist" element={<WatchlistPage />} />
 
           <Route path="/watchparty" element={<WatchPartyPage />} />
+
+          <Route path="/settings" element={<SettingsPage/>}/>
 
           <Route path="/user/:username" element={<UserPage />} />
 
