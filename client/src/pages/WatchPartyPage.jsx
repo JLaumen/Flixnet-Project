@@ -232,7 +232,7 @@ export default () => {
                 {
                     progress > 100 ?
                         <>
-                            <Typography fontWeight={700} fontSize="1.1rem">
+                            <Typography fontWeight={700} fontSize="1.1rem" sx={{mb: "1.1rem"}}>
                                 Based on your watchlists, we recommend watching the following movies:
                             </Typography>
                             <Grid container spacing={2}>
