@@ -15,6 +15,7 @@ import AuthContext from "../AuthContext";
 import Similar from "../components/similar/Similar.jsx";
 
 export default function DetailPage() {
+  window.scrollTo(0,0);
   const auth = React.useContext(AuthContext);
 
   const { category, id } = useParams();

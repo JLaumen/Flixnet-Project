@@ -31,7 +31,7 @@ export default () => {
         });
     }
 
-    const [value, setValue] = React.useState(false);
+    const [isClicked, setIsClicked] = React.useState(false);
     const [progress, setProgress] = React.useState(0);
     const [buffer, setBuffer] = React.useState(0);
     const [filmList, setFilmList] = React.useState([]);
@@ -40,10 +40,10 @@ export default () => {
     let selectedUsers = [];
 
     const handleValue = () => {
-        if (!value) {
+        if (!isClicked) {
             watchPartyCalculator().then(itemList => setFilmItemList(itemList));
         }
-        setValue(true);
+        setIsClicked(true);
     }
 
     async function watchPartyCalculator() {
@@ -81,7 +81,7 @@ export default () => {
 
         const itemList = [];
         for (const film of bestFilmList) {
-            const item = await fetch("/api/film/" + film.toString() + "/0")
+            const item = await fetch("/api/film/" + film.toString()+"/0")
                 .then(response => response.json())
                 .catch(ignore => alert("Error connecting to the server. Please check your internet connection!"));
             itemList.push(item);
@@ -93,7 +93,7 @@ export default () => {
     });
     React.useEffect(() => {
         progressRef.current = () => {
-            if (value && progress < 100) {
+            if (isClicked && progress < 100) {
                 const diff = Math.random() * 20;
                 const diff2 = Math.random() * 20;
                 setProgress(progress + diff);
@@ -185,7 +185,7 @@ export default () => {
             </Grid>
             <Box sx={{mt: 6}}>
                 {
-                    value && progress < 100 ?
+                    isClicked && progress < 100 ?
                         <>
                             <LinearProgress variant="buffer" value={progress} valueBuffer={buffer}/>
                             <Typography sx={{
