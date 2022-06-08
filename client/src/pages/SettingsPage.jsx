@@ -87,8 +87,27 @@ function Username() {
 }
 
 function Password() {
-  const [currentPassword, setCurrentPassword] = React.useState();
-  const [password, setPassword] = React.useState();
+  const auth = React.useContext(AuthContext);
+  const [currentPassword, setCurrentPassword] = React.useState("");
+  const [password, setPassword] = React.useState("");
+  const [confirmPassword, setConfirmPassword] = React.useState("");
+
+  const disabled = (password === "") || (password !== confirmPassword);
+
+  const onSubmit = () => {
+    fetch("/api/auth/password", {
+      headers: {"Authorization": "Bearer " + auth.accessToken},
+      method: "POST",
+      body: new URLSearchParams({password: currentPassword, new_password: password})
+    })
+        .then(response => {
+          if (response.status === 204) {
+            setCurrentPassword("");
+            setPassword("");
+            setConfirmPassword("");
+          }
+        });
+  }
 
   return <>
     <Grid item xs={12}>
@@ -108,7 +127,14 @@ function Password() {
         value={password}
         onChange={e => setPassword(e.target.value)}
     /></Grid>
-    <Grid item xs={12}><Button variant="contained">Change password</Button></Grid>
+    <Grid item xs={12}><TextField
+        fullWidth
+        type="password"
+        label="Confirm new password"
+        value={confirmPassword}
+        onChange={e => setConfirmPassword(e.target.value)}
+    /></Grid>
+    <Grid item xs={12}><Button variant="contained" disabled={disabled} onClick={onSubmit}>Change password</Button></Grid>
   </>;
 }
 

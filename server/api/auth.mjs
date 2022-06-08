@@ -109,4 +109,35 @@ router.post("/username", useLogin(true), requireFields("username"), (req, res) =
   );
 });
 
+router.post("/password", useLogin(true), requireFields("password", "new_password"), (req, res) => {
+  db.query("SELECT uid, salt, password FROM logins WHERE uid = $1", [req.user.uid],
+      (err, result) => {
+        if (err) {
+          res.status(500).send();
+          return;
+        }
+
+        if (result.rowCount !== 1) {
+          res.status(401).send();
+          return;
+        }
+
+        const password = crypto.pbkdf2Sync(req.body.password, result.rows[0].salt, 130000, 64, "SHA512");
+        if (!result.rows[0].password.equals(password)) {
+          res.status(401).send();
+          return;
+        }
+
+        // Password is correct, update password
+        const salt = crypto.randomBytes(16);
+        const newPassword = crypto.pbkdf2Sync(req.body.new_password, salt, 130000, 64, "SHA512");
+        db.query("UPDATE logins SET (salt, password) = ($2, $3) WHERE uid = $1::uuid",
+            [req.user.uid, salt, newPassword], (err) => {
+          if (err) res.status(500).send();
+          else res.status(204).send();
+        });
+      }
+  );
+});
+
 export default router;
