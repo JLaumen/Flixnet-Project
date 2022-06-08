@@ -16,6 +16,22 @@ import AuthContext from "../AuthContext.js";
 import {Link, Navigate} from "react-router-dom";
 
 function PublicProfile() {
+  const auth = React.useContext(AuthContext);
+  const [name, setName] = React.useState("");
+
+  React.useEffect(() => setName(auth.user.display_name), [auth.user]);
+
+  const onSubmit = () => {
+    fetch("/api/me", {
+      headers: {"Authorization": "Bearer " + auth.accessToken},
+      method: "POST",
+      body: new URLSearchParams({display_name: name})
+    })
+        .then(response => {
+          if (response.status === 204) auth.refreshProfile();
+        });
+  }
+
   return <>
     <Grid item xs={12}>
       <Typography variant="h6">Public Profile</Typography>
@@ -30,7 +46,7 @@ function PublicProfile() {
       <Typography variant="body2">You can also leave your name empty.</Typography>
     </Grid>
 
-    <Grid item xs={12}><Button variant="contained">Update public profile</Button></Grid>
+    <Grid item xs={12}><Button variant="contained" onClick={onSubmit}>Update public profile</Button></Grid>
   </>;
 }
 
