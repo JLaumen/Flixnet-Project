@@ -6,11 +6,45 @@ import {getFilm, getSeries} from "../tmdb.mjs";
 const router = new express.Router();
 
 router.get("/", (req, res) => {
-  res.status(200).json({username: req.params.username});
+  db.query("SELECT * FROM logins LEFT JOIN profiles ON logins.uid = profiles.uid WHERE logins.uid = $1", [req.user.uid])
+      .then(r => {
+        if (r.rows.length === 0) {
+          res.status(500).send();
+          return;
+        }
+        res.status(200).json({
+          username: r.rows[0]["login_name"],
+          display_name: r.rows[0]["display_name"]
+        });
+      });
 });
 
 router.post("/", (req, res) => {
-  res.status(200).json({});
+  db.connect((err, client, release) => {
+    if (err) {
+      res.status(500).send();
+      return;
+    }
+
+    (async () => {
+      try {
+        await client.query("BEGIN");
+        let promises = [];
+
+        if ("display_name" in req.body) {
+          let name = req.body.display_name || null; // remove name if an empty string was provided
+          promises.push(client.query("INSERT INTO profiles (uid, display_name) VALUES ($1::uuid, $2) ON CONFLICT (uid) DO UPDATE SET display_name=excluded.display_name",
+              [req.user.uid, name]));
+        }
+
+        await Promise.all(promises);
+
+        await client.query("COMMIT");
+        res.status(204);
+      } catch { res.status(500).send(); }
+      release();
+    })();
+  });
 });
 
 router.get("/watchlist/film", (req, res) => {

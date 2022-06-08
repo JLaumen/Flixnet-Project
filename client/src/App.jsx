@@ -15,10 +15,35 @@ import WatchlistPage from "./pages/WatchlistPage";
 import SettingsPage from "./pages/SettingsPage.jsx";
 
 function App() {
-  const [accessToken, setAccessToken] = React.useState();
+  const [authData, setAuthData] = React.useState({});
+
+  const refreshProfile = () => {
+    if (!authData.accessToken) {
+      setAuthData({...authData, user: undefined});
+      return;
+    }
+
+    fetch("/api/me", {
+      headers: {"Authorization": "Bearer " + authData.accessToken}
+    })
+        .then(response => response.json())
+        .then(user => setAuthData({...authData, user}))
+        .catch(() => setAuthData({...authData, user: undefined}));
+  };
+
+  React.useEffect(refreshProfile, [authData.accessToken]);
+
+  const setAccessToken = token => {
+    if (!token) {
+      setAuthData({accessToken: ""});
+      return;
+    }
+
+    setAuthData({accessToken: token});
+  };
 
   return <ThemeProvider theme={theme}>
-    <AuthContext.Provider value={{accessToken, setAccessToken}}>
+    <AuthContext.Provider value={{accessToken: authData.accessToken, setAccessToken, user: authData.user, refreshProfile}}>
       <CssBaseline />
       <Routes>
         <Route element={<Header />}>
