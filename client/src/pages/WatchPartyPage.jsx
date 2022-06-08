@@ -22,6 +22,15 @@ const checkedIcon = <CheckBoxIcon fontSize="small"/>;
 
 export default () => {
 
+    const [isClicked, setIsClicked] = React.useState(false);    // True if button to start calculator has been clicked
+    const [progress, setProgress] = React.useState(0);          // Progress of loading-bar
+    const [buffer, setBuffer] = React.useState(0);              // Buffer of loading-bar
+    const [filmList, setFilmList] = React.useState([]);         // List of optimal movies as ID
+    const [filmItemList, setFilmItemList] = React.useState([]); // List of optimal movies as FilmItem
+    const [matchRatio, setMatchRatio] = React.useState(0);      // Ratio of how many users want to see the optimal movie
+    let selectedUsers = [];                                              // Why doesn't this align FAHFKJFHAKJH
+
+    // TODO: Fetch list of users from database
     const options = [];
     for (const option of friends) {
         const firstLetter = option.label[0].toUpperCase();
@@ -31,14 +40,11 @@ export default () => {
         });
     }
 
-    const [isClicked, setIsClicked] = React.useState(false);
-    const [progress, setProgress] = React.useState(0);
-    const [buffer, setBuffer] = React.useState(0);
-    const [filmList, setFilmList] = React.useState([]);
-    const [filmItemList, setFilmItemList] = React.useState([]);
-    const [matchRatio, setMatchRatio] = React.useState(0);
-    let selectedUsers = [];
-
+    /*
+    onClick function of "Start" button.
+    Toggles isClicked and calls the calculator.
+    Sets filmItemList to value returned from watchPartyCalculator.
+     */
     const handleValue = () => {
         if (!isClicked) {
             watchPartyCalculator().then(itemList => setFilmItemList(itemList));
@@ -46,10 +52,18 @@ export default () => {
         setIsClicked(true);
     }
 
+    /*
+    Main function to calculate the optimal film.
+    This could be separate functions for readability, but doing it this way made it much simpler to deal with promises.
+    Sets filmList to a list of optimal films.
+    Sets matchRatio to the ratio of matches with the optimal film and selected users.
+    Return: a list of optimal films as FilmItems in JSON.
+     */
     async function watchPartyCalculator() {
         let userList = handleSelectedUsers(selectedUsers);
         let potentialFilms = [];
 
+        // Fetch all potential films from the selected users' watchlists
         for (let user of userList) {
             let watchlist = await fetch("api/user/" + user + "/watchlist/film")
                 .then(response => response.json())
@@ -62,6 +76,7 @@ export default () => {
         let bestFilmList = [];
         let count = 0;
         let bestFilmCount = 0;
+        // Find amount of occurrences of each film in all watchlists
         for (const film1 of potentialFilms) {
             for (const film2 of potentialFilms) {
                 if (film1.id === film2.id) {
@@ -80,6 +95,7 @@ export default () => {
         setMatchRatio(bestFilmCount / userList.length);
 
         const itemList = [];
+        // Fetch all MovieItems from the TMDB API
         for (const film of bestFilmList) {
             const item = await fetch("/api/film/" + film.toString()+"/0")
                 .then(response => response.json())
@@ -89,6 +105,9 @@ export default () => {
         return itemList;
     }
 
+    /*
+    Fills loading-bar by a totally not random amount.
+     */
     const progressRef = React.useRef(() => {
     });
     React.useEffect(() => {
@@ -113,6 +132,10 @@ export default () => {
     }, []);
     window.scrollTo(0, 0);
 
+    /*
+    Input: a list of users in pesky JSON format.
+    Output: a list of users as nice strings.
+     */
     function handleSelectedUsers(array) {
         let output = [];
         for (const item of array) {
