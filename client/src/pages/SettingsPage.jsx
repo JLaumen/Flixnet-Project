@@ -1,7 +1,19 @@
 import React from "react";
-import {Button, Container, Divider, Grid, Paper, TextField, Toolbar, Typography} from "@mui/material";
+import {
+  Backdrop,
+  Button, CircularProgress,
+  Container,
+  Dialog, DialogContent, DialogContentText,
+  DialogTitle,
+  Divider,
+  Grid,
+  Paper,
+  TextField,
+  Toolbar,
+  Typography
+} from "@mui/material";
 import AuthContext from "../AuthContext.js";
-import {Navigate} from "react-router-dom";
+import {Link, Navigate} from "react-router-dom";
 
 function PublicProfile() {
   return <>
@@ -66,12 +78,87 @@ function Password() {
 }
 
 function DeleteAccount() {
+  const auth = React.useContext(AuthContext);
+  const [dialogOpen, setDialogOpen] = React.useState(false);
+  const [state, setState] = React.useState("confirm");
+
+  const handleConfirm = () => {
+    setState("confirmed");
+    fetch("/api/auth/delete", {
+      headers: {"Authorization": "Bearer " + auth.accessToken},
+      method: "DELETE"
+    })
+        .then(response => {
+          if (response.status !== 204) throw new Error(); // go to catch
+          setState("done");
+        })
+        .catch(() => setState("error"));
+  }
+
+  const confirm = <>
+    <Grid item xs={12}>
+      <DialogTitle>Are you sure?</DialogTitle>
+      <Typography>You are about to delete your account permanently. This is the final step. Are you sure?</Typography>
+    </Grid>
+    <Grid item xs={12}>
+      <Button
+          fullWidth variant="contained" color="error"
+          onClick={handleConfirm}
+      >I understand, delete my account</Button>
+    </Grid>
+    <Grid item xs={12}>
+      <Button fullWidth variant="outlined" onClick={() => setDialogOpen(false)}>Never mind, go back</Button>
+    </Grid>
+  </>;
+
+  const done = <>
+    <Grid item xs={12}>
+      <DialogTitle>Bye!</DialogTitle>
+      <Typography>Your account has been deleted.</Typography>
+    </Grid>
+    <Grid item xs={12}>
+      <Button
+          component={Link} to="/" fullWidth variant="contained"
+          onClick={() => auth.setAccessToken(null)}
+      >Back to home</Button>  {/* Clear access token here to prevent redirect immediately after deletion*/}
+    </Grid>
+  </>;
+
+  const notDeleted = <>
+    <Grid item xs={12}>
+      <DialogTitle>Couldn't delete account</DialogTitle>
+      <Typography>Something went wrong while deleting your account. Please try again later.</Typography>
+    </Grid>
+    <Grid item xs={12}>
+      <Button fullWidth variant="contained" onClick={() => setDialogOpen(false)}>Close</Button>
+    </Grid>
+  </>;
+
   return <>
     <Grid item xs={12}>
       <Typography variant="h6" color="red">Delete Account</Typography>
       <Typography>You can delete your account permanently by pressing the button below. This action cannot be undone.</Typography>
     </Grid>
-    <Grid item xs={12}><Button variant="contained" color="error">Permanently delete account</Button></Grid>
+    <Grid item xs={12}>
+      <Button
+          variant="contained" color="error"
+          onClick={() => {
+            setState("confirm");
+            setDialogOpen(true);
+          }}
+      >Permanently delete account</Button>
+    </Grid>
+
+    <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)}>
+      <Grid container spacing={2}>
+        {(state === "confirm" || state === "confirmed") && confirm}
+        {state === "done" && done}
+        {state === "error" && notDeleted}
+      </Grid>
+      <Backdrop open={state === "confirmed"}>
+        <CircularProgress />
+      </Backdrop>
+    </Dialog>
   </>;
 }
 

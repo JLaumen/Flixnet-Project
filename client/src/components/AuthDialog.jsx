@@ -156,24 +156,15 @@ export default function AuthDialog(props) {
   const [alert, setAlert] = React.useState(null);
   const [loading, setLoading] = React.useState(false);
 
-  const auth = React.useContext(AuthContext);
-
   const {open, login, setLogin, onClose} = props;
 
-  // No need to log in or sign up if we already have a token
-  if (auth.accessToken) onClose();
-
-  return <Dialog
-      open={open} onClose={onClose}
-      maxWidth="sm"
-      PaperProps={{elevation: 0, sx: {flexGrow: 1, px: 2}}}
-  >
-    <IconButton sx={{position: 'absolute', top: theme => theme.spacing(2), right: theme => theme.spacing(2)}} onClick={onClose}>
+  return <Dialog open={open} onClose={onClose}>
+    <IconButton sx={{position: 'absolute', top: theme => theme.spacing(3), right: theme => theme.spacing(3)}} onClick={onClose}>
       <Close/>
     </IconButton>
-    <Grid component="form" noValidate autoComplete="off" container spacing={2} py={2}>
+    <Grid component="form" noValidate autoComplete="off" container spacing={2}>
       <Grid item xs={12}>
-        <Typography variant="h4">{login ? "Log In" : "Sign Up"}</Typography>
+        <DialogTitle>{login ? "Log In" : "Sign Up"}</DialogTitle>
       </Grid>
       {alert && <Grid item xs={12}>
         <Alert severity="error" onClose={() => {setAlert(null)}}>
@@ -189,8 +180,8 @@ export default function AuthDialog(props) {
 
       <Grid item xs={12}>
         <Typography variant="body2">{login
-            ? <>Don't have an account yet? <Link onClick={() => setLogin(false)}>Sign up</Link></>
-            : <>Or <Link onClick={() => setLogin(true)}>log in</Link> instead</>
+            ? <>Don't have an account yet? <Link onClick={() => {setLogin(false)}}>Sign up</Link></>
+            : <>Or <Link onClick={() => {setLogin(true)}}>log in</Link> instead</>
         }</Typography>
       </Grid>
     </Grid>

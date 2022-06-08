@@ -65,6 +65,9 @@ export default function Header() {
   const [profileMenuAnchor, setProfileMenuAnchor] = React.useState(null);
   const profileMenuOpen = Boolean(profileMenuAnchor);
 
+  // Close auth dialog as soon as we get one
+  if (auth.accessToken && authModalOpen) setAuthModalOpen(false);
+
   return <>
     <AppBar
         elevation={0}
