@@ -21,6 +21,8 @@ function PublicProfile() {
 
   React.useEffect(() => setName(auth.user.display_name || ""), [auth.user]);
 
+  const disabled = name === (auth.user.display_name || "");
+
   const onSubmit = () => {
     fetch("/api/me", {
       headers: {"Authorization": "Bearer " + auth.accessToken},
@@ -46,12 +48,29 @@ function PublicProfile() {
       <Typography variant="body2">You can also leave your name empty.</Typography>
     </Grid>
 
-    <Grid item xs={12}><Button variant="contained" onClick={onSubmit}>Update public profile</Button></Grid>
+    <Grid item xs={12}><Button variant="contained" disabled={disabled} onClick={onSubmit}>Update public profile</Button></Grid>
   </>;
 }
 
 function Username() {
-  const [username, setUsername] = React.useState();
+  const auth = React.useContext(AuthContext);
+  const [username, setUsername] = React.useState("");
+
+  React.useEffect(() => setUsername(auth.user.username || ""), [auth.user]);
+
+  const disabled = username === auth.user.username;
+
+  const onSubmit = () => {
+    fetch("/api/auth/username", {
+      headers: {"Authorization": "Bearer " + auth.accessToken},
+      method: "POST",
+      body: new URLSearchParams({username: username})
+    })
+        .then(response => {
+          if (response.status === 204) auth.refreshProfile();
+        });
+  }
+
   return <>
     <Grid item xs={12}>
       <Typography variant="h6">Change Username</Typography>
@@ -63,7 +82,7 @@ function Username() {
         value={username}
         onChange={e => setUsername(e.target.value)}
     /></Grid>
-    <Grid item xs={12}><Button variant="contained">Change username</Button></Grid>
+    <Grid item xs={12}><Button variant="contained" disabled={disabled} onClick={onSubmit}>Change username</Button></Grid>
   </>;
 }
 

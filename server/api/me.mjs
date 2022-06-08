@@ -40,9 +40,12 @@ router.post("/", (req, res) => {
         await Promise.all(promises);
 
         await client.query("COMMIT");
-        res.status(204);
-      } catch { res.status(500).send(); }
+      } catch {
+        res.status(500).send();
+        return;
+      }
       release();
+      res.status(204).send();
     })();
   });
 });

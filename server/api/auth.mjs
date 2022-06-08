@@ -91,4 +91,22 @@ router.delete("/delete", useLogin(true), requireFields("password"), (req, res) =
   );
 });
 
+router.post("/username", useLogin(true), requireFields("username"), (req, res) => {
+  db.query("UPDATE logins SET login_name = $2 WHERE uid = $1::uuid AND NOT EXISTS(SELECT * FROM logins WHERE login_name = $2)",
+      [req.user.uid, req.body.username],
+      (err, result) => {
+        if (err) {
+          // Something bad happened
+          res.status(500).send();
+        } else if (result.rowCount === 1) {
+          // Login name updated
+          res.status(204).send();
+        } else {
+          // Login name was taken probably taken already
+          res.status(403).send();
+        }
+      }
+  );
+});
+
 export default router;
