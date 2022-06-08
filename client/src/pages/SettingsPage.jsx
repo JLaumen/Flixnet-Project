@@ -81,12 +81,14 @@ function DeleteAccount() {
   const auth = React.useContext(AuthContext);
   const [dialogOpen, setDialogOpen] = React.useState(false);
   const [state, setState] = React.useState("confirm");
+  const [password, setPassword] = React.useState("");
 
   const handleConfirm = () => {
     setState("confirmed");
     fetch("/api/auth/delete", {
       headers: {"Authorization": "Bearer " + auth.accessToken},
-      method: "DELETE"
+      method: "DELETE",
+      body: new URLSearchParams({password})
     })
         .then(response => {
           if (response.status !== 204) throw new Error(); // go to catch
@@ -100,6 +102,13 @@ function DeleteAccount() {
       <DialogTitle>Are you sure?</DialogTitle>
       <Typography>You are about to delete your account permanently. This is the final step. Are you sure?</Typography>
     </Grid>
+    <Grid item xs={12}><TextField
+        fullWidth
+        type="password"
+        label="Password"
+        value={password}
+        onChange={e => setPassword(e.target.value)}
+    /></Grid>
     <Grid item xs={12}>
       <Button
           fullWidth variant="contained" color="error"
@@ -127,7 +136,7 @@ function DeleteAccount() {
   const notDeleted = <>
     <Grid item xs={12}>
       <DialogTitle>Couldn't delete account</DialogTitle>
-      <Typography>Something went wrong while deleting your account. Please try again later.</Typography>
+      <Typography>Something went wrong while deleting your account. Please make sure that you entered your password correctly or try again later.</Typography>
     </Grid>
     <Grid item xs={12}>
       <Button fullWidth variant="contained" onClick={() => setDialogOpen(false)}>Close</Button>
@@ -144,6 +153,7 @@ function DeleteAccount() {
           variant="contained" color="error"
           onClick={() => {
             setState("confirm");
+            setPassword("");
             setDialogOpen(true);
           }}
       >Permanently delete account</Button>

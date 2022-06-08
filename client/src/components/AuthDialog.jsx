@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useEffect} from "react";
 import {
   Alert,
   AlertTitle, Backdrop, Box,
@@ -21,6 +21,8 @@ function LoginForm(props) {
   const [password, setPassword] = React.useState("");
 
   const {setAlert, setLoading} = props;
+
+  React.useEffect(() => setAlert(null), [setAlert]);
 
   const handleSubmit = async () => {
     if (username === "" || password === "") {
@@ -90,6 +92,8 @@ function SignupForm(props) {
   const [password, setPassword] = React.useState("");
 
   const {setAlert, setLoading} = props;
+
+  React.useEffect(() => setAlert(null), [setAlert]);
 
   const handleSubmit = async () => {
     if (username === "" || password === "") {

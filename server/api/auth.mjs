@@ -4,6 +4,7 @@ import crypto from "crypto";
 import requireFields from "../middleware/requireFields.mjs";
 import db from "../db.mjs";
 import {createAccessToken} from "../tokens.mjs";
+import useLogin from "../middleware/useLogin.mjs";
 
 const router = express.Router();
 
@@ -57,6 +58,34 @@ router.post("/login", requireFields("username", "password"), (req, res) => {
 
         res.status(200).json({
           accessToken: createAccessToken(result.rows[0].uid)
+        });
+      }
+  );
+});
+
+router.delete("/delete", useLogin(true), requireFields("password"), (req, res) => {
+  db.query("SELECT uid, salt, password FROM logins WHERE uid = $1", [req.user.uid],
+      (err, result) => {
+        if (err) {
+          res.status(500).send();
+          return;
+        }
+
+        if (result.rowCount !== 1) {
+          res.status(401).send();
+          return;
+        }
+
+        const password = crypto.pbkdf2Sync(req.body.password, result.rows[0].salt, 130000, 64, "SHA512");
+        if (!result.rows[0].password.equals(password)) {
+          res.status(401).send();
+          return;
+        }
+
+        // Password is correct, delete account now
+        db.query("DELETE FROM logins WHERE uid = $1::uuid", [req.user.uid], (err) => {
+          if (err) res.status(500).send();
+          else res.status(204).send();
         });
       }
   );
