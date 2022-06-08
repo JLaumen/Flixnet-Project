@@ -3,7 +3,7 @@ import {
   Backdrop,
   Button, CircularProgress,
   Container,
-  Dialog, DialogContent, DialogContentText,
+  Dialog,
   DialogTitle,
   Divider,
   Grid,
@@ -19,7 +19,7 @@ function PublicProfile() {
   const auth = React.useContext(AuthContext);
   const [name, setName] = React.useState("");
 
-  React.useEffect(() => setName(auth.user.display_name), [auth.user]);
+  React.useEffect(() => setName(auth.user.display_name || ""), [auth.user]);
 
   const onSubmit = () => {
     fetch("/api/me", {
