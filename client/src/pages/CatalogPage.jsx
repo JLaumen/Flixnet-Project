@@ -8,11 +8,6 @@ import {NavLink, useNavigate, useParams} from "react-router-dom";
 function CatalogPage() {
   window.scrollTo(0,0);
   let { category, keyword, genre_id } = useParams();
-  const [tabsValue, setTabsValue] = React.useState(0);
-
-  const handleChange = (event, newValue) => {
-    setTabsValue(newValue);
-  };
 
   const [genres, setGenres] = useState(null);
   const [items, setItems] = useState(null);
