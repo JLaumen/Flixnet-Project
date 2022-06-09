@@ -45,6 +45,13 @@ router.post("/:username/follow", useLogin(true), requireFields("follow"), (req, 
           res.status(404).send();
           return;
         }
+
+        // prevent following yourself
+        if (result.rows[0].uid === req.user.uid) {
+          res.status(400).send();
+          return;
+        }
+
         if (req.body.follow === "true") {
           await client.query("INSERT INTO followers (uid, followee) VALUES ($1::uuid, $2::uuid) ON CONFLICT (uid, followee) DO NOTHING",
               [req.user.uid, result.rows[0].uid]);
@@ -64,6 +71,46 @@ router.post("/:username/follow", useLogin(true), requireFields("follow"), (req, 
       res.status(204).send();
     })();
   });
+});
+
+router.get("/:username/followers", useLogin(false), (req, res) => {
+  let followingQuery = "";
+  let params = [req.params.username];
+
+  // if the user is logged in, insert an extra part into the query
+  if (req.user) {
+    followingQuery = ", EXISTS(SELECT * FROM followers WHERE (followers.uid, followers.followee) = ($2::uuid, la.uid))";
+    params.push(req.user.uid);
+  }
+
+  db.query(`SELECT la.login_name, display_name${followingQuery} FROM followers, logins lb, logins la LEFT JOIN profiles ON la.uid = profiles.uid WHERE followers.uid = la.uid AND followee = lb.uid AND lb.login_name = $1`, params)
+      .then(r => {
+        res.status(200).json({followers: r.rows.map(row => ({
+            username: row["login_name"],
+            display_name: row["display_name"],
+            following: "exists" in row ? row["exists"] : undefined
+          }))});
+      })//.catch(() => res.status(500).send());
+});
+
+router.get("/:username/following", useLogin(false), (req, res) => {
+  let followingQuery = "";
+  let params = [req.params.username];
+
+  // if the user is logged in, insert an extra part into the query
+  if (req.user) {
+    followingQuery = ", EXISTS(SELECT * FROM followers WHERE (followers.uid, followers.followee) = ($2::uuid, lb.uid))";
+    params.push(req.user.uid);
+  }
+
+  db.query(`SELECT lb.login_name, display_name${followingQuery} FROM followers, logins la, logins lb LEFT JOIN profiles ON lb.uid = profiles.uid WHERE followers.uid = la.uid AND followee = lb.uid AND la.login_name = $1`, params)
+      .then(r => {
+        res.status(200).json({following: r.rows.map(row => ({
+            username: row["login_name"],
+            display_name: row["display_name"],
+            following: "exists" in row ? row["exists"] : undefined
+          }))});
+      }).catch(() => res.status(500).send());
 });
 
 router.get("/:username/watchlist/film", (req, res) => {
