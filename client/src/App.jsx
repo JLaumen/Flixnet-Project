@@ -50,12 +50,12 @@ function App() {
           <Route path="/" element={<HomePage />} />
 
           <Route path="/film" element={<CatalogPage category="film"/>}/>
-          <Route path="/film/genre/:id" element={<CatalogPage category="film"/>}/>
+          <Route path="/film/genre/:genre_id" element={<CatalogPage category="film"/>}/>
           <Route path="/film/search/:keyword" element={<CatalogPage category="film"/>} />
           <Route path="/film/:id" element={<DetailPage category="film"/>} />
 
           <Route path="/series" element={<CatalogPage category="series"/>}/>
-          <Route path="/series/genre/:id" element={<CatalogPage category="series"/>}/>
+          <Route path="/series/genre/:genre_id" element={<CatalogPage category="series"/>}/>
           <Route path="/series/search/:keyword" element={<CatalogPage category="series"/>} />
           <Route path="/series/:id" element={<DetailPage category="series"/>} />
 

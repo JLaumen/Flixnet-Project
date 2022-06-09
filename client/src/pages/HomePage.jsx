@@ -10,10 +10,10 @@ export default function HomePage() {
   return <>
     <HeroSlide/>
     <Container maxWidth="xl">
-      <Carousel title="Trending films" category="film"/>
-      <Carousel title="Top Rated films" category="film"/>
-      <Carousel title="Trending series" category="series"/>
-      <Carousel title="Top Rated series" category="series"/>
+      <Carousel title="Trending films" category="film" type="popular"/>
+      <Carousel title="Top Rated films" category="film" type="top_rated"/>
+      <Carousel title="Trending series" category="series" type="popular"/>
+      <Carousel title="Top Rated series" category="series" type="top_rated"/>
     </Container>
   </>;
 }
