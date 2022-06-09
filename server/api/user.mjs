@@ -1,21 +1,69 @@
 import express from "express";
 import db from "../db.mjs";
 import {getFilm, getSeries} from "../tmdb.mjs";
+import useLogin from "../middleware/useLogin.mjs";
+import requireFields from "../middleware/requireFields.mjs";
 
 const router = new express.Router();
 
-router.get("/:username", (req, res) => {
-  db.query("SELECT * FROM logins LEFT JOIN profiles ON logins.uid = profiles.uid WHERE login_name = $1", [req.params.username])
+router.get("/:username", useLogin(false), (req, res) => {
+  let followingQuery = "";
+  let params = [req.params.username];
+
+  // if the user is logged in, insert an extra part into the query
+  if (req.user) {
+    followingQuery = ", EXISTS(SELECT * FROM followers WHERE (followers.uid, followers.followee) = ($2::uuid, logins.uid))";
+    params.push(req.user.uid);
+  }
+  db.query(`SELECT *${followingQuery} FROM logins LEFT JOIN profiles ON logins.uid = profiles.uid WHERE login_name = $1`, params)
       .then(r => {
         if (r.rows.length === 0) {
-          res.sendStatus(404);
+          res.status(404).send();
           return;
         }
         res.status(200).json({
           username: r.rows[0]["login_name"],
-          display_name: r.rows[0]["display_name"]
+          display_name: r.rows[0]["display_name"],
+          following: "exists" in r.rows[0] ? r.rows[0]["exists"] : undefined
         });
       });
+});
+
+router.post("/:username/follow", useLogin(true), requireFields("follow"), (req, res) => {
+  db.connect((err, client, release) => {
+    if (err) {
+      res.status(500).send();
+      return;
+    }
+
+    (async () => {
+      try {
+        await client.query("BEGIN");
+        // Get uid for followee
+        let result = await client.query("SELECT uid FROM logins WHERE login_name = $1", [req.params.username]);
+        if (result.rows.length === 0) {
+          res.status(404).send();
+          return;
+        }
+        if (req.body.follow === "true") {
+          await client.query("INSERT INTO followers (uid, followee) VALUES ($1::uuid, $2::uuid) ON CONFLICT (uid, followee) DO NOTHING",
+              [req.user.uid, result.rows[0].uid]);
+        } else {
+          // Remove followee
+          await client.query("DELETE FROM followers WHERE (uid, followee) = ($1::uuid, $2::uuid)",
+              [req.user.uid, result.rows[0].uid]);
+        }
+        await client.query("COMMIT");
+      } catch {
+        res.status(500).send();
+        return;
+      } finally {
+        release();
+      }
+
+      res.status(204).send();
+    })();
+  });
 });
 
 router.get("/:username/watchlist/film", (req, res) => {

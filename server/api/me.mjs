@@ -42,6 +42,7 @@ router.post("/", (req, res) => {
         await client.query("COMMIT");
       } catch {
         res.status(500).send();
+        await client.query("ROLLBACK");
         return;
       }
       release();
