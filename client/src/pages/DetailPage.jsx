@@ -14,11 +14,12 @@ import {NavLink, useParams} from "react-router-dom";
 import AuthContext from "../AuthContext";
 import Similar from "../components/similar/Similar.jsx";
 
-export default function DetailPage() {
+export default function DetailPage(props) {
   window.scrollTo(0,0);
   const auth = React.useContext(AuthContext);
 
-  const { category, id } = useParams();
+  const category = props.category;
+  const { id } = useParams();
   const [item, setItem] = React.useState(null);
 
   React.useEffect(() => {

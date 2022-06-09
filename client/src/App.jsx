@@ -3,7 +3,7 @@ import {Routes, Route, Navigate} from "react-router-dom";
 
 import {CssBaseline, ThemeProvider} from "@mui/material";
 
-import Header from "./components/header/Header"
+import Header from "./components/Header.jsx"
 import HomePage from "./pages/HomePage";
 import AuthContext from "./AuthContext";
 import CatalogPage from "./pages/CatalogPage";
@@ -12,26 +12,58 @@ import WatchPartyPage from "./pages/WatchPartyPage";
 import theme from "./theme.js";
 import UserPage from "./pages/UserPage";
 import WatchlistPage from "./pages/WatchlistPage";
+import SettingsPage from "./pages/SettingsPage.jsx";
 
 function App() {
-  const [accessToken, setAccessToken] = React.useState();
+  const [authData, setAuthData] = React.useState({});
+
+  const refreshProfile = () => {
+    if (!authData.accessToken) {
+      setAuthData({...authData, user: undefined});
+      return;
+    }
+
+    fetch("/api/me", {
+      headers: {"Authorization": "Bearer " + authData.accessToken}
+    })
+        .then(response => response.json())
+        .then(user => setAuthData({...authData, user}))
+        .catch(() => setAuthData({...authData, user: undefined}));
+  };
+
+  React.useEffect(refreshProfile, [authData.accessToken]);
+
+  const setAccessToken = token => {
+    if (!token) {
+      setAuthData({accessToken: ""});
+      return;
+    }
+
+    setAuthData({accessToken: token});
+  };
 
   return <ThemeProvider theme={theme}>
-    <AuthContext.Provider value={{accessToken, setAccessToken}}>
+    <AuthContext.Provider value={{accessToken: authData.accessToken, setAccessToken, user: authData.user, refreshProfile}}>
       <CssBaseline />
       <Routes>
         <Route element={<Header />}>
           <Route path="/" element={<HomePage />} />
 
-          <Route path="/:category" element={<CatalogPage />}/>
-          <Route path="/:category/genre/:genre_id" element={<CatalogPage />}/>
+          <Route path="/film" element={<CatalogPage category="film"/>}/>
+          <Route path="/film/genre/:genre_id" element={<CatalogPage category="film"/>}/>
+          <Route path="/film/search/:keyword" element={<CatalogPage category="film"/>} />
+          <Route path="/film/:id" element={<DetailPage category="film"/>} />
 
-          <Route path="/:category/search/:keyword" element={<CatalogPage />} />
-          <Route path="/:category/:id" element={<DetailPage />} />
+          <Route path="/series" element={<CatalogPage category="series"/>}/>
+          <Route path="/series/genre/:genre_id" element={<CatalogPage category="series"/>}/>
+          <Route path="/series/search/:keyword" element={<CatalogPage category="series"/>} />
+          <Route path="/series/:id" element={<DetailPage category="series"/>} />
 
           <Route path="/watchlist" element={<WatchlistPage />} />
 
           <Route path="/watchparty" element={<WatchPartyPage />} />
+
+          <Route path="/settings" element={<SettingsPage/>}/>
 
           <Route path="/user/:username" element={<UserPage />} />
 
@@ -44,4 +76,3 @@ function App() {
 }
 
 export default App;
-  

@@ -1,13 +1,12 @@
 import React, {useCallback, useEffect, useState} from "react";
 
-import {Box, Button, Container, IconButton, TextField, Toolbar, Tabs, Tab, CircularProgress} from "@mui/material";
+import {Box, Button, Container, IconButton, TextField, Toolbar, CircularProgress} from "@mui/material";
 import {MovieGrid} from "../components/movie-grid/MovieGrid";
 import {Search} from "@mui/icons-material";
-import {NavLink, useNavigate, useParams} from "react-router-dom";
+import {NavLink, useNavigate} from "react-router-dom";
 
-function CatalogPage() {
-  window.scrollTo(0,0);
-  let { category, keyword, genre_id } = useParams();
+function CatalogPage(props) {
+  let { category, keyword, genre_id } = props;
 
   const [genres, setGenres] = useState(null);
   const [items, setItems] = useState(null);
@@ -58,6 +57,8 @@ function CatalogPage() {
   const onSearch = () => {
     setPage(1);
   }
+
+  window.scrollTo(0,0);
 
   return <>
     <Toolbar/>

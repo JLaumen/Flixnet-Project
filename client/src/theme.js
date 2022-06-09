@@ -59,7 +59,27 @@ theme = createTheme(theme, {
     },
     MuiToolbar: {
       defaultProps: {
-        variant: 'regular'
+        variant: "regular"
+      }
+    },
+    MuiDialog: {
+      defaultProps: {
+        maxWidth: "sm",
+        PaperProps: {elevation: 1, sx: {flexGrow: 1, p: 3}}
+      }
+    },
+    MuiDialogTitle: {
+      styleOverrides: {
+        root: {
+          fontSize: "2.125rem",
+          fontWeight: 400,
+          padding: 0
+        }
+      }
+    },
+    MuiDialogContent: {
+      styleOverrides: {
+        padding: 0
       }
     }
   }

@@ -1,18 +1,20 @@
 import React from "react";
-import {Outlet, NavLink} from "react-router-dom";
+import {Outlet, NavLink, Link} from "react-router-dom";
 import {
-  AppBar, Avatar, Backdrop,
-  Box, Button,
-  ButtonBase, Container, Fade, Grid, IconButton, Modal,
-  styled, TextField,
+  AppBar,
+  Avatar,
+  Box,
+  ButtonBase,
+  Container,
+  Grid,
+  Icon, IconButton, Menu, MenuItem,
+  styled,
   Toolbar,
   Typography,
   useScrollTrigger
 } from "@mui/material";
-import AuthContext from "../../AuthContext";
-import LoginPage from "../../pages/LoginPage";
-import SignupPage from "../../pages/SignupPage"
-import {Close} from "@mui/icons-material";
+import AuthContext from "../AuthContext.js";
+import AuthDialog from "./AuthDialog.jsx";
 
 function MenuButton(props) {
   const Line = styled("span")(({theme}) => ({
@@ -48,19 +50,23 @@ export default function Header() {
 
   const BlueSpan = styled("span")(({theme}) => ({color: theme.palette.primary.main}));
 
-  const [open, setOpen] = React.useState(false);
+  const [authModalOpen, setAuthModalOpen] = React.useState(false);
   const [login, setLogin] = React.useState(false);
   const handleLoginOpen = () => {
-    setOpen(true);
+    setAuthModalOpen(true);
     setLogin(true);
   }
   const handleSignUpOpen = () => {
-    setOpen(true);
+    setAuthModalOpen(true);
     setLogin(false);
   }
-  const handleClose = () => {setOpen(false);}
+  const handleClose = () => setAuthModalOpen(false);
 
-  const switchModal = () => {setLogin(!login)};
+  const [profileMenuAnchor, setProfileMenuAnchor] = React.useState(null);
+  const profileMenuOpen = Boolean(profileMenuAnchor);
+
+  // Close auth dialog as soon as we get one
+  if (auth.accessToken && authModalOpen) setAuthModalOpen(false);
 
   return <>
     <AppBar
@@ -84,7 +90,18 @@ export default function Header() {
               ? <>
                 <MenuButton to="/watchlist">Watchlist</MenuButton>
                 <MenuButton to="/watchparty">Watch Party</MenuButton>
-                <MenuButton><Avatar /></MenuButton>
+                <IconButton sx={{ml: 6}} onClick={event => setProfileMenuAnchor(event.currentTarget)}>
+                  <Avatar />
+                </IconButton>
+                <Menu
+                    anchorEl={profileMenuAnchor}
+                    open={profileMenuOpen}
+                    onClose={() => setProfileMenuAnchor(null)}
+                    onClick={() => setProfileMenuAnchor(null)}
+                >
+                  <MenuItem component={Link} to="/settings">Account Settings</MenuItem>
+                  <MenuItem onClick={() => auth.setAccessToken(null)}>Log Out</MenuItem>
+                </Menu>
               </>
               : <>
                 <MenuButton onClick={handleSignUpOpen}>Sign Up</MenuButton>
@@ -94,28 +111,12 @@ export default function Header() {
         </Box>
       </Toolbar>
     </AppBar>
-    <Modal
-        open={open}
+
+    <AuthDialog
+        open={authModalOpen}
         onClose={handleClose}
-        closeAfterTransition
-        BackdropComponent={Backdrop}
-        BackdropProps={{
-          timeout: 500,
-        }}
-    >
-      <Fade in={open}>
-        <Box id="modal" sx={(theme) => ({backgroundColor: theme.palette.background.paper, position: 'absolute', width: '30%',  top: '50%',
-          left: '50%', transform: 'translate(-50%, -50%)', p:5, borderRadius: '15px'})}>
-          <IconButton sx={{position: 'absolute', top: 35, right: 35}} onClick={handleClose}>
-            <Close/>
-          </IconButton>
-          {login
-              ? <LoginPage switchModal={switchModal} closeModal={handleClose}/>
-              : <SignupPage switchModal={switchModal} closeModal={handleClose}/>
-          }
-        </Box>
-      </Fade>
-    </Modal>
+        {...{login, setLogin}}
+    />
 
     <Outlet />
 
