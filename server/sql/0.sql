@@ -24,17 +24,6 @@ CREATE TABLE series_watchlists (
     PRIMARY KEY (uid, sid)
 );
 
-CREATE TABLE user_film_genres (
-	uid uuid REFERENCES logins ON DELETE CASCADE,
-	fgid int,
-	PRIMARY KEY (uid, fgid)
-);
-CREATE TABLE user_series_genres (
-    uid uuid REFERENCES logins ON DELETE CASCADE,
-    sgid int,
-    PRIMARY KEY (uid, sgid)
-);
-
 CREATE TABLE db_version (
     version int
 );
