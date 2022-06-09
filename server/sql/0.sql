@@ -35,20 +35,6 @@ CREATE TABLE user_series_genres (
     PRIMARY KEY (uid, sgid)
 );
 
-CREATE TABLE watched_films (
-	uid uuid REFERENCES logins ON DELETE CASCADE,
-	fid int,
-    created_at timestamp DEFAULT current_timestamp,
-	PRIMARY KEY (uid, fid)
-);
-CREATE TABLE watched_series (
-    uid uuid REFERENCES logins ON DELETE CASCADE,
-    sid int,
-    created_at timestamp DEFAULT current_timestamp,
-    PRIMARY KEY (uid, sid)
-);
-
-
 CREATE TABLE db_version (
     version int
 );
