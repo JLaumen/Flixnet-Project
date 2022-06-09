@@ -90,7 +90,7 @@ router.get("/:username/followers", useLogin(false), (req, res) => {
             display_name: row["display_name"],
             following: "exists" in row ? row["exists"] : undefined
           }))});
-      })//.catch(() => res.status(500).send());
+      }).catch(() => res.status(500).send());
 });
 
 router.get("/:username/following", useLogin(false), (req, res) => {
