@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  Alert,
   Backdrop,
   Button, CircularProgress,
   Container,
@@ -7,7 +8,7 @@ import {
   DialogTitle,
   Divider,
   Grid,
-  Paper,
+  Paper, Snackbar,
   TextField,
   Toolbar,
   Typography
@@ -15,7 +16,7 @@ import {
 import AuthContext from "../AuthContext.js";
 import {Link, Navigate} from "react-router-dom";
 
-function PublicProfile() {
+function PublicProfile(props) {
   const auth = React.useContext(AuthContext);
   const [name, setName] = React.useState("");
 
@@ -30,8 +31,11 @@ function PublicProfile() {
       body: new URLSearchParams({display_name: name})
     })
         .then(response => {
-          if (response.status === 204) auth.refreshProfile();
-        });
+          if (response.status === 204) {
+            auth.refreshProfile();
+            props.openSnackbar("success", "Your public profile has been updated.")
+          }
+        }).catch(() => props.openSnackbar("error", "Your profile could not be updated."));
   }
 
   return <>
@@ -52,7 +56,7 @@ function PublicProfile() {
   </>;
 }
 
-function Username() {
+function Username(props) {
   const auth = React.useContext(AuthContext);
   const [username, setUsername] = React.useState("");
 
@@ -67,8 +71,13 @@ function Username() {
       body: new URLSearchParams({username: username})
     })
         .then(response => {
-          if (response.status === 204) auth.refreshProfile();
-        });
+          if (response.status === 204) {
+            auth.refreshProfile();
+            props.openSnackbar("success", "Your username has been updated.");
+          } else if (response.status === 403) {
+            props.openSnackbar("error", "That username is already taken.");
+          } else throw new Error(); // go to catch and display generic error
+        }).catch(() => props.openSnackbar("error", "Your username could not be updated."));
   }
 
   return <>
@@ -86,7 +95,7 @@ function Username() {
   </>;
 }
 
-function Password() {
+function Password(props) {
   const auth = React.useContext(AuthContext);
   const [currentPassword, setCurrentPassword] = React.useState("");
   const [password, setPassword] = React.useState("");
@@ -105,8 +114,11 @@ function Password() {
             setCurrentPassword("");
             setPassword("");
             setConfirmPassword("");
-          }
-        });
+            props.openSnackbar("success", "Your password has been updated.");
+          } else if (response.status === 401) {
+            props.openSnackbar("error", "Your current password is incorrect. Please try again.");
+          } else throw new Error(); // go to catch and display generic error
+        }).catch(() => props.openSnackbar("error", "Your password could not be updated."));
   }
 
   return <>
@@ -236,6 +248,16 @@ function DeleteAccount() {
 export default () => {
   const auth = React.useContext(AuthContext);
 
+  const [snackbarOpen, setSnackbarOpen] = React.useState(false);
+  const [snackbarText, setSnackbarText] = React.useState("");
+  const [snackbarSeverity, setSnackbarSeverity] = React.useState("success");
+
+  const openSnackbar = (severity, text) => {
+    setSnackbarText(text);
+    setSnackbarSeverity(severity);
+    setSnackbarOpen(true);
+  }
+
   if (!auth.accessToken) return <Navigate to="/"/>;
 
   return <>
@@ -246,18 +268,24 @@ export default () => {
           <Grid item xs={12}><Typography variant="h4">Account Settings</Typography></Grid>
           <Grid item xs={12}><Divider/></Grid>
 
-          <PublicProfile/>
+          <PublicProfile openSnackbar={openSnackbar}/>
           <Grid item xs={12}><Divider/></Grid>
 
-          <Username/>
+          <Username openSnackbar={openSnackbar}/>
           <Grid item xs={12}><Divider/></Grid>
 
-          <Password/>
+          <Password openSnackbar={openSnackbar}/>
           <Grid item xs={12}><Divider/></Grid>
 
-          <DeleteAccount/>
+          <DeleteAccount openSnackbar={openSnackbar}/>
         </Grid>
       </Paper>
     </Container>
+
+    <Snackbar open={snackbarOpen} autoHideDuration={6000} onClose={() => setSnackbarOpen(false)}>
+      <Alert onClose={() => setSnackbarOpen(false)} severity={snackbarSeverity} sx={{ width: '100%' }}>
+        {snackbarText}
+      </Alert>
+    </Snackbar>
   </>;
 };
