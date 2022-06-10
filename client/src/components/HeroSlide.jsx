@@ -54,7 +54,7 @@ export default function HeroSlide() {
 
 function HeroSlideItem(props) {
   return (
-      <Box sx={(theme) => ({height: "93vh"})} >
+      <Box sx={{height: "93vh"}} >
         <Container maxWidth="xl">
           <Box sx={{pt: 30, maxWidth: 0.4}}>
             <Typography variant={"h2"} sx={{fontSize: '5rem', fontWeight: 700, lineHeight: 1}}>{props.title}</Typography>

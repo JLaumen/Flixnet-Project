@@ -87,5 +87,5 @@ export default (props) => {
     <Grid container spacing={2} p={2}>
       {items}
     </Grid>
-  </Box>;//
+  </Box>;
 }

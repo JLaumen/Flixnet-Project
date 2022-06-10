@@ -19,8 +19,7 @@ export default (props) => {
     fetch("/api/user/" + username, {headers})
         .then(response => response.json())
         .then(user => setUser(user))
-        .catch(() => {
-        });
+        .catch(() => {});
   };
 
   React.useEffect(fetchUser, [auth, username]);
