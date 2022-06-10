@@ -8,12 +8,19 @@ import useLogin from "../middleware/useLogin.mjs";
 
 const router = express.Router();
 
+const validUsername = (str) => /^[a-zA-Z\d]+$/.test(str);
+
 router.post("/register", rateLimit({
   windowMs: 960000, // 10 requests per 15 minutes
   max: 10,
   standardHeaders: true,
   legacyHeaders: false
 }), requireFields("username", "password"), (req, res) => {
+  if (!validUsername(req.body.username)) {
+    res.status(403).send();
+    return;
+  }
+
   const uid = crypto.randomUUID().toString();
   const salt = crypto.randomBytes(16);
   const password = crypto.pbkdf2Sync(req.body.password, salt, 130000, 64, "SHA512");
@@ -92,6 +99,11 @@ router.delete("/delete", useLogin(true), requireFields("password"), (req, res) =
 });
 
 router.post("/username", useLogin(true), requireFields("username"), (req, res) => {
+  if (!validUsername(req.body.username)) {
+    res.status(403).send();
+    return;
+  }
+
   db.query("UPDATE logins SET login_name = $2 WHERE uid = $1::uuid AND NOT EXISTS(SELECT * FROM logins WHERE login_name = $2)",
       [req.user.uid, req.body.username],
       (err, result) => {
