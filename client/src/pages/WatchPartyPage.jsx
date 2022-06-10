@@ -35,12 +35,11 @@ export default () => {
     const [matchRatio, setMatchRatio] = React.useState(0);      // Ratio of how many users want to see the optimal movie
     const [hasFetched, setHasFetched] = React.useState(false);
 
-
     if(!hasFetched) {
-        globalThis.options = [];
-        globalThis.friends = [];
         globalThis.following = [];
         globalThis.selectedUsers = [];
+        globalThis.options = [];
+        globalThis.friends = [];
         fetch("/api/user/"+auth.user.username+"/following", {
             headers: {"Authorization": "Bearer " + auth.accessToken}
         })
@@ -183,6 +182,8 @@ export default () => {
                             filterSelectedOptions
                             onChange={(event, newValue) => {
                                 selectedUsers = newValue;
+                                setIsClicked(false);
+                                setProgress(0);
                             }}
                             renderInput={(params) => (
                                 <TextField
