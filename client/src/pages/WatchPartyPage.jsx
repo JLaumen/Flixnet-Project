@@ -33,10 +33,9 @@ export default () => {
     let following = [];
     let selectedUsers = [];                                              // Why doesn't this align FAHFKJFHAKJH
 
-    let username = "Job Toby";
     let hasFetched = false;
     if(!hasFetched) {
-        fetch("/api/user/"+username+"/following", {
+        fetch("/api/user/"+auth.user.username+"/following", {
             headers: {"Authorization": "Bearer " + auth.accessToken}
         })
             .then((r) => r.json())
