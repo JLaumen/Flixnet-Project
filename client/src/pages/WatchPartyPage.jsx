@@ -216,12 +216,11 @@ export default () => {
         <Grid item xs={7}>
           <Box sx={(theme) => ({p: 6, borderRadius: '30px', backgroundColor: theme.palette.divider})}>
             <Typography variant={"h2"} sx={{fontSize: '3rem', fontWeight: 700, lineHeight: 1}}>
-              Click and Go
+              Find the perfect film
             </Typography>
             <Typography sx={{fontWeight: 500, mt: 2, fontSize: '1rem'}}>
-              Invite your friends for a Watch Party. Select the watching providers of you all. Press the
-              button to receive a perfect
-              recommendation for all of you.
+              Enter the people who you will be watching a film with and select the watching providers available to you.
+              Then, with the press of a button, film recommendations based on all of your watchlists will appear!
             </Typography>
           </Box>
         </Grid>
