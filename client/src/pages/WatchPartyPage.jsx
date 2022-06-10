@@ -86,6 +86,9 @@ export default () => {
    */
   async function watchPartyCalculator() {
     let userList = handleSelectedUsers(selectedUsers);
+    if (!userList.includes(auth.user.username)) {
+      userList.push(auth.user.username);
+    }
     let potentialFilms = [];
     // Fetch all potential films from the selected users' watchlists
     for (let user of userList) {
