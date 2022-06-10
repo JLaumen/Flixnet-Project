@@ -5,7 +5,7 @@ import "swiper/scss";
 import {Box, Button, CircularProgress, Grid, Typography} from "@mui/material";
 
 import {Keyboard, Mousewheel, Navigation, Pagination} from "swiper";
-import {MovieItem} from "../movie-item/MovieItem";
+import {MovieItem} from "./MovieItem.jsx";
 import {NavLink, useParams} from "react-router-dom";
 
 function Carousel(props) {

@@ -3,7 +3,7 @@ import {Routes, Route, Navigate} from "react-router-dom";
 
 import {CssBaseline, ThemeProvider} from "@mui/material";
 
-import Header from "./components/Header.jsx"
+import Layout from "./Layout.jsx"
 import HomePage from "./pages/HomePage";
 import AuthContext from "./AuthContext";
 import CatalogPage from "./pages/CatalogPage";
@@ -46,7 +46,7 @@ function App() {
     <AuthContext.Provider value={{accessToken: authData.accessToken, setAccessToken, user: authData.user, refreshProfile}}>
       <CssBaseline />
       <Routes>
-        <Route element={<Header />}>
+        <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
 
           <Route path="/film" element={<CatalogPage category="film"/>}/>

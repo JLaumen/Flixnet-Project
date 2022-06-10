@@ -1,6 +1,6 @@
 import {CircularProgress, Grid} from "@mui/material";
 import React, {useEffect, useState} from "react";
-import {MovieItem} from "../movie-item/MovieItem";
+import {MovieItem} from "./MovieItem.jsx";
 import {useParams} from "react-router-dom";
 
 export function MovieGrid(props) {

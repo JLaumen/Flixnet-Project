@@ -1,12 +1,11 @@
 import React from "react";
 import "swiper/scss";
-import HeroSlide from "../components/hero-slide/HeroSlide";
-import Carousel from "../components/carousel/Carousel"
-import {Button, Container, IconButton} from "@mui/material";
-import {DeleteForever} from "@mui/icons-material";
+import HeroSlide from "../components/HeroSlide.jsx";
+import Carousel from "../components/Carousel.jsx"
+import {Container} from "@mui/material";
 
 export default function HomePage() {
-  window.scrollTo(0,0);
+  React.useEffect(() => window.scrollTo(0, 0), []);
   return <>
     <HeroSlide/>
     <Container maxWidth="xl">

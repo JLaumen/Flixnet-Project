@@ -12,10 +12,9 @@ import {
 } from "@mui/icons-material";
 import {NavLink, useParams} from "react-router-dom";
 import AuthContext from "../AuthContext";
-import Similar from "../components/similar/Similar.jsx";
+import Similar from "../components/Similar.jsx";
 
 export default function DetailPage(props) {
-  window.scrollTo(0,0);
   const auth = React.useContext(AuthContext);
 
   const category = props.category;
@@ -31,20 +30,19 @@ export default function DetailPage(props) {
         .catch(() => {});
   }, [category, id, auth]);
 
-  console.log(item);
+  React.useEffect(() => window.scrollTo(0,0), []);
 
   const onWatchlist = () => {
     fetch("/api/me/watchlist", {
       body: new URLSearchParams({type: category, id, watchlist: !item.watchlist}),
       method: "POST", headers: {"Authorization": "Bearer " + auth.accessToken}})
         .then(r => r.json())
-        .then(r => setItem(item => ({...item, watchlist: r.watchlist})))
-        .then(() => console.log(item));
+        .then(r => setItem(item => ({...item, watchlist: r.watchlist})));
   }
 
-  const cast = (item? item.credits.cast.slice(0, 5) : {});
-  const similar = (item? item.similar : {});
-  const video = (item? item.videos.results[0] : {});
+  const cast = (item ? item.credits.cast.slice(0, 5) : {});
+  const similar = (item ? item.similar : {});
+  const video = (item ? item.videos.results[0] : {});
 
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => {
@@ -143,11 +141,7 @@ export default function DetailPage(props) {
               <IconButton sx={{position: 'absolute', top: 35, right: 35}} onClick={handleClose}>
                 <Close/>
               </IconButton>
-              {
-                video && <>
-                  <iframe frameBorder="0" src={'https://www.youtube.com/embed/' + video.key} width="100%" height="100%" allowFullScreen="true" allowscriptaccess="always"></iframe>
-                </>
-              }
+              {video && <iframe src={'https://www.youtube.com/embed/' + video.key} width="100%" height="100%" allowFullScreen="true" style={{border: 0}} allowscriptaccess="always"></iframe>}
             </Box>
           </Fade>
         </Modal>

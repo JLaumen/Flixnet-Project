@@ -15,7 +15,7 @@ import {
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import Grid from '@mui/material/Grid';
-import {WatchPartyItem} from "../components/WatchPartyItem.jsx";
+import WatchPartyItem from "../components/WatchPartyItem.jsx";
 import AuthContext from "../AuthContext.js";
 import {Navigate} from "react-router-dom";
 
@@ -145,6 +145,7 @@ export default () => {
     });
 
     React.useEffect(() => {
+        window.scrollTo(0, 0);
         const timer = setInterval(() => {
             progressRef.current();
         }, 500);
@@ -153,7 +154,6 @@ export default () => {
             clearInterval(timer);
         };
     }, []);
-    window.scrollTo(0, 0);
 
     /*
     Input: a list of users in pesky JSON format.
