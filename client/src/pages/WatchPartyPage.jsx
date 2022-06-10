@@ -184,6 +184,7 @@ export default () => {
                                 selectedUsers = newValue;
                                 setIsClicked(false);
                                 setProgress(0);
+                                setBuffer(0);
                             }}
                             renderInput={(params) => (
                                 <TextField
