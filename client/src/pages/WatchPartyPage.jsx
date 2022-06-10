@@ -1,6 +1,18 @@
 import React from "react";
 import "swiper/scss";
-import {Autocomplete, Box, Button, Checkbox, CircularProgress, Container, LinearProgress, TextField, Toolbar, Typography} from "@mui/material";
+import {
+  Autocomplete,
+  Box,
+  Button,
+  Checkbox,
+  CircularProgress,
+  Container,
+  LinearProgress,
+  Paper,
+  TextField,
+  Toolbar,
+  Typography
+} from "@mui/material";
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import Grid from '@mui/material/Grid';
@@ -173,12 +185,7 @@ export default () => {
                   setProgress(0);
                   setBuffer(0);
                 }}
-                renderInput={(params) => (
-                    <TextField
-                        {...params}
-                        label="Invite Friends"
-                    />
-                )}
+                renderInput={(params) => <TextField {...params} label="Invite Friends"/>}
             />
             <Autocomplete
                 multiple
@@ -224,29 +231,32 @@ export default () => {
           isClicked && progress < 100 ?
               <>
                 <LinearProgress variant="buffer" value={progress} valueBuffer={buffer}/>
-                <Typography sx={{
-                  m: 'auto',
-                  mt: 10,
-                  p: 3,
-                  backgroundColor: 'divider',
-                  width: 0.4,
-                  borderRadius: '15px',
-                  textAlign: 'center'
-                }}>
-                  Our advanced AI is calculating the best film suitable to all of you using DEEP LEARNING.
-                  One moment please, this may take a while.
+                <Paper
+                    sx={{
+                      m: 'auto',
+                      mt: 10,
+                      p: 3,
+                      width: 0.4,
+                      borderRadius: '15px',
+                      textAlign: 'center'
+                    }}
+                >
+                  <Typography >
+                    We're finding the best films for your watch party.
+                    One moment please, this may take a while.
+                  </Typography>
                   <CircularProgress sx={{mt: 3}}/>
-                </Typography>
+                </Paper>
               </>
               :
               <>
               </>
         }
         {
-          progress > 100 ?
+          progress >= 100 ?
               <>
                 <Typography fontWeight={700} fontSize="1.1rem" sx={{mb: "1.1rem"}}>
-                  Based on your watchlists, we recommend watching the following movies:
+                  Based on your watchlists, we recommend watching the following films:
                 </Typography>
                 <Grid container spacing={2}>
                   {filmItemList.map((film, key) => <Grid item xs={12} sm={12} md={6}><WatchPartyItem
