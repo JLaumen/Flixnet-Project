@@ -17,6 +17,7 @@ import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import Grid from '@mui/material/Grid';
 import {WatchPartyItem} from "../components/WatchPartyItem.jsx";
 import AuthContext from "../AuthContext.js";
+import {Navigate} from "react-router-dom";
 
 const icon = <CheckBoxOutlineBlankIcon fontSize="small"/>;
 const checkedIcon = <CheckBoxIcon fontSize="small"/>;
@@ -24,29 +25,32 @@ const checkedIcon = <CheckBoxIcon fontSize="small"/>;
 export default () => {
 
     const auth = React.useContext(AuthContext);
+    if (!auth.accessToken) return <Navigate to={"/"}/>;
+
     const [isClicked, setIsClicked] = React.useState(false);    // True if button to start calculator has been clicked
     const [progress, setProgress] = React.useState(0);          // Progress of loading-bar
     const [buffer, setBuffer] = React.useState(0);              // Buffer of loading-bar
     const [filmList, setFilmList] = React.useState([]);         // List of optimal movies as ID
     const [filmItemList, setFilmItemList] = React.useState([]); // List of optimal movies as FilmItem
     const [matchRatio, setMatchRatio] = React.useState(0);      // Ratio of how many users want to see the optimal movie
-    let following = [];
-    let selectedUsers = [];                                              // Why doesn't this align FAHFKJFHAKJH
+    const [hasFetched, setHasFetched] = React.useState(false);
 
-    let hasFetched = false;
+
     if(!hasFetched) {
+        globalThis.options = [];
+        globalThis.friends = [];
+        globalThis.following = [];
+        globalThis.selectedUsers = [];
         fetch("/api/user/"+auth.user.username+"/following", {
             headers: {"Authorization": "Bearer " + auth.accessToken}
         })
             .then((r) => r.json())
             .then(json => {following = json.following;
-                hasFetched = true;
-                handleFollowers();})
+                handleFollowers();
+                setHasFetched(true);})
             .catch(() => {});
     }
 
-    const options = [];
-    let friends = [];
 
     function handleFollowers() {
         for (const option of following) {
@@ -59,7 +63,7 @@ export default () => {
                 ...option,
             });
         }
-        setMatchRatio(1); // Force update
+        setProgress(0); // Force update
     }
 
     /*
@@ -93,7 +97,6 @@ export default () => {
                 });
             potentialFilms.push(...watchlist.watchlist);
         }
-
         let bestFilmList = [];
         let count = 0;
         let bestFilmCount = 0;
@@ -113,7 +116,7 @@ export default () => {
             count = 0;
         }
         setFilmList(bestFilmList);
-        setMatchRatio(bestFilmCount / userList.length);
+        setMatchRatio((bestFilmCount) / userList.length);
 
         const itemList = [];
         // Fetch all MovieItems from the TMDB API
