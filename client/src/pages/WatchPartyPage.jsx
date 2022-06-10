@@ -16,28 +16,51 @@ import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import Grid from '@mui/material/Grid';
 import {WatchPartyItem} from "../components/WatchPartyItem.jsx";
+import AuthContext from "../AuthContext.js";
 
 const icon = <CheckBoxOutlineBlankIcon fontSize="small"/>;
 const checkedIcon = <CheckBoxIcon fontSize="small"/>;
 
 export default () => {
 
+    const auth = React.useContext(AuthContext);
     const [isClicked, setIsClicked] = React.useState(false);    // True if button to start calculator has been clicked
     const [progress, setProgress] = React.useState(0);          // Progress of loading-bar
     const [buffer, setBuffer] = React.useState(0);              // Buffer of loading-bar
     const [filmList, setFilmList] = React.useState([]);         // List of optimal movies as ID
     const [filmItemList, setFilmItemList] = React.useState([]); // List of optimal movies as FilmItem
     const [matchRatio, setMatchRatio] = React.useState(0);      // Ratio of how many users want to see the optimal movie
+    let following = [];
     let selectedUsers = [];                                              // Why doesn't this align FAHFKJFHAKJH
 
-    // TODO: Fetch list of users from database
+    let username = "Job Toby";
+    let hasFetched = false;
+    if(!hasFetched) {
+        fetch("/api/user/"+username+"/following", {
+            headers: {"Authorization": "Bearer " + auth.accessToken}
+        })
+            .then((r) => r.json())
+            .then(json => {following = json.following;
+                hasFetched = true;
+                handleFollowers();})
+            .catch(() => {});
+    }
+
     const options = [];
-    for (const option of friends) {
-        const firstLetter = option.label[0].toUpperCase();
-        options.push({
-            firstLetter: /\d/.test(firstLetter) ? '0-9' : firstLetter,
-            ...option,
-        });
+    let friends = [];
+
+    function handleFollowers() {
+        for (const option of following) {
+            friends.push({label: option.username});
+        }
+        for (const option of friends) {
+            const firstLetter = option.label[0].toUpperCase();
+            options.push({
+                firstLetter: /\d/.test(firstLetter) ? '0-9' : firstLetter,
+                ...option,
+            });
+        }
+        setMatchRatio(1); // Force update
     }
 
     /*
@@ -62,7 +85,6 @@ export default () => {
     async function watchPartyCalculator() {
         let userList = handleSelectedUsers(selectedUsers);
         let potentialFilms = [];
-
         // Fetch all potential films from the selected users' watchlists
         for (let user of userList) {
             let watchlist = await fetch("api/user/" + user + "/watchlist/film")
@@ -253,15 +275,15 @@ export default () => {
     </>;
 }
 
-const friends = [
-    {label: 'Job Toby'},
-    {label: 'Mart Koster'},
-    {label: 'Jasper Laumen'},
-    {label: 'Simon Ruiz'},
-    {label: 'Josien van den Tempel'},
-    {label: "Merlijn Vleugels"},
-    {label: 'Tanja Muller'},
-    {label: 'Merijn Spitters'}]
+// const friends = [
+//     {label: 'Job Toby'},
+//     {label: 'Mart Koster'},
+//     {label: 'Jasper Laumen'},
+//     {label: 'Simon Ruiz'},
+//     {label: 'Josien van den Tempel'},
+//     {label: "Merlijn Vleugels"},
+//     {label: 'Tanja Muller'},
+//     {label: 'Merijn Spitters'}]
 
 const providers = [
     {label: 'Netflix'},
