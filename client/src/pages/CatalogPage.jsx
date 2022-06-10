@@ -3,10 +3,11 @@ import React, {useCallback, useEffect, useState} from "react";
 import {Box, Button, Container, IconButton, TextField, Toolbar, CircularProgress} from "@mui/material";
 import {MovieGrid} from "../components/movie-grid/MovieGrid";
 import {Search} from "@mui/icons-material";
-import {NavLink, useNavigate} from "react-router-dom";
+import {NavLink, useNavigate, useParams} from "react-router-dom";
 
 function CatalogPage(props) {
-  let { category, keyword, genre_id } = props;
+  let { category } = props;
+  const { keyword , genre_id } = useParams();
 
   const [genres, setGenres] = useState(null);
   const [items, setItems] = useState(null);
@@ -20,10 +21,6 @@ function CatalogPage(props) {
         .catch(() => {});
   }, [category]);
 
-  useEffect(() => {
-    fetchFilms();
-  }, [category, keyword]);
-
   const fetchFilms = () => {
     if (keyword) {
       fetch("/api/" + category + "/search/" + keyword + "/"+page)
@@ -35,8 +32,7 @@ function CatalogPage(props) {
       fetch("/api/" + category + "/popular/"+page)
           .then(response => response.json())
           .then(json => setItems(json))
-          .catch(() => {
-          });
+          .catch(() => {});
     }
   }
 
