@@ -12,9 +12,12 @@ const PORT = 8000;
 
 const app = express();
 
+// Serve API
 app.use("/api", [api]);
-app.use("/dist", express.static(url.fileURLToPath(new URL("../client/dist", import.meta.url))));
 
+// Serve client
+app.use("/dist", express.static(url.fileURLToPath(new URL("../client/dist", import.meta.url))));
 app.use(history());
 app.use(express.static(url.fileURLToPath(new URL("../client/public", import.meta.url))));
+
 app.listen(PORT);

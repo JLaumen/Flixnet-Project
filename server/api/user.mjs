@@ -10,6 +10,7 @@ import requireFields from "../middleware/requireFields.mjs";
 
 const router = new express.Router();
 
+// Get user information. If authenticated, also return if user follows this user
 router.get("/:username", useLogin(false), (req, res) => {
   let followingQuery = "";
   let params = [req.params.username];
@@ -33,6 +34,7 @@ router.get("/:username", useLogin(false), (req, res) => {
       });
 });
 
+// Set whether authenticated user is following this user
 router.post("/:username/follow", useLogin(true), requireFields("follow"), (req, res) => {
   db.connect((err, client, release) => {
     if (err) {
@@ -77,6 +79,7 @@ router.post("/:username/follow", useLogin(true), requireFields("follow"), (req, 
   });
 });
 
+// Get user's followers
 router.get("/:username/followers", useLogin(false), (req, res) => {
   let followingQuery = "";
   let params = [req.params.username];
@@ -97,6 +100,7 @@ router.get("/:username/followers", useLogin(false), (req, res) => {
       }).catch(() => res.status(500).send());
 });
 
+// Get users followed by this user
 router.get("/:username/following", useLogin(false), (req, res) => {
   let followingQuery = "";
   let params = [req.params.username];
@@ -117,6 +121,7 @@ router.get("/:username/following", useLogin(false), (req, res) => {
       }).catch(() => res.status(500).send());
 });
 
+// Get this user's film watchlist
 router.get("/:username/watchlist/film", (req, res) => {
   db.query("SELECT fid FROM film_watchlists NATURAL JOIN logins WHERE login_name = $1 ORDER BY created_at DESC", [req.params.username])
       .then((result => Promise.all(result.rows.map(row => getFilm(row.fid)))))
@@ -125,6 +130,8 @@ router.get("/:username/watchlist/film", (req, res) => {
       ))
       .catch(() => res.sendStatus(500));
 });
+
+// Get this user's series watchlist
 router.get("/:username/watchlist/series", (req, res) => {
   db.query("SELECT sid FROM series_watchlists NATURAL JOIN logins WHERE login_name = $1 ORDER BY created_at DESC", [req.params.username])
       .then((result => Promise.all(result.rows.map(row => getSeries(row.sid)))))

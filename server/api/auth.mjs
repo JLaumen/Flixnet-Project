@@ -12,8 +12,10 @@ import useLogin from "../middleware/useLogin.mjs";
 
 const router = express.Router();
 
+// Returns true iff str is a valid username
 const validUsername = (str) => /^[a-zA-Z\d]+$/.test(str);
 
+// Create a new account
 router.post("/register", rateLimit({
   windowMs: 960000, // 10 requests per 15 minutes
   max: 10,
@@ -48,6 +50,7 @@ router.post("/register", rateLimit({
   );
 });
 
+// Request access token with username and password
 router.post("/login", requireFields("username", "password"), (req, res) => {
   db.query("SELECT uid, salt, password FROM logins WHERE login_name = $1", [req.body.username],
       (err, result) => {
@@ -74,6 +77,7 @@ router.post("/login", requireFields("username", "password"), (req, res) => {
   );
 });
 
+// Delete account and verify with password
 router.delete("/delete", useLogin(true), requireFields("password"), (req, res) => {
   db.query("SELECT uid, salt, password FROM logins WHERE uid = $1", [req.user.uid],
       (err, result) => {
@@ -102,6 +106,7 @@ router.delete("/delete", useLogin(true), requireFields("password"), (req, res) =
   );
 });
 
+// Change username
 router.post("/username", useLogin(true), requireFields("username"), (req, res) => {
   if (!validUsername(req.body.username)) {
     res.status(403).send();
@@ -125,6 +130,7 @@ router.post("/username", useLogin(true), requireFields("username"), (req, res) =
   );
 });
 
+// Change password and confirm with current password
 router.post("/password", useLogin(true), requireFields("password", "new_password"), (req, res) => {
   db.query("SELECT uid, salt, password FROM logins WHERE uid = $1", [req.user.uid],
       (err, result) => {

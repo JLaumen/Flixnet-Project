@@ -23,6 +23,7 @@ router.get("/", (req, res) => {
       });
 });
 
+// Set user profile
 router.post("/", (req, res) => {
   db.connect((err, client, release) => {
     if (err) {
@@ -55,6 +56,7 @@ router.post("/", (req, res) => {
   });
 });
 
+// Get personal film watchlist
 router.get("/watchlist/film", (req, res) => {
   db.query("SELECT fid FROM film_watchlists WHERE uid = $1::uuid ORDER BY created_at DESC", [req.user.uid])
       .then((result => Promise.all(result.rows.map(row => getFilm(row.fid)))))
@@ -63,6 +65,8 @@ router.get("/watchlist/film", (req, res) => {
       ))
       .catch(() => res.sendStatus(500));
 });
+
+// Get personal series watchlist
 router.get("/watchlist/series", (req, res) => {
   db.query("SELECT sid FROM series_watchlists WHERE uid = $1::uuid ORDER BY created_at DESC", [req.user.uid])
       .then((result => Promise.all(result.rows.map(row => getSeries(row.sid)))))
@@ -72,7 +76,7 @@ router.get("/watchlist/series", (req, res) => {
       .catch(() => res.sendStatus(500));
 });
 
-// TODO: check if id is valid
+// Add or remove media from watchlist
 router.post("/watchlist", requireFields("type", "id", "watchlist"), (req, res) => {
   let query;
   switch (req.body.type) {

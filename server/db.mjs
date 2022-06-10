@@ -6,10 +6,13 @@ import pg from "pg";
 import fs from "fs";
 import config from "./config.mjs";
 
-const DB_VERSION = 3;
+const DB_VERSION = 3; // Target database version
 
 const pool = new pg.Pool(config.db);
 
+// The database contains a table db_version with a single integer in it. This number is used to determine whether
+// we have added new tables in the meantime in one of the files in the sql directory. This way, we don't have to
+// drop all tables in the database to make modifications to the database schema.
 (async () => {
   const client = await pool.connect();
 

@@ -7,12 +7,14 @@ import jwt from "jsonwebtoken";
 
 const JWT_SECRET = crypto.randomBytes(32);
 
+// Create a JWT for a user id
 export function createAccessToken(id) {
   return jwt.sign({}, JWT_SECRET, {
     subject: id
   });
 }
 
+// Check if a JWT is valid. Returns user info if valid, null otherwise
 export function verifyAccessToken(token) {
   let payload;
   try {
