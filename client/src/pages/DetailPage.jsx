@@ -1,15 +1,7 @@
 import React from "react";
 
 import {Backdrop, Box, Button, Container, Fade, IconButton, Modal, Toolbar, Typography} from "@mui/material";
-import {
-  AccessTime,
-  CalendarToday,
-  Close, Movie,
-  PlayArrow,
-  PlaylistAdd,
-  PlaylistRemove,
-  StarBorder
-} from "@mui/icons-material";
+import {AccessTime, CalendarToday, Close, Movie, PlayArrow, PlaylistAdd, PlaylistRemove, StarBorder} from "@mui/icons-material";
 import {NavLink, useParams} from "react-router-dom";
 import AuthContext from "../AuthContext";
 import Similar from "../components/Similar.jsx";
@@ -18,7 +10,7 @@ export default function DetailPage(props) {
   const auth = React.useContext(AuthContext);
 
   const category = props.category;
-  const { id } = useParams();
+  const {id} = useParams();
   const [item, setItem] = React.useState(null);
 
   React.useEffect(() => {
@@ -30,7 +22,7 @@ export default function DetailPage(props) {
         .catch(() => {});
   }, [category, id, auth]);
 
-  React.useEffect(() => window.scrollTo(0,0), []);
+  React.useEffect(() => window.scrollTo(0,0), [id]);
 
   const onWatchlist = () => {
     fetch("/api/me/watchlist", {

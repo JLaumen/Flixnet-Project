@@ -1,9 +1,5 @@
 import React from "react";
-import {
-  Avatar,
-  Dialog, DialogTitle,
-  IconButton, List, ListItem, ListItemAvatar, ListItemButton, ListItemText, Tab, Tabs,
-} from "@mui/material";
+import {Avatar, Dialog, DialogTitle, IconButton, List, ListItem, ListItemAvatar, ListItemButton, ListItemText, Tab, Tabs,} from "@mui/material";
 import {Close} from "@mui/icons-material";
 import FollowButton from "./FollowButton.jsx";
 import AuthContext from "../AuthContext.js";

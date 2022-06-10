@@ -1,17 +1,6 @@
 import React from "react";
 import "swiper/scss";
-import {
-  Autocomplete,
-  Box,
-  Button,
-  Checkbox,
-  CircularProgress,
-  Container,
-  LinearProgress,
-  TextField,
-  Toolbar,
-  Typography
-} from "@mui/material";
+import {Autocomplete, Box, Button, Checkbox, CircularProgress, Container, LinearProgress, TextField, Toolbar, Typography} from "@mui/material";
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import Grid from '@mui/material/Grid';
@@ -23,7 +12,6 @@ const icon = <CheckBoxOutlineBlankIcon fontSize="small"/>;
 const checkedIcon = <CheckBoxIcon fontSize="small"/>;
 
 export default () => {
-
   const auth = React.useContext(AuthContext);
   if (!auth.accessToken) return <Navigate to={"/"}/>;
 
@@ -167,7 +155,6 @@ export default () => {
     return output;
   }
 
-
   return <>
     <Toolbar/>
     <Container maxWidth="xl" sx={{mt: 10}}>
@@ -181,7 +168,7 @@ export default () => {
                 getOptionLabel={(option) => option.label}
                 filterSelectedOptions
                 onChange={(event, newValue) => {
-                  selectedUsers = newValue;
+                  globalThis.selectedUsers = newValue;
                   setIsClicked(false);
                   setProgress(0);
                   setBuffer(0);

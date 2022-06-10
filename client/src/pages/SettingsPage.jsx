@@ -1,18 +1,5 @@
 import React from "react";
-import {
-  Alert,
-  Backdrop,
-  Button, CircularProgress,
-  Container,
-  Dialog,
-  DialogTitle,
-  Divider,
-  Grid,
-  Paper, Snackbar,
-  TextField,
-  Toolbar,
-  Typography
-} from "@mui/material";
+import {Alert, Backdrop, Button, CircularProgress, Container, Dialog, DialogTitle, Divider, Grid, Paper, Snackbar, TextField, Toolbar, Typography} from "@mui/material";
 import AuthContext from "../AuthContext.js";
 import {Link, Navigate} from "react-router-dom";
 

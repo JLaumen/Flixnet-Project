@@ -1,12 +1,5 @@
 import React from "react";
-import {
-  Alert,
-  AlertTitle, Backdrop, Button, CircularProgress, Dialog,
-  DialogTitle, Grid,
-  IconButton,
-  Link, TextField,
-  Typography
-} from "@mui/material";
+import {Alert, AlertTitle, Backdrop, Button, CircularProgress, Dialog, DialogTitle, Grid, IconButton, Link, TextField, Typography} from "@mui/material";
 import {Close} from "@mui/icons-material";
 import AuthContext from "../AuthContext.js";
 

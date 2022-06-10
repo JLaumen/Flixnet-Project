@@ -7,6 +7,7 @@ import {Box, Container, Typography} from "@mui/material";
 import {Autoplay, Keyboard, Mousewheel, Navigation, Pagination, Parallax} from "swiper";
 
 export default function HeroSlide() {
+  const aboveTitle = "Organise a watch party in three simple steps"
   return <Swiper
       style={{
         "--swiper-navigation-color": "#fff",
@@ -20,8 +21,8 @@ export default function HeroSlide() {
       }}
       speed={700}
       autoplay={{
-          delay: 5000,
-          disableOnInteraction: false,
+        delay: 5000,
+        disableOnInteraction: false,
       }}
       keyboard={true}
       modules={[Autoplay, Navigation, Pagination, Mousewheel, Keyboard, Parallax]}
@@ -35,32 +36,33 @@ export default function HeroSlide() {
         height: "100vh",
         backgroundSize: "cover",
         backgroundPosition: "center",
-        // backgroundImage: "linear-gradient(to top, #121212, rgba(0, 0, 0, 0)), url(\"https://wwcsff.com/wp-content/uploads/2019/05/film-background-1334067869u9d.jpg\")",
         backgroundImage: "linear-gradient(to top, #121212, rgba(0, 0, 0, 0)), url(\"https://www.lukasnieuweboer.nl/aranyani/wp-content/uploads/2022/05/cinema-e1653580995630.jpeg\")"
       }}
       data-swiper-parallax="-23%"
   ></div>
     <SwiperSlide>
-      <HeroSlideItem title="1. Create Your Watchlist" desc="Look at a collection of over a million films. Sort on genre, actor or director. Do you want to watch the film? Add it to your watchlist."/>
+      <HeroSlideItem aboveTitle={aboveTitle} title="1. Create Your Watchlist" desc="Browse through a collection of millions of films and series. See something you like? Add it to your personal watchlist."/>
     </SwiperSlide>
     <SwiperSlide>
-      <HeroSlideItem title="2. Add Your Friends" desc="Invite your best friend (or not so best friends) for a film night. Select the watching providers of you and your friends. Are you in a specif mood? Specify the genre of the films you want to see."/>
+      <HeroSlideItem aboveTitle={aboveTitle} title="2. Follow Your Friends" desc="Add your friends to a watch party and select the watching providers you have access to."/>
     </SwiperSlide>
     <SwiperSlide>
-      <HeroSlideItem title="3. Sit Back and eat Popcorn " desc="Our advanced AI (if statements) will choose a film suitable to all your friends. Never argue about choosing a film anymore. Enjoy!"/>
+      <HeroSlideItem aboveTitle={aboveTitle} title="3. Sit Back and Enjoy" desc="We will suggest films that your entire friend group might like. Say goodbye to arguing about what films to watch!"/>
+    </SwiperSlide>
+    <SwiperSlide>
+      <HeroSlideItem aboveTitle={aboveTitle} title="Sign Up Now!" desc="Create an account now to get started."/>
     </SwiperSlide>
   </Swiper>;
 }
 
 function HeroSlideItem(props) {
-  return (
-      <Box sx={{height: "93vh"}} >
-        <Container maxWidth="xl">
-          <Box sx={{pt: 30, maxWidth: 0.4}}>
-            <Typography variant={"h2"} sx={{fontSize: '5rem', fontWeight: 700, lineHeight: 1}}>{props.title}</Typography>
-            <Typography sx={{fontWeight: 700, mt: 2}}>{props.desc}</Typography>
-          </Box>
-        </Container>
+  return <Box sx={{height: "93vh"}} >
+    <Container maxWidth="xl">
+      <Box sx={{pt: 30, maxWidth: 0.4}}>
+        <Typography fontSize="1.5rem" fontWeight={500} mt={2}>{props.aboveTitle}</Typography>
+        <Typography variant="h2" fontSize="5rem" fontWeight={700} lineHeight={1}>{props.title}</Typography>
+        <Typography fontWeight={700} mt={2}>{props.desc}</Typography>
       </Box>
-  );
+    </Container>
+  </Box>;
 }

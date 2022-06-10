@@ -1,22 +1,21 @@
-import React, {useCallback, useEffect, useState} from "react";
-
+import React from "react";
 import {Box, Button, Container, IconButton, TextField, Toolbar, CircularProgress} from "@mui/material";
 import {MovieGrid} from "../components/MovieGrid.jsx";
 import {Search} from "@mui/icons-material";
 import {NavLink, useNavigate, useParams} from "react-router-dom";
 
-function CatalogPage(props) {
-  let { category } = props;
-  const { keyword , genre_id } = useParams();
+export default (props) => {
+  let {category} = props;
+  const {keyword, genre_id} = useParams();
 
-  const [genres, setGenres] = useState(null);
-  const [items, setItems] = useState(null);
+  const [genres, setGenres] = React.useState(null);
+  const [items, setItems] = React.useState(null);
 
-  const [page, setPage] = useState(1);
+  const [page, setPage] = React.useState(1);
 
-  React.useEffect(() => window.scrollTo(0, 0), []);
+  React.useEffect(() => window.scrollTo(0, 0), [category, keyword, genres, page]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     fetch("/api/genre/"+category)
         .then(r => r.json())
         .then(r => setGenres(r))
@@ -38,7 +37,7 @@ function CatalogPage(props) {
     }
   }
 
-  useEffect(() => {
+  React.useEffect(() => {
     fetchFilms();
   }, [page, category, keyword]);
 
@@ -81,12 +80,10 @@ function CatalogPage(props) {
 }
 
 const MovieSearch = props => {
-
   const navigate = useNavigate();
+  const [keyword, setKeyword] = React.useState(props.keyword ? props.keyword : '');
 
-  const [keyword, setKeyword] = useState(props.keyword ? props.keyword : '');
-
-  const goToSearch = useCallback(
+  const goToSearch = React.useCallback(
       () => {
         if (keyword.trim().length > 0) {
           navigate(`/${props.category}/search/${keyword}`);
@@ -96,7 +93,7 @@ const MovieSearch = props => {
       [keyword, props.category]
   );
 
-  useEffect(() => {
+  React.useEffect(() => {
     const enterEvent = (e) => {
       e.preventDefault();
       if (e.keyCode === 13) {
@@ -123,5 +120,3 @@ const MovieSearch = props => {
     </IconButton>
   </Box>;
 }
-
-export default CatalogPage;

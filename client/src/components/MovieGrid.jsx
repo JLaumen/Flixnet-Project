@@ -26,7 +26,7 @@ export function MovieGrid(props) {
             <MovieItem item={item} category={category}/>
           </Grid>
         </React.Fragment>)
-        : <><CircularProgress /></>
+        : <CircularProgress/>
     }
   </Grid>;
 }
