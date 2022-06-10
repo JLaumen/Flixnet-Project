@@ -99,6 +99,7 @@ export default function Header() {
                     onClose={() => setProfileMenuAnchor(null)}
                     onClick={() => setProfileMenuAnchor(null)}
                 >
+                  {auth.user && <MenuItem component={Link} to={"/user/" + auth.user.username}>Public Profile</MenuItem>}
                   <MenuItem component={Link} to="/settings">Account Settings</MenuItem>
                   <MenuItem onClick={() => auth.setAccessToken(null)}>Log Out</MenuItem>
                 </Menu>
