@@ -1,3 +1,7 @@
+/*
+Page containing user profile information
+ */
+
 import React, {useState} from "react";
 import {Avatar, Box, Button, Container, Grid, Paper, Toolbar, Typography} from "@mui/material";
 import AuthContext from "../AuthContext.js";

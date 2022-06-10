@@ -1,6 +1,12 @@
+/*
+Catalog page. Displays lots of films or series at once, depending on the category property.
+If a keyword or genre_id was specified in a React router parameter, films or series are
+filtered by genre or a search is performed.
+ */
+
 import React from "react";
 import {Box, Button, Container, IconButton, TextField, Toolbar, CircularProgress} from "@mui/material";
-import {MovieGrid} from "../components/MovieGrid.jsx";
+import {MediaGrid} from "../components/MediaGrid.jsx";
 import {Search} from "@mui/icons-material";
 import {NavLink, useNavigate, useParams} from "react-router-dom";
 
@@ -69,7 +75,7 @@ export default (props) => {
         <Button variant="contained" onClick={nextPage}>Next Page</Button>
       </Box>
       <Box sx={{my: 4}}>
-        <MovieGrid category={category} items={items}/>
+        <MediaGrid category={category} items={items}/>
       </Box>
       <Box sx={{display: 'flex', justifyContent: 'space-between', my: 4}}>
         <Button variant="contained" sx={page>1? {opacity: 1} : {opacity: 0}} onClick={previousPage}>Previous Page</Button>

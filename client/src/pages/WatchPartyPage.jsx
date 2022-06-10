@@ -1,18 +1,10 @@
+/*
+Watch Party in the menu for logged in users. Contains UI and calculations for watch parties.
+ */
+
 import React from "react";
 import "swiper/scss";
-import {
-  Autocomplete,
-  Box,
-  Button,
-  Checkbox,
-  CircularProgress,
-  Container,
-  LinearProgress,
-  Paper,
-  TextField,
-  Toolbar,
-  Typography
-} from "@mui/material";
+import {Autocomplete, Box, Button, Checkbox, CircularProgress, Container, LinearProgress, Paper, TextField, Toolbar, Typography} from "@mui/material";
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import Grid from '@mui/material/Grid';
@@ -31,7 +23,7 @@ export default () => {
   const [progress, setProgress] = React.useState(0);          // Progress of loading-bar
   const [buffer, setBuffer] = React.useState(0);              // Buffer of loading-bar
   const [filmList, setFilmList] = React.useState([]);         // List of optimal movies as ID
-  const [filmItemList, setFilmItemList] = React.useState([]); // List of optimal movies as FilmItem
+  const [filmItemList, setFilmItemList] = React.useState([]); // List of optimal movies as MediaItem
   const [matchRatio, setMatchRatio] = React.useState(0);      // Ratio of how many users want to see the optimal movie
   const [hasFetched, setHasFetched] = React.useState(false);
 
@@ -211,8 +203,11 @@ export default () => {
                     <TextField {...params} label="Watching Providers"/>
                 )}
             />
-            <Button fullWidth variant="contained" onClick={handleValue}
-                    sx={{mt: 4, fontSize: '1.2rem'}}>Select
+            <Button
+                fullWidth variant="contained" onClick={handleValue}
+                sx={{mt: 4, fontSize: '1.2rem'}}
+            >
+              Select
             </Button>
           </Box>
         </Grid>
@@ -250,9 +245,7 @@ export default () => {
                   <CircularProgress sx={{mt: 3}}/>
                 </Paper>
               </>
-              :
-              <>
-              </>
+              : <></>
         }
         {
           progress >= 100 ?
@@ -268,25 +261,12 @@ export default () => {
                       score={Math.round(Math.min((matchRatio * 4 + 6 + 0.01 * (filmList.length - key + 1) ** 2 + Number.EPSILON) * 100, 1000)) / 100
                       }/></Grid>)}
                 </Grid>
-              </>
-              :
-              <>
-              </>
+              </> : <></>
         }
       </Box>
     </Container>
   </>;
 }
-
-// const friends = [
-//     {label: 'Job Toby'},
-//     {label: 'Mart Koster'},
-//     {label: 'Jasper Laumen'},
-//     {label: 'Simon Ruiz'},
-//     {label: 'Josien van den Tempel'},
-//     {label: "Merlijn Vleugels"},
-//     {label: 'Tanja Muller'},
-//     {label: 'Merijn Spitters'}]
 
 const providers = [
   {label: 'Netflix'},

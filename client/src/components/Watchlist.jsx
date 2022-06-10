@@ -1,9 +1,15 @@
+/*
+Components for displaying watchlists. Authenticated users may delete items from the watchlist.
+If no type is specified, tabs are displayed to switch between films and series.
+ */
+
 import React from "react";
 import AuthContext from "../AuthContext.js";
 import {Box, CircularProgress, Grid, IconButton, Tab, Tabs, Typography} from "@mui/material";
 import {PlaylistRemove} from "@mui/icons-material";
 import {Link} from "react-router-dom";
 
+// A single film or series
 const WatchlistItem = (props) => {
   return <Box p={2} position={"relative"} minHeight="9rem">
     <Link to={props.to} style={{textDecoration: "none"}}>

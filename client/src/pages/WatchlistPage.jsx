@@ -1,3 +1,7 @@
+/*
+Page for personal watchlist
+ */
+
 import React from "react";
 import {Container, Grid, Paper, Toolbar, Typography} from "@mui/material";
 import Watchlist from "../components/Watchlist";
@@ -8,6 +12,7 @@ export default () => {
   const [watchlistType, setWatchlistType] = React.useState("film");
   const auth = React.useContext(AuthContext);
 
+  // Change pages if we're not logged in
   if (!auth.accessToken) return <Navigate to={"/"}/>;
 
   return <>

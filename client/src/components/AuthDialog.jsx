@@ -1,3 +1,8 @@
+/*
+Dialog containing both the signup and login forms.
+Also sets the access token on successful authentication.
+ */
+
 import React from "react";
 import {Alert, AlertTitle, Backdrop, Button, CircularProgress, Dialog, DialogTitle, Grid, IconButton, Link, TextField, Typography} from "@mui/material";
 import {Close} from "@mui/icons-material";

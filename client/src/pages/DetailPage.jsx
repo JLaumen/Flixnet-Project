@@ -1,5 +1,4 @@
 import React from "react";
-
 import {Backdrop, Box, Button, Container, Fade, IconButton, Modal, Toolbar, Typography} from "@mui/material";
 import {AccessTime, CalendarToday, Close, Movie, PlayArrow, PlaylistAdd, PlaylistRemove, StarBorder} from "@mui/icons-material";
 import {NavLink, useParams} from "react-router-dom";

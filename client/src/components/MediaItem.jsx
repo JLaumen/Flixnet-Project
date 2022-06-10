@@ -1,8 +1,12 @@
+/*
+Single film or series for use in MediaGrid
+ */
+
 import {Box, Typography} from "@mui/material";
 import React from "react";
 import {Link} from "react-router-dom";
 
-export function MovieItem(props) {
+export function MediaItem(props) {
   const item = props.item;
   const category = props.category
 

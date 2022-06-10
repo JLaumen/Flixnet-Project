@@ -1,9 +1,13 @@
+/*
+Component to display similar items to a film or series
+ */
+
 import React from "react";
 import {Swiper, SwiperSlide} from "swiper/react";
 import "swiper/scss";
 import {Box, Button, Typography} from "@mui/material";
 import {Keyboard, Mousewheel, Navigation, Pagination} from "swiper";
-import {MovieItem} from "./MovieItem.jsx";
+import {MediaItem} from "./MediaItem.jsx";
 import {NavLink} from "react-router-dom";
 
 export default (props) => {
@@ -40,7 +44,7 @@ export default (props) => {
         modules={[Mousewheel, Keyboard, Pagination, Navigation]}
         className="mySwiper"
     >
-      {items ? items.results.map((item, i) => <SwiperSlide key={i}><MovieItem item={item} category={category}/></SwiperSlide>) : ""}
+      {items ? items.results.map((item, i) => <SwiperSlide key={i}><MediaItem item={item} category={category}/></SwiperSlide>) : ""}
     </Swiper>
   </Box>;
 }

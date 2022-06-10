@@ -5,7 +5,7 @@ import "swiper/scss";
 import {Box, Button, CircularProgress, Typography} from "@mui/material";
 
 import {Keyboard, Mousewheel, Navigation, Pagination} from "swiper";
-import {MovieItem} from "./MovieItem.jsx";
+import {MediaItem} from "./MediaItem.jsx";
 import {NavLink} from "react-router-dom";
 
 function Carousel(props) {
@@ -50,7 +50,7 @@ function Carousel(props) {
         keyboard={true}
         modules={[Mousewheel, Keyboard, Pagination, Navigation]}
     >
-      {items ? items.results.map((item, i) => <SwiperSlide key={i}><MovieItem item={item} category={category}/></SwiperSlide>) : <CircularProgress />}
+      {items ? items.results.map((item, i) => <SwiperSlide key={i}><MediaItem item={item} category={category}/></SwiperSlide>) : <CircularProgress />}
     </Swiper>
   </Box>;
 }

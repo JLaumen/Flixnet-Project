@@ -1,8 +1,13 @@
+/*
+Account settings page
+ */
+
 import React from "react";
 import {Alert, Backdrop, Button, CircularProgress, Container, Dialog, DialogTitle, Divider, Grid, Paper, Snackbar, TextField, Toolbar, Typography} from "@mui/material";
 import AuthContext from "../AuthContext.js";
 import {Link, Navigate} from "react-router-dom";
 
+// Public profile section
 function PublicProfile(props) {
   const auth = React.useContext(AuthContext);
   const [name, setName] = React.useState("");
@@ -43,6 +48,7 @@ function PublicProfile(props) {
   </>;
 }
 
+// Change username section
 function Username(props) {
   const auth = React.useContext(AuthContext);
   const [username, setUsername] = React.useState("");
@@ -82,6 +88,7 @@ function Username(props) {
   </>;
 }
 
+// Change password
 function Password(props) {
   const auth = React.useContext(AuthContext);
   const [currentPassword, setCurrentPassword] = React.useState("");
@@ -137,6 +144,7 @@ function Password(props) {
   </>;
 }
 
+// Delete account section
 function DeleteAccount() {
   const auth = React.useContext(AuthContext);
   const [dialogOpen, setDialogOpen] = React.useState(false);
@@ -157,6 +165,7 @@ function DeleteAccount() {
         .catch(() => setState("error"));
   }
 
+  // Rendered if dialog is in confirm state
   const confirm = <>
     <Grid item xs={12}>
       <DialogTitle>Are you sure?</DialogTitle>
@@ -180,6 +189,7 @@ function DeleteAccount() {
     </Grid>
   </>;
 
+  // Rendered if account was successfully deleted
   const done = <>
     <Grid item xs={12}>
       <DialogTitle>Bye!</DialogTitle>
@@ -193,6 +203,7 @@ function DeleteAccount() {
     </Grid>
   </>;
 
+  // Rendered on error
   const notDeleted = <>
     <Grid item xs={12}>
       <DialogTitle>Couldn't delete account</DialogTitle>
@@ -245,6 +256,7 @@ export default () => {
     setSnackbarOpen(true);
   }
 
+  // Go to home page if not logged in
   if (!auth.accessToken) return <Navigate to="/"/>;
 
   return <>

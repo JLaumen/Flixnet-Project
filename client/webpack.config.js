@@ -1,3 +1,7 @@
+/*
+Webpack configuration file.
+*/
+
 import url from "url";
 
 export default {

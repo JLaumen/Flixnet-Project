@@ -1,3 +1,7 @@
+/*
+Dialog containing a user's followers and the users followed by this user.
+ */
+
 import React from "react";
 import {Avatar, Dialog, DialogTitle, IconButton, List, ListItem, ListItemAvatar, ListItemButton, ListItemText, Tab, Tabs,} from "@mui/material";
 import {Close} from "@mui/icons-material";

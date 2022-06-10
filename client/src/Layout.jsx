@@ -1,19 +1,15 @@
+/*
+Main layout that is shared by all pages. Contains the menu bar, AuthDialog and TMDB logo.
+The latter is required by TMDB.
+ */
+
 import React from "react";
 import {Outlet, NavLink, Link} from "react-router-dom";
-import {
-  AppBar,
-  Avatar,
-  Box,
-  ButtonBase,
-  Container, IconButton, Menu, MenuItem,
-  styled,
-  Toolbar,
-  Typography,
-  useScrollTrigger
-} from "@mui/material";
+import {AppBar, Avatar, Box, ButtonBase, Container, IconButton, Menu, MenuItem, styled, Toolbar, Typography, useScrollTrigger} from "@mui/material";
 import AuthContext from "./AuthContext.js";
 import AuthDialog from "./components/AuthDialog.jsx";
 
+// A single menu item.
 function MenuButton(props) {
   const Line = styled("span")(({theme}) => ({
     position: "absolute",
@@ -46,25 +42,26 @@ export default () => {
     threshold: 100
   });
 
+  // span for the i in Flixnet
   const BlueSpan = styled("span")(({theme}) => ({color: theme.palette.primary.main}));
 
-  const [authModalOpen, setAuthModalOpen] = React.useState(false);
+  const [authDialogOpen, setAuthDialogOpen] = React.useState(false);
   const [login, setLogin] = React.useState(false);
   const handleLoginOpen = () => {
-    setAuthModalOpen(true);
+    setAuthDialogOpen(true);
     setLogin(true);
   }
   const handleSignUpOpen = () => {
-    setAuthModalOpen(true);
+    setAuthDialogOpen(true);
     setLogin(false);
   }
-  const handleClose = () => setAuthModalOpen(false);
+  const handleAuthClose = () => setAuthDialogOpen(false);
 
   const [profileMenuAnchor, setProfileMenuAnchor] = React.useState(null);
   const profileMenuOpen = Boolean(profileMenuAnchor);
 
   // Close auth dialog as soon as we get one
-  if (auth.accessToken && authModalOpen) setAuthModalOpen(false);
+  if (auth.accessToken && authDialogOpen) setAuthDialogOpen(false);
 
   return <>
     <AppBar
@@ -112,13 +109,15 @@ export default () => {
     </AppBar>
 
     <AuthDialog
-        open={authModalOpen}
-        onClose={handleClose}
+        open={authDialogOpen}
+        onClose={handleAuthClose}
         {...{login, setLogin}}
     />
 
+    {/* React router puts content here */}
     <Outlet />
 
+    {/* Included as per the TMDB Terms and Conditions*/}
     <Container maxWidth="xl" sx={{py: 15, textAlign: 'center'}}>
       <img width="413px" alt="TMDB Logo" src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_long_2-9665a76b1ae401a510ec1e0ca40ddcb3b0cfe45f1d51b77a308fea0845885648.svg"/>
       <Typography sx={{fontSize: '0.7rem'}}>This product uses the TMDB API but is not endorsed or certified by TMDB.</Typography>

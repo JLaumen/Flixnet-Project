@@ -1,3 +1,7 @@
+/*
+Hero slide for the home page. Contains some basic usage instructions for the app.
+ */
+
 import React from "react";
 import {Swiper, SwiperSlide} from "swiper/react";
 import "swiper/scss";

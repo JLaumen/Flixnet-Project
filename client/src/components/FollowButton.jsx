@@ -1,3 +1,8 @@
+/*
+Button for authenticated users to follow or unfollow one specific user.
+Used in FollowerDialog and UserPage.
+ */
+
 import {PersonAdd, PersonRemove} from "@mui/icons-material";
 import {Button} from "@mui/material";
 import React from "react";

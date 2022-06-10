@@ -1,3 +1,7 @@
+/*
+Override many of the Material UI default styles globally in a theme. Used in App.jsx
+ */
+
 import {createTheme} from "@mui/material";
 
 let theme = createTheme({

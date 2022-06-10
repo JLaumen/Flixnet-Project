@@ -1,3 +1,7 @@
+/*
+Main component. Stores API access tokens and user data and contains React router routes to other components.
+ */
+
 import React from "react";
 import {Routes, Route, Navigate} from "react-router-dom";
 
