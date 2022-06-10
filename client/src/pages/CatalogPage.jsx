@@ -65,14 +65,14 @@ function CatalogPage(props) {
             (genres? genres.genres.map((genre, i) => <Button key={i} variant="outlined" component={NavLink} to={"/"+category+"/genre/"+genre.id} sx={(theme) => (parseInt(genre_id)===genre.id? {backgroundColor: theme.palette.primary.main, borderColor: theme.palette.primary.main,mr: 1, mt: 1, py:0.4, px: 3} : {backgroundColor: theme.palette.common.black, mr: 1, mt: 1, py:0.4, px: 3})}>{genre.name}</Button>) : <><CircularProgress /></>)
         }
       </Box>
-      <Box sx={(theme) =>({display: 'flex', justifyContent: 'space-between', my: 4})}>
+      <Box sx={{display: 'flex', justifyContent: 'space-between', my: 4}}>
         <Button variant="contained" sx={theme => (page>1? {transition: theme.transitions.create(["opacity"]), opacity: 1} : {transition: theme.transitions.create(["opacity"]), opacity: 0})} onClick={previousPage}>Previous Page</Button>
         <Button variant="contained" onClick={nextPage}>Next Page</Button>
       </Box>
       <Box sx={{my: 4}}>
         <MovieGrid category={category} items={items}/>
       </Box>
-      <Box sx={(theme) =>({display: 'flex', justifyContent: 'space-between', my: 4})}>
+      <Box sx={{display: 'flex', justifyContent: 'space-between', my: 4}}>
         <Button variant="contained" sx={page>1? {opacity: 1} : {opacity: 0}} onClick={previousPage}>Previous Page</Button>
         <Button variant="contained" onClick={nextPage}>Next Page</Button>
       </Box>

@@ -136,8 +136,8 @@ export default function DetailPage(props) {
             }}
         >
           <Fade in={open}>
-            <Box id="modal" sx={(theme) => ({ position: 'absolute', width: '70%',  height: '78vh', top: '50%',
-              left: '50%', transform: 'translate(-50%, -50%)'})}>
+            <Box id="modal" sx={{(theme) => ({} position: 'absolute', width: '70%',  height: '78vh', top: '50%',
+              left: '50%', transform: 'translate(-50%, -50%)'}}>
               <IconButton sx={{position: 'absolute', top: 35, right: 35}} onClick={handleClose}>
                 <Close/>
               </IconButton>

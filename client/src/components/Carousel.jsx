@@ -2,11 +2,11 @@ import React, {useEffect, useState} from "react";
 import {Swiper, SwiperSlide} from "swiper/react";
 import "swiper/scss";
 
-import {Box, Button, CircularProgress, Grid, Typography} from "@mui/material";
+import {Box, Button, CircularProgress, Typography} from "@mui/material";
 
 import {Keyboard, Mousewheel, Navigation, Pagination} from "swiper";
 import {MovieItem} from "./MovieItem.jsx";
-import {NavLink, useParams} from "react-router-dom";
+import {NavLink} from "react-router-dom";
 
 function Carousel(props) {
 

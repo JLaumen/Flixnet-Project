@@ -4,7 +4,7 @@ import {
   Dialog, DialogTitle,
   IconButton, List, ListItem, ListItemAvatar, ListItemButton, ListItemText, Tab, Tabs,
 } from "@mui/material";
-import {Close, PersonAdd} from "@mui/icons-material";
+import {Close} from "@mui/icons-material";
 import FollowButton from "./FollowButton.jsx";
 import AuthContext from "../AuthContext.js";
 import {Link} from "react-router-dom";

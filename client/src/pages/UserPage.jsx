@@ -6,7 +6,7 @@ import Watchlist from "../components/Watchlist";
 import FollowerDialog from "../components/FollowerDialog";
 import FollowButton from "../components/FollowButton.jsx";
 
-export default (props) => {
+export default () => {
   const auth = React.useContext(AuthContext);
   const [user, setUser] = React.useState(null);
   const [watchlistType, setWatchlistType] = useState("film");

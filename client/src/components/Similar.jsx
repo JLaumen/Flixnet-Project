@@ -2,7 +2,7 @@ import React from "react";
 import {Swiper, SwiperSlide} from "swiper/react";
 import "swiper/scss";
 
-import {Box, Button, Grid, Typography} from "@mui/material";
+import {Box, Button, Typography} from "@mui/material";
 
 import {Keyboard, Mousewheel, Navigation, Pagination} from "swiper";
 import {MovieItem} from "./MovieItem.jsx";
