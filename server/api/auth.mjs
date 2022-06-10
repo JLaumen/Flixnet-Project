@@ -1,3 +1,7 @@
+/*
+Endpoints for everything related to authentication: registering, logging in and updating login credentials
+ */
+
 import express from "express";
 import rateLimit from "express-rate-limit";
 import crypto from "crypto";

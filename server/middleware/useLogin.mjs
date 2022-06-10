@@ -1,3 +1,7 @@
+/*
+Express middleware to verify authentication in requests
+ */
+
 import {verifyAccessToken} from "../tokens.mjs";
 
 export default (required) => (req, res, next) => {

@@ -1,3 +1,7 @@
+/*
+Code for signing and verifying JSON Web Tokens for logins. A random secret is generated on startup.
+ */
+
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
 

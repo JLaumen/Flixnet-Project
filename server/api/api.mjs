@@ -1,3 +1,7 @@
+/*
+Loads other routers and applies rate limits
+ */
+
 import express from "express";
 import rateLimit from "express-rate-limit";
 import useLogin from "../middleware/useLogin.mjs";
@@ -10,8 +14,8 @@ import media from "./media.mjs";
 const router = express.Router();
 
 router.use(rateLimit({
-  windowMs: 960000, // 200 requests per 15 minutes
-  max: 200000000000,
+  windowMs: 960000, // 1500 requests per 15 minutes
+  max: 1500,
   standardHeaders: true,
   legacyHeaders: false
 }));

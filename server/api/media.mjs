@@ -1,3 +1,7 @@
+/*
+API endpoints for many of the functions in tmdb.mjs
+ */
+
 import express from "express";
 import tmdb from "../tmdb.mjs";
 import useLogin from "../middleware/useLogin.mjs";

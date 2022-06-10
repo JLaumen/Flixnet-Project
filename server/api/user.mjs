@@ -1,3 +1,7 @@
+/*
+Endpoints for querying other users' profiles and watchlists
+ */
+
 import express from "express";
 import db from "../db.mjs";
 import {getFilm, getSeries} from "../tmdb.mjs";

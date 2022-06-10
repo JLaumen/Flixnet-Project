@@ -1,3 +1,7 @@
+/*
+Code for querying the TMDB APIs
+ */
+
 import fetch from "node-fetch";
 import config from "./config.mjs";
 import db from "./db.mjs";

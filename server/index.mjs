@@ -1,3 +1,7 @@
+/*
+Main file. Registers parts of the API to Express.
+ */
+
 import express from "express";
 import url from "url";
 import history from "connect-history-api-fallback";

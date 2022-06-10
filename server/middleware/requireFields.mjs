@@ -1,3 +1,7 @@
+/*
+Express middleware to reject requests that miss any of the specified body fields
+ */
+
 export default function requireFields(...fields) {
   return function (req, res, next) {
     // Return immediately if we don't expect any fields

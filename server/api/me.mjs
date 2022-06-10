@@ -1,3 +1,7 @@
+/*
+API endpoints for getting and updating account data and own watchlists
+ */
+
 import express from "express";
 import requireFields from "../middleware/requireFields.mjs";
 import db from "../db.mjs";

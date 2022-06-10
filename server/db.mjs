@@ -1,3 +1,7 @@
+/*
+Handles database connections and database migrations.
+ */
+
 import pg from "pg";
 import fs from "fs";
 import config from "./config.mjs";
