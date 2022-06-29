@@ -1,6 +1,6 @@
 {
   "name": "flixnet",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "build": "cd client; npx webpack --mode=production",
