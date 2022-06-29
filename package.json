@@ -1,7 +1,6 @@
 {
-  "name": "coolthing",
-  "version": "0.0.1",
-  "description": "Cool thing",
+  "name": "flixnet",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "build": "cd client; npx webpack --mode=production",
