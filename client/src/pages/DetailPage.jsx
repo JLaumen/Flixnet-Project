@@ -91,7 +91,7 @@ export default function DetailPage(props) {
               </Box>
             </Box>
             <Box sx={{display: 'flex', alignItems: 'center', mt: 3}}>
-              <StarBorder sx={{fontSize: '1.2rem', mr: 0.4}}/>{item.vote_average}<AccessTime sx={{fontSize: '1rem', mx: 0.4}}/>{item.runtime || item.episode_run_time} min<CalendarToday sx={{fontSize: '1rem', mx: 0.4}}/>
+              <StarBorder sx={{fontSize: '1.2rem', mr: 0.4}}/>{item.vote_average.toFixed(1)}<AccessTime sx={{fontSize: '1rem', mx: 0.4}}/>{item.runtime || item.episode_run_time} min<CalendarToday sx={{fontSize: '1rem', mx: 0.4}}/>
               {category==="film"? item.release_date.substr(0,4) : (!item.last_air_date? item.first_air_date :
                   (item.first_air_date.substr(0,4)===item.last_air_date.substr(0,4)? item.first_air_date.substr(0,4) : item.first_air_date.substr(0,4)+"-"+item.last_air_date.substr(0,4)))
               }
