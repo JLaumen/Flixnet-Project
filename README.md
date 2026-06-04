@@ -1,8 +1,4 @@
 # Research & Development 2022
-[![pipeline status](https://gitlab.science.ru.nl/martkoster/rnd2022/badges/main/pipeline.svg)](https://gitlab.science.ru.nl/martkoster/rnd2022/-/commits/main)
-
-
-https://www.overleaf.com/1947937918gbqqrgfddnfw
 
 ## Prerequisites
 You'll need to install [git](https://git-scm.com/), [Node.js](https://nodejs.org/en/) and [PostgreSQL](https://www.postgresql.org/).
